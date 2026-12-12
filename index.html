@@ -3,696 +3,387 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="NABDHUM - The Pulse of Humanity. Give Every Story a Voice.">
-<title>NABDHUM | نَبْضَهُم</title>
-
+<meta name="theme-color" content="#091827">
+<meta name="description" content="نَبْضَهُم — The Pulse of Humanity">
+<title>نَبْضَهُم | The Pulse of Humanity</title>
 <style>
 :root {
-  --navy:#091827;
-  --navy2:#102438;
-  --gold:#D4A247;
-  --ivory:#F5E7C8;
-  --white:#fff;
-  --muted:#b8c0c9;
+ --navy:#091827;
+ --navy2:#10283b;
+ --gold:#d8ad62;
+ --ivory:#f5e7c8;
+ --paper:#f7f4ed;
+ --ink:#152535;
 }
-
-* { box-sizing:border-box; margin:0; padding:0; }
-
-html { scroll-behavior:smooth; }
-
-body {
-  font-family:Arial, Tahoma, sans-serif;
-  background:var(--navy);
-  color:var(--ivory);
-  line-height:1.8;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--navy);color:white;
+ font-family:Arial,Tahoma,sans-serif;line-height:1.8
 }
-
-a { color:inherit; }
-
-header {
-  min-height:90vh;
-  background:
-    linear-gradient(90deg,rgba(9,24,39,.93),rgba(9,24,39,.67)),
-    url("images/hero-syria.jpg") center/cover;
-  display:flex;
-  flex-direction:column;
+a{color:inherit}
+.wrap{width:min(1120px,92%);margin:auto}
+.top{
+ position:sticky;top:0;z-index:10;
+ background:#091827ed;backdrop-filter:blur(12px);
+ border-bottom:1px solid #ffffff18
 }
-
-nav {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:22px 7%;
-  border-bottom:1px solid #ffffff20;
+.nav{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:16px;padding:14px 0
 }
-
-.logo {
-  color:var(--gold);
-  font-size:28px;
-  font-weight:bold;
-  letter-spacing:2px;
+.brand{font-weight:900;color:var(--ivory);font-size:1.3rem;text-decoration:none}
+.brand small{display:block;font-size:.65rem;letter-spacing:.17em;color:var(--gold);direction:ltr}
+.navlinks{display:flex;gap:18px;align-items:center}
+.navlinks a{text-decoration:none;color:#dbe2e8}
+.btn{
+ border:1px solid #d8ad6270;border-radius:30px;
+ background:transparent;color:var(--ivory);
+ padding:9px 17px;font-weight:bold;cursor:pointer
 }
-
-.nav-links {
-  display:flex;
-  gap:22px;
-  align-items:center;
-  flex-wrap:wrap;
+.btn.gold{background:var(--gold);color:#101b25;border:0}
+.hero{
+ padding:75px 0;background:
+ radial-gradient(ellipse at 75% 25%,#24445b 0,transparent 45%),
+ linear-gradient(135deg,#091827,#10283b)
 }
-
-.nav-links a {
-  text-decoration:none;
-  font-size:14px;
-  transition:.3s;
+.heroGrid{
+ display:grid;grid-template-columns:1.05fr .95fr;
+ gap:42px;align-items:center
 }
-
-.nav-links a:hover { color:var(--gold); }
-
-.lang-btn {
-  background:var(--gold);
-  color:var(--navy);
-  border:0;
-  padding:9px 17px;
-  border-radius:4px;
-  cursor:pointer;
-  font-weight:bold;
+.eyebrow{color:var(--gold);font-weight:bold;letter-spacing:.1em;font-size:.8rem}
+.hero h1{font-size:clamp(2.5rem,6vw,5rem);line-height:1.2;color:var(--ivory)}
+.hero p{font-size:1.1rem;color:#d5dfe6}
+.heroImg{
+ height:420px;border-radius:26px;overflow:hidden;
+ border:1px solid #d8ad6260;box-shadow:0 25px 70px #0008
 }
-
-.hero {
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:60px 20px;
+.heroImg img{width:100%;height:100%;object-fit:cover}
+.credit{font-size:.75rem;color:#c6d0d8;margin-top:8px}
+.section{padding:75px 0}
+.section.light{background:var(--paper);color:var(--ink)}
+.section h2{font-size:clamp(1.8rem,4vw,3rem);margin:0 0 8px}
+.lead{color:#63717c;max-width:760px;margin-bottom:30px}
+.goldline{width:64px;height:3px;background:var(--gold);margin:18px 0 24px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.issue{
+ background:white;color:var(--ink);border:1px solid #e5e0d6;
+ border-radius:20px;overflow:hidden;box-shadow:0 8px 25px #172b3b0b
 }
-
-.hero h1 {
-  font-size:clamp(48px,8vw,90px);
-  color:var(--gold);
-  letter-spacing:5px;
+.issue button{
+ width:100%;border:0;background:none;text-align:inherit;
+ padding:0;cursor:pointer;color:inherit
 }
-
-.hero .arabic-title {
-  font-size:35px;
-  margin-top:0;
+.issue img{width:100%;height:210px;object-fit:cover;display:block}
+.photoCredit{
+ padding:7px 13px;background:#f5f1e8;
+ color:#766b59;font-size:.7rem;line-height:1.6
 }
-
-.hero p {
-  font-size:clamp(17px,3vw,23px);
-  max-width:700px;
-  margin:15px auto;
-  color:var(--white);
+.issueBody{padding:18px}
+.issueNum{color:#9a7437;font-size:.8rem;font-weight:bold}
+.issue h3{margin:4px 0 6px;font-size:1.25rem}
+.issue p{margin:0;color:#66737d;font-size:.95rem}
+.detail{display:none;padding:0 18px 20px;color:#334451}
+.issue.open .detail{display:block}
+.detail h4{margin:17px 0 4px;color:#8b672f}
+.detail p{color:#334451}
+.detail a{color:#76551f}
+.tag{
+ display:inline-block;border:1px solid #e3d7c1;border-radius:99px;
+ padding:3px 11px;margin:8px 4px 0 0;font-size:.75rem;color:#80602c
 }
-
-.hero a {
-  display:inline-block;
-  margin-top:25px;
-  padding:13px 30px;
-  background:var(--gold);
-  color:var(--navy);
-  text-decoration:none;
-  font-weight:bold;
-  border-radius:3px;
+.story{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.story img{width:100%;border-radius:22px;max-height:420px;object-fit:cover}
+.story p{color:#d3dce3}
+.founder{
+ display:grid;grid-template-columns:250px 1fr;gap:34px;
+ align-items:center;background:#10283b;
+ border:1px solid #d8ad6238;padding:28px;border-radius:24px
 }
-
-section { padding:85px 8%; }
-
-.section-heading {
-  text-align:center;
-  margin-bottom:45px;
+.founder img{
+ width:100%;aspect-ratio:1;object-fit:cover;
+ border-radius:18px;border:2px solid var(--gold)
 }
-
-.section-heading span {
-  color:var(--gold);
-  letter-spacing:3px;
-  font-size:13px;
+.founder p{color:#d0dae1}
+.footer{
+ padding:35px 0;text-align:center;color:#aebbc5;
+ border-top:1px solid #ffffff1a;font-size:.88rem
 }
-
-.section-heading h2 {
-  font-size:34px;
-  color:var(--gold);
-  margin-top:8px;
-}
-
-.section-heading p {
-  color:var(--muted);
-  margin-top:8px;
-}
-
-.about {
-  text-align:center;
-  max-width:850px;
-  margin:auto;
-}
-
-.about p {
-  font-size:18px;
-  color:#d5dce3;
-}
-
-.issues-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:25px;
-}
-
-.issue-card {
-  background:var(--navy2);
-  border:1px solid #ffffff15;
-  overflow:hidden;
-  transition:.3s;
-}
-
-.issue-card:hover {
-  transform:translateY(-6px);
-  border-color:var(--gold);
-}
-
-.issue-card img {
-  width:100%;
-  height:230px;
-  object-fit:cover;
-  display:block;
-}
-
-.issue-card-content { padding:22px; }
-
-.issue-card h3 {
-  color:var(--gold);
-  font-size:21px;
-  margin-bottom:8px;
-}
-
-.issue-card p { color:var(--muted); }
-
-.issue-card a {
-  display:inline-block;
-  margin-top:15px;
-  color:var(--gold);
-  text-decoration:none;
-}
-
-.story {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:40px;
-  align-items:center;
-  border-bottom:1px solid #ffffff18;
-  padding:55px 0;
-  scroll-margin-top:30px;
-}
-
-.story:nth-child(even) .story-image { order:2; }
-
-.story-image img {
-  width:100%;
-  max-height:430px;
-  object-fit:cover;
-  border-radius:5px;
-}
-
-.story h3 {
-  color:var(--gold);
-  font-size:30px;
-  margin-bottom:15px;
-}
-
-.story p {
-  color:#d5dce3;
-  margin-bottom:14px;
-}
-
-.story .subtitle {
-  color:var(--gold);
-  font-size:19px;
-}
-
-.image-credit {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:8px;
-}
-
-.source-box {
-  margin-top:20px;
-  padding:17px;
-  background:var(--navy2);
-  border-left:3px solid var(--gold);
-}
-
-.source-box strong { color:var(--gold); }
-
-.source-box a {
-  color:var(--gold);
-  text-decoration:none;
-}
-
-.founder {
-  display:grid;
-  grid-template-columns:280px 1fr;
-  gap:45px;
-  align-items:center;
-  max-width:950px;
-  margin:auto;
-}
-
-.founder img {
-  width:100%;
-  border:3px solid var(--gold);
-  border-radius:5px;
-}
-
-.founder h3 {
-  color:var(--gold);
-  font-size:30px;
-}
-
-.founder p { color:#d5dce3; margin:12px 0; }
-
-.founder ul {
-  list-style:none;
-  color:var(--muted);
-  margin-top:15px;
-}
-
-.founder li { margin:5px 0; }
-
-.projects {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:20px;
-}
-
-.project-tag {
-  border:1px solid var(--gold);
-  padding:7px 15px;
-  color:var(--gold);
-}
-
-footer {
-  text-align:center;
-  padding:35px 15px;
-  background:#06111d;
-  color:var(--muted);
-}
-
-footer strong { color:var(--gold); }
-
-[dir="ltr"] .source-box { border-left:0; border-right:3px solid var(--gold); }
-
-@media(max-width:800px) {
-  nav { flex-wrap:wrap; gap:15px; }
-  .nav-links { gap:12px; }
-  .issues-grid { grid-template-columns:repeat(2,1fr); }
-  .story { grid-template-columns:1fr; gap:20px; }
-  .story:nth-child(even) .story-image { order:0; }
-  .founder { grid-template-columns:1fr; text-align:center; }
-  .founder img { max-width:260px; margin:auto; }
-}
-
-@media(max-width:520px) {
-  section { padding:60px 6%; }
-  .issues-grid { grid-template-columns:1fr; }
-  .logo { font-size:23px; }
-  .nav-links { width:100%; }
+.source{font-size:.75rem;color:#7a858d;margin-top:10px}
+.source a{color:#80602c}
+@media(max-width:760px){
+ .navlinks{gap:10px}
+ .navlinks a{display:none}
+ .hero{padding:48px 0}
+ .heroGrid,.story,.founder{grid-template-columns:1fr}
+ .heroImg{height:290px}
+ .cards{grid-template-columns:1fr}
+ .founder{padding:20px}
+ .founder img{max-width:210px}
+ .section{padding:54px 0}
 }
 </style>
 </head>
 
 <body>
-
-<header id="home">
-  <nav>
-    <div class="logo">NABDHUM</div>
-    <div class="nav-links">
-      <a href="#home" data-en="Home">الرئيسية</a>
-      <a href="#about" data-en="About">من نحن</a>
-      <a href="#issues" data-en="Issues">القضايا</a>
-      <a href="#founder" data-en="Founder">المؤسس</a>
-      <button class="lang-btn" onclick="toggleLanguage()">English</button>
-    </div>
+<header class="top">
+ <div class="wrap nav">
+  <a class="brand" href="#home">
+   نَبْضَهُم
+   <small>THE PULSE OF HUMANITY</small>
+  </a>
+  <nav class="navlinks">
+   <a href="#about" data-ar="عن المبادرة" data-en="About">عن المبادرة</a>
+   <a href="#issues" data-ar="القضايا" data-en="Issues">القضايا</a>
+   <a href="#founder" data-ar="المؤسس" data-en="Founder">المؤسس</a>
+   <button class="btn" id="lang">English</button>
   </nav>
-
-  <div class="hero">
-    <h1>NABDHUM</h1>
-    <div class="arabic-title">نَبْضَهُم</div>
-    <p data-en="The Pulse of Humanity">نبض الإنسان، وصوت من لا يجد من يسمعه.</p>
-    <p data-en="Give Every Story a Voice.">
-      Give Every Story a Voice.
-    </p>
-    <a href="#issues" data-en="Explore the Stories">اكتشف القصص</a>
-  </div>
+ </div>
 </header>
 
-<section id="about">
-  <div class="section-heading">
-    <span>OUR PURPOSE</span>
-    <h2 data-en="About NABDHUM">عن نَبْضَهُم</h2>
+<main>
+<section class="hero" id="home">
+ <div class="wrap heroGrid">
+  <div>
+   <div class="eyebrow" data-ar="صوت الإنسان أولاً" data-en="HUMANITY FIRST">صوت الإنسان أولاً</div>
+   <h1 data-ar="لكل حكاية نبض… ولكل إنسان صوت." data-en="Every story has a pulse. Every human deserves a voice.">لكل حكاية نبض… ولكل إنسان صوت.</h1>
+   <p data-ar="نَبْضَهُم مساحة إنسانية تسلّط الضوء على القضايا التي تمسّ حياة الناس، وتقرّب الحكايات من الأرقام، وتفتح باباً للفهم والتعاطف والعمل." data-en="NABDHUM is a human-centered space highlighting the issues shaping people's lives, connecting stories with evidence, and inviting understanding, empathy, and action.">
+    نَبْضَهُم مساحة إنسانية تسلّط الضوء على القضايا التي تمسّ حياة الناس، وتقرّب الحكايات من الأرقام، وتفتح باباً للفهم والتعاطف والعمل.
+   </p>
+   <a class="btn gold" href="#issues" data-ar="اكتشف القضايا" data-en="Explore the issues">اكتشف القضايا</a>
   </div>
-  <div class="about">
-    <p data-en="NABDHUM is a humanitarian awareness project that highlights social challenges and gives a voice to people whose stories deserve to be heard.">
-      نَبْضَهُم مشروع توعوي إنساني يسلط الضوء على التحديات
-      الاجتماعية، ويمنح مساحة للأشخاص الذين تستحق قصصهم أن تُسمع.
-    </p>
-    <br>
-    <p data-en="Through stories, information and reliable sources, we aim to encourage empathy, awareness and positive action.">
-      من خلال القصص والمعلومات والمصادر الموثوقة، نسعى إلى
-      تعزيز التعاطف والوعي وتشجيع العمل الإيجابي.
-    </p>
+  <div>
+   <div class="heroImg">
+    <img src="https://ar.wfp.org/sites/default/files/images/news/594-334_SYR_20200325_WFP-Khudr_Alissa_4612M.jpg" alt="طفلة سورية وسط آثار الدمار">
+   </div>
+   <div class="credit">صورة توثيقية من سوريا | برنامج الأغذية العالمي WFP</div>
   </div>
+ </div>
 </section>
 
-<section id="issues">
-  <div class="section-heading">
-    <span>HUMANITY MATTERS</span>
-    <h2 data-en="The Issues">القضايا الإنسانية</h2>
-    <p data-en="Six stories. One humanity.">ست قضايا، وإنسانية واحدة.</p>
+<section class="section" id="about">
+ <div class="wrap story">
+  <div>
+   <div class="eyebrow" data-ar="لماذا نَبْضَهُم؟" data-en="WHY NABDHUM?">لماذا نَبْضَهُم؟</div>
+   <h2 data-ar="وراء كل رقم… إنسان." data-en="Behind every number, there is a person.">وراء كل رقم… إنسان.</h2>
+   <div class="goldline"></div>
+   <p data-ar="قد تختصر التقارير حياة الناس في أرقام، لكن الأرقام وحدها لا تحكي القصة كاملة. نَبْضَهُم يقرّب القضايا الإنسانية والاجتماعية من الناس، بلغة واضحة وصور تحترم الكرامة، ومعلومات تستند إلى مصادر موثوقة." data-en="Reports can reduce people's lives to numbers, but numbers never tell the whole story. NABDHUM brings humanitarian and social issues closer through clear language, dignified photography, and information grounded in trusted sources.">
+    قد تختصر التقارير حياة الناس في أرقام، لكن الأرقام وحدها لا تحكي القصة كاملة. نَبْضَهُم يقرّب القضايا الإنسانية والاجتماعية من الناس، بلغة واضحة وصور تحترم الكرامة، ومعلومات تستند إلى مصادر موثوقة.
+   </p>
+   <p data-ar="نحن لا نبحث عن الصدمة؛ نبحث عن الفهم. لا نعرض الألم للتسلية، بل نمنح القصص مساحة تُسمع فيها أصوات أصحابها." data-en="We do not seek shock; we seek understanding. We do not display pain for spectacle; we make room for people's voices to be heard.">
+    نحن لا نبحث عن الصدمة؛ نبحث عن الفهم. لا نعرض الألم للتسلية، بل نمنح القصص مساحة تُسمع فيها أصوات أصحابها.
+   </p>
   </div>
-
-  <div class="issues-grid">
-
-    <article class="issue-card">
-      <img src="images/food.jpg" alt="انعدام الأمن الغذائي في سوريا" loading="lazy">
-      <div class="issue-card-content">
-        <h3 data-en="Food Insecurity">انعدام الأمن الغذائي</h3>
-        <p data-en="When access to food becomes a daily struggle.">
-          عندما يصبح الحصول على الطعام معركة يومية.
-        </p>
-        <a href="#food" data-en="Read the story →">اقرأ القصة ←</a>
-      </div>
-    </article>
-
-    <article class="issue-card">
-      <img src="images/child-marriage.jpg" alt="زواج القاصرات" loading="lazy">
-      <div class="issue-card-content">
-        <h3 data-en="Child Marriage">زواج القاصرات</h3>
-        <p data-en="When childhood dreams are interrupted too early.">
-          عندما تنقطع أحلام الطفولة قبل أوانها.
-        </p>
-        <a href="#marriage" data-en="Read the story →">اقرأ القصة ←</a>
-      </div>
-    </article>
-
-    <article class="issue-card">
-      <img src="images/education.jpg" alt="التعليم في سوريا" loading="lazy">
-      <div class="issue-card-content">
-        <h3 data-en="Education for All">التعليم للجميع</h3>
-        <p data-en="Every child deserves a chance to learn.">
-          لكل طفل الحق في فرصة للتعلم.
-        </p>
-        <a href="#education" data-en="Read the story →">اقرأ القصة ←</a>
-      </div>
-    </article>
-
-    <article class="issue-card">
-      <img src="images/displacement.jpg" alt="النزوح واللجوء" loading="lazy">
-      <div class="issue-card-content">
-        <h3 data-en="Refugees & Displacement">اللاجئون والنزوح</h3>
-        <p data-en="Millions forced to leave the places they call home.">
-          ملايين اضطروا إلى ترك الأماكن التي يسمونها وطناً.
-        </p>
-        <a href="#refugees" data-en="Read the story →">اقرأ القصة ←</a>
-      </div>
-    </article>
-
-    <article class="issue-card">
-      <img src="images/women.jpg" alt="حقوق المرأة" loading="lazy">
-      <div class="issue-card-content">
-        <h3 data-en="Women's Rights">حقوق المرأة</h3>
-        <p data-en="Equality, dignity, safety and opportunity.">
-          المساواة والكرامة والأمان والفرص.
-        </p>
-        <a href="#women" data-en="Read the story →">اقرأ القصة ←</a>
-      </div>
-    </article>
-
-    <article class="issue-card">
-      <img src="images/poverty.jpg" alt="الفقر وعدم المساواة" loading="lazy">
-      <div class="issue-card-content">
-        <h3 data-en="Poverty & Inequality">الفقر وعدم المساواة</h3>
-        <p data-en="Poverty affects opportunities, dignity and hope.">
-          الفقر يؤثر في الفرص والكرامة والأمل.
-        </p>
-        <a href="#poverty" data-en="Read the story →">اقرأ القصة ←</a>
-      </div>
-    </article>
-
-  </div>
+  <img src="https://www.wfp.org/sites/default/files/styles/open_graph_image/public/2022-12/Syria_Family_Aleppo_WFP_WF1505660_C72A3429.jpg?itok=dRfs0EOA" alt="عائلة سورية في حلب">
+ </div>
 </section>
 
-<section id="stories">
-  <div class="section-heading">
-    <span>THE HUMAN STORIES</span>
-    <h2 data-en="Beyond the Headlines">ما وراء العناوين</h2>
-  </div>
-
-  <article class="story" id="food">
-    <div class="story-image">
-      <img src="images/food.jpg" alt="أزمة الغذاء في سوريا" loading="lazy">
-      <div class="image-credit">الصورة: يضاف اسم المصور والمصدر بعد التحقق.</div>
-    </div>
-    <div>
-      <h3 data-en="Food Insecurity">انعدام الأمن الغذائي</h3>
-      <p class="subtitle" data-en="A meal should never be a luxury.">يجب ألا تكون الوجبة حلماً بعيداً.</p>
-      <p data-en="Food insecurity means that individuals and families cannot reliably access enough safe and nutritious food.">
-        يعني انعدام الأمن الغذائي عدم قدرة الأفراد والعائلات
-        على الحصول بصورة منتظمة على غذاء كافٍ وآمن ومغذٍ.
-      </p>
-      <p data-en="Conflict, displacement, unemployment, rising prices and damaged livelihoods can make this crisis worse.">
-        قد يؤدي الصراع والنزوح والبطالة وارتفاع الأسعار وفقدان
-        مصادر الرزق إلى تفاقم هذه الأزمة.
-      </p>
-      <p data-en="Solutions include humanitarian food assistance, support for livelihoods, and access to affordable food.">
-        تشمل الحلول المساعدات الغذائية ودعم مصادر الدخل
-        وتحسين إمكانية الحصول على الغذاء بأسعار مناسبة.
-      </p>
-      <div class="source-box">
-        <strong>المصدر: البنك الدولي</strong>
-        <p>خسائر الحرب: التبعات الاقتصادية والاجتماعية للصراع في سوريا، 2017.</p>
-        <a href="https://www.albankaldawli.org/ar/country/syria/publication/the-toll-of-war-the-economic-and-social-consequences-of-the-conflict-in-syria" target="_blank" rel="noopener">قراءة التقرير ←</a>
-        <br>
-        <a href="https://www.wfp.org/countries/syrian-arab-republic" target="_blank" rel="noopener">برنامج الأغذية العالمي ←</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="story" id="marriage">
-    <div class="story-image">
-      <img src="images/child-marriage.jpg" alt="قضية زواج القاصرات" loading="lazy">
-      <div class="image-credit">الصورة: يضاف اسم المصور والمصدر بعد التحقق.</div>
-    </div>
-    <div>
-      <h3 data-en="Child Marriage">زواج القاصرات</h3>
-      <p class="subtitle" data-en="Let girls be girls.">دعوا الفتيات يعشن طفولتهن.</p>
-      <p data-en="Child marriage can interrupt education, limit opportunities and expose girls to serious risks.">
-        قد يؤدي زواج القاصرات إلى انقطاع التعليم وتقليص الفرص
-        وتعريض الفتيات لمخاطر كبيرة.
-      </p>
-      <p data-en="Poverty, insecurity, social pressure and limited access to education are among the contributing factors.">
-        من العوامل التي قد تسهم في هذه المشكلة الفقر وانعدام
-        الأمان والضغط الاجتماعي وضعف الوصول إلى التعليم.
-      </p>
-      <p data-en="Protecting girls requires education, community support, safety and access to essential services.">
-        تتطلب حماية الفتيات توفير التعليم والدعم المجتمعي
-        والأمان والخدمات الأساسية.
-      </p>
-      <div class="source-box">
-        <strong>المصادر</strong>
-        <p><a href="https://www.unicef.org/protection/child-marriage" target="_blank" rel="noopener">UNICEF – Child Marriage</a></p>
-        <p><a href="https://www.unfpa.org/child-marriage" target="_blank" rel="noopener">UNFPA – Child Marriage</a></p>
-      </div>
-    </div>
-  </article>
-
-  <article class="story" id="education">
-    <div class="story-image">
-      <img src="images/education.jpg" alt="أطفال يتعلمون" loading="lazy">
-      <div class="image-credit">الصورة: يضاف اسم المصور والمصدر بعد التحقق.</div>
-    </div>
-    <div>
-      <h3 data-en="Education for All">التعليم للجميع</h3>
-      <p class="subtitle" data-en="Every child deserves a future.">كل طفل يستحق مستقبلاً.</p>
-      <p data-en="Education gives children knowledge, confidence and opportunities to build a better future.">
-        يمنح التعليم الأطفال المعرفة والثقة والفرص لبناء مستقبل أفضل.
-      </p>
-      <p data-en="Conflict, poverty, displacement and damaged schools can prevent children from attending school.">
-        قد يمنع الصراع والفقر والنزوح وتضرر المدارس الأطفال
-        من متابعة تعليمهم.
-      </p>
-      <p data-en="Rebuilding schools, supporting teachers and providing safe learning spaces are essential steps.">
-        من الخطوات الضرورية إعادة تأهيل المدارس ودعم المعلمين
-        وتوفير بيئات تعليمية آمنة.
-      </p>
-      <div class="source-box">
-        <strong>المصادر</strong>
-        <p><a href="https://www.unicef.org/education" target="_blank" rel="noopener">UNICEF – Education</a></p>
-        <p><a href="https://www.unesco.org/en/education" target="_blank" rel="noopener">UNESCO – Education</a></p>
-      </div>
-    </div>
-  </article>
-
-  <article class="story" id="refugees">
-    <div class="story-image">
-      <img src="images/displacement.jpg" alt="عائلات نازحة" loading="lazy">
-      <div class="image-credit">الصورة: يضاف اسم المصور والمصدر بعد التحقق.</div>
-    </div>
-    <div>
-      <h3 data-en="Refugees & Displacement">اللاجئون والنزوح</h3>
-      <p class="subtitle" data-en="Home is more than a place.">الوطن أكثر من مجرد مكان.</p>
-      <p data-en="Displacement forces people to leave their homes because of conflict, violence or threats to their safety.">
-        يجبر النزوح الناس على ترك منازلهم بسبب الصراع
-        أو العنف أو التهديدات التي تمس سلامتهم.
-      </p>
-      <p data-en="Families may lose their homes, belongings, jobs, education and connection with their communities.">
-        قد تفقد العائلات منازلها وممتلكاتها وأعمالها
-        وتعليمها وروابطها المجتمعية.
-      </p>
-      <p data-en="People need protection, shelter, healthcare, education and opportunities to rebuild their lives.">
-        يحتاج الناس إلى الحماية والمأوى والرعاية الصحية
-        والتعليم وفرص إعادة بناء حياتهم.
-      </p>
-      <div class="source-box">
-        <strong>المصادر</strong>
-        <p><a href="https://www.unhcr.org/" target="_blank" rel="noopener">UNHCR – Refugees</a></p>
-        <p><a href="https://www.unocha.org/syria" target="_blank" rel="noopener">OCHA – Syria</a></p>
-      </div>
-    </div>
-  </article>
-
-  <article class="story" id="women">
-    <div class="story-image">
-      <img src="images/women.jpg" alt="نساء سوريات" loading="lazy">
-      <div class="image-credit">الصورة: يضاف اسم المصور والمصدر بعد التحقق.</div>
-    </div>
-    <div>
-      <h3 data-en="Women's Rights">حقوق المرأة</h3>
-      <p class="subtitle" data-en="Dignity and equality are for everyone.">الكرامة والمساواة حق للجميع.</p>
-      <p data-en="Women deserve equal access to education, work, healthcare, safety and participation in society.">
-        تستحق المرأة فرصاً متساوية في التعليم والعمل والرعاية
-        الصحية والأمان والمشاركة في المجتمع.
-      </p>
-      <p data-en="Discrimination, violence, poverty and limited opportunities can affect women's lives.">
-        قد يؤثر التمييز والعنف والفقر ومحدودية الفرص
-        في حياة النساء.
-      </p>
-      <p data-en="Supporting women's education, economic independence and protection helps strengthen communities.">
-        يسهم دعم تعليم المرأة واستقلالها الاقتصادي وحمايتها
-        في تعزيز المجتمعات.
-      </p>
-      <div class="source-box">
-        <strong>المصادر</strong>
-        <p><a href="https://www.unwomen.org/" target="_blank" rel="noopener">UN Women</a></p>
-        <p><a href="https://www.unfpa.org/" target="_blank" rel="noopener">UNFPA</a></p>
-      </div>
-    </div>
-  </article>
-
-  <article class="story" id="poverty">
-    <div class="story-image">
-      <img src="images/poverty.jpg" alt="الفقر في سوريا" loading="lazy">
-      <div class="image-credit">الصورة: يضاف اسم المصور والمصدر بعد التحقق.</div>
-    </div>
-    <div>
-      <h3 data-en="Poverty & Inequality">الفقر وعدم المساواة</h3>
-      <p class="subtitle" data-en="Everyone deserves a life with dignity.">كل إنسان يستحق حياة كريمة.</p>
-      <p data-en="Poverty affects people's ability to meet basic needs such as housing, food, healthcare and education.">
-        يؤثر الفقر في قدرة الناس على تلبية احتياجاتهم الأساسية
-        مثل السكن والطعام والرعاية الصحية والتعليم.
-      </p>
-      <p data-en="Unemployment, conflict, economic hardship and unequal opportunities can deepen poverty.">
-        قد تؤدي البطالة والصراع والصعوبات الاقتصادية
-        وعدم تكافؤ الفرص إلى زيادة الفقر.
-      </p>
-      <p data-en="Creating decent jobs, supporting families and improving access to services can help reduce inequality.">
-        يساعد توفير فرص العمل اللائقة ودعم العائلات
-        وتحسين الوصول إلى الخدمات في الحد من عدم المساواة.
-      </p>
-      <div class="source-box">
-        <strong>المصادر</strong>
-        <p><a href="https://www.worldbank.org/en/topic/poverty" target="_blank" rel="noopener">World Bank – Poverty</a></p>
-        <p><a href="https://www.undp.org/" target="_blank" rel="noopener">UNDP</a></p>
-      </div>
-    </div>
-  </article>
+<section class="section light" id="issues">
+ <div class="wrap">
+  <div class="eyebrow" data-ar="القضايا الإنسانية والاجتماعية" data-en="HUMANITARIAN & SOCIAL ISSUES">القضايا الإنسانية والاجتماعية</div>
+  <h2 data-ar="قضايا تستحق أن نراها ونفهمها" data-en="Issues we must see and understand">قضايا تستحق أن نراها ونفهمها</h2>
+  <p class="lead" data-ar="اضغط على أي قضية لقراءة نبذة عنها. يمكنك فتح قضية واحدة في كل مرة." data-en="Select an issue to read more. Only one issue opens at a time.">اضغط على أي قضية لقراءة نبذة عنها. يمكنك فتح قضية واحدة في كل مرة.</p>
+  <div class="cards" id="cards"></div>
+ </div>
 </section>
 
-<section id="founder">
-  <div class="section-heading">
-    <span>THE PERSON BEHIND THE PROJECT</span>
-    <h2 data-en="Meet the Founder">عن المؤسس</h2>
-  </div>
-
+<section class="section" id="founder">
+ <div class="wrap">
+  <div class="eyebrow" data-ar="من صاحب الفكرة؟" data-en="MEET THE FOUNDER">من صاحب الفكرة؟</div>
+  <h2 data-ar="عن المؤسس" data-en="About the Founder">عن المؤسس</h2>
+  <div class="goldline"></div>
   <div class="founder">
-    <img src="images/rafi.jpg" alt="Rafi Alhendawi">
-    <div>
-      <h3>Rafi Alhendawi</h3>
-      <p data-en="Founder of NABDHUM">
-        مؤسس مشروع نَبْضَهُم
-      </p>
-      <p data-en="I studied Arabic Literature in Syria and am currently studying English for Academic Purposes at Humber College in Canada. My professional experience includes journalism, media, photography, tourism and business.">
-        درست الأدب العربي في سوريا، وأدرس حالياً اللغة الإنجليزية
-        للأغراض الأكاديمية في كلية هامبر في كندا.
-        تشمل خبرتي المهنية الصحافة والإعلام والتصوير الفوتوغرافي
-        والسياحة والأعمال.
-      </p>
-      <p data-en="I believe that every human story deserves to be heard, and that awareness can be the beginning of positive change.">
-        أؤمن أن كل قصة إنسانية تستحق أن تُسمع،
-        وأن الوعي قد يكون بداية التغيير الإيجابي.
-      </p>
-      <ul>
-        <li>الدراسة: الأدب العربي – سوريا</li>
-        <li>الدراسة الحالية: Humber College – Canada</li>
-        <li>اللغات: العربية | التركية | الإنجليزية</li>
-      </ul>
-      <div class="projects">
-        <span class="project-tag">NABDHUM</span>
-        <span class="project-tag">LeapLingo</span>
-      </div>
-    </div>
+   <img src="https://raw.githubusercontent.com/rafi92-maker/nabdhum/main/Rafi.jpeg" alt="صورة مؤسس نَبْضَهُم">
+   <div>
+    <h3 style="color:var(--ivory);font-size:1.6rem;margin:0">رافي الهنـداوي | Rafi Alhendawi</h3>
+    <p data-ar="درستُ الأدب العربي في سوريا، وأواصل اليوم دراسة اللغة الإنجليزية للأغراض الأكاديمية في كلية هامبر بكندا. عملتُ في مجالات الصحافة والإعلام والتصوير الفوتوغرافي والسياحة، كما اكتسبت خبرة في بيع الفضة والحرير والتجارة." data-en="I studied Arabic Literature in Syria and am now studying English for Academic Purposes at Humber College in Canada. My experience includes journalism, media, photography, tourism, and the sale and trade of silver and silk.">
+     درستُ الأدب العربي في سوريا، وأواصل اليوم دراسة اللغة الإنجليزية للأغراض الأكاديمية في كلية هامبر بكندا. عملتُ في مجالات الصحافة والإعلام والتصوير الفوتوغرافي والسياحة، كما اكتسبت خبرة في بيع الفضة والحرير والتجارة.
+    </p>
+    <p data-ar="جاءت فكرة نَبْضَهُم من إيماني بأن القصص الإنسانية تستحق أن تُروى بصدق واحترام، وأن المعرفة قد تكون بداية التغيير." data-en="NABDHUM grew from my belief that human stories deserve to be told with honesty and respect, and that knowledge can be the beginning of change.">
+     جاءت فكرة نَبْضَهُم من إيماني بأن القصص الإنسانية تستحق أن تُروى بصدق واحترام، وأن المعرفة قد تكون بداية التغيير.
+    </p>
+    <span class="tag">Founder · NABDHUM</span>
+    <span class="tag">Photography</span>
+    <span class="tag">Human stories</span>
+   </div>
   </div>
+ </div>
 </section>
+</main>
 
-<footer>
-  <strong>NABDHUM | نَبْضَهُم</strong>
-  <p data-en="The Pulse of Humanity">نبض الإنسانية</p>
-  <p>Give Every Story a Voice.</p>
-  <p>© <span id="year"></span> NABDHUM. All rights reserved.</p>
+<footer class="footer">
+ <div class="wrap">
+  نَبْضَهُم | THE PULSE OF HUMANITY
+  <div>قصص إنسانية بكرامة ومصداقية.</div>
+  <div class="source">© 2026 NABDHUM</div>
+ </div>
 </footer>
 
 <script>
-let currentLanguage = "ar";
+const issues = [
+{
+ n:"01",
+ ar:"انعدام الأمن الغذائي",
+ en:"Food Insecurity",
+ descAr:"حين يصبح الحصول على وجبة كافية وآمنة تحدياً يومياً.",
+ descEn:"When access to enough safe and nutritious food becomes a daily struggle.",
+ img:"https://ar.wfp.org/sites/default/files/images/news/594-334_SYR_20200325_WFP-Khudr_Alissa_4612M.jpg",
+ alt:"طفلة سورية وسط آثار الدمار",
+ sections:[
+ ["ما القضية؟","انعدام الأمن الغذائي يعني عدم قدرة الأفراد أو الأسر على الوصول المنتظم إلى غذاء كافٍ وآمن ومغذٍ.","What is it?","Food insecurity means people or households cannot reliably access enough safe and nutritious food."],
+ ["لماذا تحدث؟","قد ترتبط بالفقر والبطالة وارتفاع الأسعار والنزوح وتضرر سبل العيش وصعوبة الوصول إلى الأسواق.","Why does it happen?","It can be driven by poverty, unemployment, rising prices, displacement, damaged livelihoods, and barriers to markets."],
+ ["ما أثرها؟","تؤثر في الصحة والنمو والتعلّم والاستقرار النفسي، وتضع عبئاً أكبر على الأطفال والنساء وكبار السن.","What is the impact?","It affects health, growth, learning, and wellbeing, with heavier burdens on children, women, and older people."]
+ ],
+ source:"https://www.wfp.org/countries/syrian-arab-republic"
+},
+{
+ n:"02",
+ ar:"زواج القاصرات",
+ en:"Child Marriage",
+ descAr:"طفولة تتقلص حين يُفرض الزواج قبل اكتمال النضج والاختيار.",
+ descEn:"Childhood is cut short when marriage happens before maturity and free choice.",
+ img:"https://i.natgeofe.com/n/5078953a-3a74-4e1c-b233-473c5b3617c7/ozge03.jpg",
+ alt:"صورة توثيقية لفستان زفاف فتاة سورية لاجئة تزوجت بعمر 14 عاماً",
+ photoCreditAr:"فستان فتاة سورية لاجئة تزوجت بعمر 14 عاماً — قيصري، تركيا | تصوير أوزغه سبججي، National Geographic",
+ photoCreditEn:"Wedding dress of a 14-year-old Syrian refugee bride — Kayseri, Türkiye | Photo: Özge Sebzeci, National Geographic",
+ sections:[
+ ["ما القضية؟","زواج القاصرات هو زواج يكون فيه أحد الطرفين أو كلاهما دون سن الثامنة عشرة. وقد يحرم الفتاة من التعليم والاختيار والأمان.","What is it?","Child marriage is a formal marriage or informal union where one or both people are under 18. It can limit education, choice, and safety."],
+ ["ما العوامل المرتبطة به؟","قد تزيد مخاطر الزواج المبكر مع الفقر والنزوح وانقطاع التعليم والتمييز وضعف الحماية الاجتماعية.","What contributes to it?","Poverty, displacement, interrupted education, discrimination, and weak social protection can increase risk."],
+ ["لماذا يجب منعه؟","لأنه قد يعرّض الفتيات لمخاطر صحية ونفسية واجتماعية، ويحد من فرص التعليم والاستقلال.","Why does it matter?","It can expose girls to health, psychological, and social risks and restrict education and independence."]
+ ],
+ source:"https://www.unicef.org/protection/child-marriage"
+},
+{
+ n:"03",
+ ar:"التعليم للجميع",
+ en:"Education for All",
+ descAr:"التعليم حق، وليس امتيازاً يتوقف على مكان الولادة أو الظروف.",
+ descEn:"Education is a right, not a privilege determined by birthplace or circumstance.",
+ img:"https://www.unicef.org/syria/sites/unicef.org.syria/files/styles/media_large_image/public/UNI684720.webp?itok=N9iXcq0P",
+ alt:"أطفال سوريون في صف دراسي",
+ sections:[
+ ["ما القضية؟","تعني ضمان فرص تعليم آمن وجيد ومنصف لكل طفل وشاب، دون تمييز أو إقصاء.","What is it?","It means ensuring safe, quality, equitable learning opportunities for every child and young person."],
+ ["ما العوائق؟","من العوائق الفقر والنزاع والنزوح وبعد المدارس ونقص الموارد والإعاقة والتمييز.","What are the barriers?","Barriers include poverty, conflict, displacement, distance from schools, limited resources, disability, and discrimination."],
+ ["لماذا التعليم مهم؟","يفتح أبواب المعرفة والعمل والمشاركة، ويساعد المجتمعات على التعافي وبناء مستقبل أفضل.","Why does it matter?","Education opens pathways to knowledge, work, and participation, helping communities recover and build a better future."]
+ ],
+ source:"https://www.unesco.org/en/education"
+},
+{
+ n:"04",
+ ar:"اللاجئون والنزوح",
+ en:"Refugees & Displacement",
+ descAr:"حين يضطر الإنسان إلى ترك بيته بحثاً عن الأمان.",
+ descEn:"When people are forced to leave home in search of safety.",
+ img:"https://www.unicef.org/syria/sites/unicef.org.syria/files/styles/media_large_image/public/UNICEF_2022_11-Apr_Rural-Damascus_SP_Cash-for-needs_Hasan-Belal_ASO4269.JPG.webp?itok=jxgu5uJo",
+ alt:"عائلة نازحة في ريف دمشق",
+ sections:[
+ ["ما القضية؟","النزوح هو اضطرار الناس إلى مغادرة منازلهم بسبب النزاع أو العنف أو الكوارث. واللاجئ يعبر حدود بلده بحثاً عن الحماية.","What is it?","Displacement is when people are forced to leave home due to conflict, violence, or disasters. A refugee crosses an international border seeking protection."],
+ ["ما الاحتياجات الأساسية؟","الأمان والسكن والغذاء والماء والرعاية الصحية والتعليم والوثائق القانونية والدعم النفسي.","What are the essential needs?","Safety, shelter, food, water, healthcare, education, legal documentation, and psychosocial support."],
+ ["كيف نساند؟","بدعم الخدمات الإنسانية، وحماية الحقوق، وتسهيل الوصول إلى التعليم والعمل والحلول الآمنة والكريمة.","How can we help?","Support humanitarian services, protect rights, and enable access to education, work, and safe, dignified solutions."]
+ ],
+ source:"https://www.unhcr.org/"
+},
+{
+ n:"05",
+ ar:"حقوق المرأة",
+ en:"Women's Rights",
+ descAr:"الكرامة والفرص والأمان حقوق لا ينبغي أن تكون موضع تفاوض.",
+ descEn:"Dignity, opportunity, and safety should never be negotiable.",
+ img:"https://www.unicef.org/syria/sites/unicef.org.syria/files/styles/hero_extended/public/UNICEF_2021_8-April_Douma_Powerful-Woman_Omar-Malas_MG_7910_CC.jpg.webp?itok=XxgEA8Ej",
+ alt:"امرأة سورية في قصة تمكين مجتمعي",
+ sections:[
+ ["ما القضية؟","حقوق المرأة تشمل المساواة أمام القانون، والتعليم والعمل والمشاركة والحماية من العنف والتمييز.","What is it?","Women's rights include equality before the law, education, work, participation, and protection from violence and discrimination."],
+ ["ما التحديات؟","قد تتداخل الأعراف التمييزية والعنف والفقر وضعف التمثيل وصعوبة الوصول إلى الخدمات والفرص.","What are the challenges?","Discriminatory norms, violence, poverty, underrepresentation, and unequal access to services and opportunities can overlap."],
+ ["ما الذي يصنع فرقاً؟","التعليم والتمكين الاقتصادي وتطبيق القوانين ومشاركة النساء في صنع القرار وخدمات الحماية.","What makes a difference?","Education, economic empowerment, enforcement of laws, women's participation in decision-making, and protection services."]
+ ],
+ source:"https://www.unwomen.org/"
+},
+{
+ n:"06",
+ ar:"الفقر وعدم المساواة",
+ en:"Poverty & Inequality",
+ descAr:"ليست المسألة نقص المال فقط، بل تفاوت الفرص والقدرة على العيش بكرامة.",
+ descEn:"It is not only about income, but unequal access to opportunity and dignity.",
+ img:"https://www.wfp.org/sites/default/files/styles/open_graph_image/public/2022-12/Syria_Family_Aleppo_WFP_WF1505660_C72A3429.jpg?itok=dRfs0EOA",
+ alt:"أسرة سورية في حلب",
+ sections:[
+ ["ما القضية؟","الفقر يعني الحرمان من الموارد والفرص اللازمة لحياة كريمة، وقد يكون مادياً أو متعلقاً بالخدمات والحقوق.","What is it?","Poverty is deprivation of resources and opportunities needed for a dignified life; it can be material or related to services and rights."],
+ ["ما أسبابه؟","من أسبابه البطالة وضعف الدخل والنزاعات وارتفاع تكاليف المعيشة وعدم تكافؤ الفرص.","What causes it?","Causes include unemployment, low income, conflict, rising living costs, and unequal opportunities."],
+ ["كيف نواجهه؟","بتوسيع فرص العمل والتعليم والحماية الاجتماعية والخدمات الأساسية، ومعالجة أسباب التفاوت.","How can it be addressed?","Expand access to decent work, education, social protection, and essential services while addressing structural inequality."]
+ ],
+ source:"https://www.worldbank.org/en/topic/poverty"
+}
+];
 
-function toggleLanguage() {
-  const elements = document.querySelectorAll("[data-en]");
+let lang="ar";
+const cards=document.getElementById("cards");
 
-  if (currentLanguage === "ar") {
-    elements.forEach(el => {
-      el.dataset.ar = el.innerHTML;
-      el.innerHTML = el.dataset.en;
-    });
+function renderCards(){
+ cards.innerHTML="";
+ issues.forEach((x)=>{
+  const card=document.createElement("article");
+  card.className="issue";
 
-    document.documentElement.lang = "en";
-    document.documentElement.dir = "ltr";
-    document.querySelector(".lang-btn").textContent = "العربية";
-    currentLanguage = "en";
-  } else {
-    elements.forEach(el => {
-      if (el.dataset.ar) el.innerHTML = el.dataset.ar;
-    });
+  const btn=document.createElement("button");
+  btn.type="button";
+  btn.setAttribute("aria-expanded","false");
 
-    document.documentElement.lang = "ar";
-    document.documentElement.dir = "rtl";
-    document.querySelector(".lang-btn").textContent = "English";
-    currentLanguage = "ar";
-  }
+  btn.innerHTML=`
+   <img src="${x.img}" alt="${x.alt}" loading="lazy">
+   ${x.photoCreditAr ? `<div class="photoCredit">${lang==="ar"?x.photoCreditAr:x.photoCreditEn}</div>` : ""}
+   <div class="issueBody">
+    <div class="issueNum">${x.n}</div>
+    <h3>${lang==="ar"?x.ar:x.en}</h3>
+    <p>${lang==="ar"?x.descAr:x.descEn}</p>
+    <span class="tag">${lang==="ar"?"اقرأ المزيد":"Read more"} ＋</span>
+   </div>`;
+
+  const detail=document.createElement("div");
+  detail.className="detail";
+
+  detail.innerHTML=
+   x.sections.map(s=>`
+    <h4>${lang==="ar"?s[0]:s[2]}</h4>
+    <p>${lang==="ar"?s[1]:s[3]}</p>
+   `).join("")+
+   `<div class="source">
+    ${lang==="ar"?"مصدر للتوسع":"Further reading"}:
+    <a href="${x.source}" target="_blank" rel="noopener">${new URL(x.source).hostname}</a>
+   </div>`;
+
+  btn.addEventListener("click",()=>{
+   const was=card.classList.contains("open");
+   document.querySelectorAll(".issue").forEach(c=>{
+    c.classList.remove("open");
+    c.querySelector("button").setAttribute("aria-expanded","false");
+   });
+   if(!was){
+    card.classList.add("open");
+    btn.setAttribute("aria-expanded","true");
+   }
+  });
+
+  card.append(btn,detail);
+  cards.append(card);
+ });
 }
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-</script>
+document.getElementById("lang").addEventListener("click",()=>{
+ lang=lang==="ar"?"en":"ar";
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
 
+ document.querySelectorAll("[data-ar]").forEach(el=>{
+  el.textContent=el.dataset[lang];
+ });
+
+ document.getElementById("lang").textContent=
+  lang==="ar"?"English":"العربية";
+
+ renderCards();
+});
+
+renderCards();
+</script>
 </body>
 </html>
