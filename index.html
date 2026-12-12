@@ -6,328 +6,151 @@
 <meta name="theme-color" content="#142b3a">
 <meta name="description" content="NABDHUM — The Pulse of Humanity">
 <title>نَبْضَهُم | The Pulse of Humanity</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-:root{
- --navy:#142b3a;--navy2:#203e50;--gold:#b58a4b;
- --goldlight:#ead9b9;--paper:#f7f5ef;--white:#fff;
- --ink:#263743;--muted:#687781;--line:#e8e2d8;
- --shadow:0 12px 35px #142b3a12;
-}
+:root{--navy:#142b3a;--navy2:#203e50;--gold:#b58a4b;--goldlight:#ead9b9;--paper:#f7f5ef;--white:#fff;--ink:#263743;--muted:#687781;--line:#e8e2d8;--shadow:0 12px 35px #142b3a12}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;background:var(--paper);color:var(--ink);
- font-family:"Noto Sans Arabic","DM Sans",sans-serif;
- line-height:1.9;font-size:16px
-}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans Arabic","DM Sans",sans-serif;line-height:1.9;font-size:16px}
 body.en{font-family:"DM Sans","Noto Sans Arabic",sans-serif}
-button,a{font:inherit}
-button{cursor:pointer}
-a{color:inherit}
-img{max-width:100%;display:block}
+button,a{font:inherit}button{cursor:pointer}a{color:inherit}img{max-width:100%;display:block}
 .wrap{width:min(1160px,92%);margin:auto}
-.hidden{display:none!important}
-
-/* HEADER */
-header{
- position:sticky;top:0;z-index:100;
- background:#f7f5eff2;backdrop-filter:blur(14px);
- border-bottom:1px solid var(--line)
-}
-.nav{
- min-height:82px;display:flex;align-items:center;
- justify-content:space-between;gap:20px
-}
+header{position:sticky;top:0;z-index:100;background:#f7f5eff2;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{text-decoration:none;color:var(--navy);line-height:1.15}
 .brand strong{font-size:31px;font-weight:800;letter-spacing:-1px}
-.brand small{
- display:block;font:700 10px "DM Sans",sans-serif;
- letter-spacing:3px;color:var(--gold);direction:ltr
-}
+.brand small{display:block;font:700 10px "DM Sans",sans-serif;letter-spacing:3px;color:var(--gold);direction:ltr}
 .navlinks{display:flex;align-items:center;gap:22px}
-.navlinks a,.navDropBtn{
- border:0;background:none;text-decoration:none;
- color:var(--navy);font-size:14px;font-weight:700;
- padding:10px 3px
-}
+.navlinks a,.navDropBtn{border:0;background:none;text-decoration:none;color:var(--navy);font-size:14px;font-weight:700;padding:10px 3px}
 .navlinks a:hover,.navDropBtn:hover{color:var(--gold)}
-.navDropBtn{
- display:flex;align-items:center;gap:7px;
- cursor:pointer
-}
+.navDropBtn{display:flex;align-items:center;gap:7px;cursor:pointer}
 .navDrop{position:relative}
-.dropdown{
- display:none;
- position:absolute;
- top:calc(100% + 8px);
- right:0;
- width:280px;
- padding:10px;
- background:white;
- border:1px solid var(--line);
- border-radius:10px;
- box-shadow:0 15px 35px #142b3a25;
- z-index:9999
-}
+.dropdown{display:none;position:absolute;top:calc(100% + 8px);right:0;width:280px;padding:10px;background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 15px 35px #142b3a25;z-index:9999}
 html[dir="ltr"] .dropdown{right:auto;left:0}
 .dropdown.open{display:block}
-.dropdown button{
- display:block;width:100%;text-align:start;
- border:0;background:white;color:var(--navy);
- padding:12px;border-radius:6px;font-size:14px;
- cursor:pointer
-}
+.dropdown button{display:block;width:100%;text-align:start;border:0;background:white;color:var(--navy);padding:12px;border-radius:6px;font-size:14px;cursor:pointer}
 .dropdown button:hover{background:var(--paper);color:var(--gold)}
-.langBtn{
- border:1px solid var(--gold);border-radius:30px;
- padding:8px 17px;background:transparent;
- color:var(--navy);font-weight:700
-}
+.langBtn{border:1px solid var(--gold);border-radius:30px;padding:8px 17px;background:transparent;color:var(--navy);font-weight:700}
 .langBtn:hover{background:var(--goldlight)}
-.menuToggle{
- display:none;background:none;border:0;
- color:var(--navy);font-size:25px
-}
-
-/* GENERAL */
+.menuToggle{display:none;background:none;border:0;color:var(--navy);font-size:25px}
 .page{min-height:65vh}
 .section{padding:76px 0}
 .section.white{background:white}
 .section.dark{background:var(--navy);color:white}
-.kicker{
- color:var(--gold);font-size:13px;font-weight:800;
- letter-spacing:.05em
-}
+.kicker{color:var(--gold);font-size:13px;font-weight:800;letter-spacing:.05em}
 h1,h2,h3,h4{line-height:1.45}
 h2{font-size:clamp(29px,4vw,42px);color:var(--navy);margin:8px 0 16px}
 .dark h2{color:#f4e7d0}
 .lead{font-size:18px;color:var(--muted);max-width:780px}
 .dark .lead{color:#d8e0e3}
-.goldline{height:3px;width:65px;background:var(--gold);margin:20px 0}
-.btnGold{
- display:inline-block;background:var(--gold);color:var(--navy);
- border:0;padding:12px 23px;border-radius:5px;
- text-decoration:none;font-weight:800
-}
+.btnGold{display:inline-block;background:var(--gold);color:var(--navy);border:0;padding:12px 23px;border-radius:5px;text-decoration:none;font-weight:800}
 .btnGold:hover{background:var(--goldlight)}
-.btnOutline{
- display:inline-block;background:transparent;color:var(--navy);
- border:1px solid var(--gold);padding:10px 20px;
- border-radius:5px;text-decoration:none;font-weight:700
-}
+.btnOutline{display:inline-block;background:transparent;color:var(--navy);border:1px solid var(--gold);padding:10px 20px;border-radius:5px;text-decoration:none;font-weight:700}
 .btnOutline:hover{background:var(--goldlight)}
-.backBtn{
- background:transparent;border:1px solid var(--gold);
- padding:9px 18px;border-radius:30px;color:var(--navy);
- font-weight:700;margin-bottom:28px
-}
-.backBtn:hover{background:var(--goldlight)}
-
-/* HOME HERO */
+.backBtn{background:transparent;border:1px solid var(--gold);padding:9px 18px;border-radius:30px;color:var(--navy);font-weight:700;margin-bottom:28px}
 .hero{background:var(--navy);color:white;padding:80px 0}
 .heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
 .hero h1{font-size:clamp(38px,5vw,61px);color:#f5ead6;margin:15px 0}
 .hero p{font-size:18px;color:#dbe2e4;max-width:650px}
-.heroImage{
- height:420px;border-radius:12px;overflow:hidden;
- border:1px solid #ffffff30
-}
+.heroImage{height:420px;border-radius:12px;overflow:hidden;border:1px solid #ffffff30}
 .heroImage img{width:100%;height:100%;object-fit:cover}
 .imageCaption{font-size:12px;color:var(--muted);margin-top:8px}
 .hero .imageCaption{color:#c6d0d3}
-
-/* CARDS */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{
- background:white;border:1px solid var(--line);
- border-radius:10px;overflow:hidden;box-shadow:var(--shadow)
-}
+.card{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
 .card img{width:100%;height:190px;object-fit:cover}
 .cardBody{padding:22px}
 .card h3{color:var(--navy);font-size:20px;margin:4px 0 8px}
 .card p{color:var(--muted);font-size:15px;margin:0 0 15px}
 .card .number{color:var(--gold);font:800 12px "DM Sans",sans-serif}
-.card button{
- border:0;background:none;color:#916a32;
- font-weight:800;padding:5px 0
-}
-.card button:hover{text-decoration:underline}
-.featureGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.feature{
- background:white;border:1px solid var(--line);
- border-radius:10px;padding:25px
-}
-.feature h3{margin:0 0 8px;color:var(--navy);font-size:21px}
-.feature p{color:var(--muted);margin:0 0 14px}
-.feature .symbol{font-size:27px;color:var(--gold)}
-
-/* PAGE CONTENT */
+.card button{border:0;background:none;color:#916a32;font-weight:800;padding:5px 0}
 .pageHero{background:var(--navy);color:white;padding:55px 0}
 .pageHero h1{font-size:clamp(34px,5vw,49px);color:#f5ead6;margin:8px 0}
 .pageHero p{color:#d9e1e3;font-size:18px;max-width:800px}
-.contentBox{
- background:white;padding:30px;border:1px solid var(--line);
- border-radius:10px;margin:22px 0
-}
+.contentBox{background:white;padding:30px;border:1px solid var(--line);border-radius:10px;margin:22px 0}
 .contentBox h3{color:var(--navy);font-size:22px;margin:0 0 10px}
 .contentBox p{color:#52616b}
 .contentBox ul{padding-inline-start:25px;color:#52616b}
-.quote{
- border-inline-start:3px solid var(--gold);
- background:#f6f2e9;padding:20px 24px;
- margin:25px 0;color:var(--navy);font-size:19px
-}
-
-/* ISSUE DETAIL */
-.issueDetailHero{
- display:grid;grid-template-columns:1fr 1fr;gap:35px;
- align-items:center;margin:20px 0 35px
-}
-.issueDetailHero img{
- width:100%;height:350px;object-fit:cover;border-radius:10px
-}
+.quote{border-inline-start:3px solid var(--gold);background:#f6f2e9;padding:20px 24px;margin:25px 0;color:var(--navy);font-size:19px}
+.issueDetailHero{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;margin:20px 0 35px}
+.issueDetailHero img{width:100%;height:350px;object-fit:cover;border-radius:10px}
 .issueDetailHero h2{font-size:35px}
-.article{
- background:white;border:1px solid var(--line);
- border-radius:10px;padding:30px;max-width:900px
-}
+.article{background:white;border:1px solid var(--line);border-radius:10px;padding:30px;max-width:900px}
 .article h3{color:var(--navy);margin:25px 0 8px;font-size:22px}
 .article p{color:#4e5e67;line-height:2}
 .article a{color:#916a32;font-weight:700;overflow-wrap:anywhere}
-.sourceNote{
- background:#f6f2e9;padding:17px;border-radius:7px;
- color:#52616b;font-size:14px;margin-top:25px
-}
-
-/* ROADMAP */
+.sourceNote{background:#f6f2e9;padding:17px;border-radius:7px;color:#52616b;font-size:14px;margin-top:25px}
+.statsIntro{max-width:900px;margin:42px 0 18px}
+.statsIntro h2{font-size:30px;margin:5px 0}
+.statsIntro p{color:var(--muted);max-width:850px}
+.statsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 35px}
+.statCard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:9px;padding:20px;box-shadow:var(--shadow)}
+.statCard small{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:10px}
+.statCard strong{display:block;color:var(--navy);font-size:clamp(22px,2.6vw,30px);line-height:1.4}
+.statCard p{color:#52616b;font-size:14px;line-height:1.85}
+.statCard a{font-size:13px;color:#916a32;font-weight:800}
 .roadmap{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.phase{
- background:white;border:1px solid var(--line);
- border-top:4px solid var(--gold);border-radius:8px;
- padding:18px
-}
+.phase{background:white;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;padding:18px}
 .phase .num{font:800 13px "DM Sans",sans-serif;color:var(--gold)}
 .phase h3{font-size:17px;color:var(--navy);margin:8px 0}
 .phase p{font-size:14px;color:var(--muted);margin:0}
-
-/* FOUNDER */
-.founder{
- display:grid;grid-template-columns:280px 1fr;
- gap:38px;background:var(--navy);color:white;
- padding:35px;border-radius:12px
-}
-.founder img{
- width:100%;aspect-ratio:1;object-fit:cover;
- border-radius:8px;border:2px solid var(--gold)
-}
+.founder{display:grid;grid-template-columns:280px 1fr;gap:38px;background:var(--navy);color:white;padding:35px;border-radius:12px}
+.founder img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:2px solid var(--gold)}
 .founder h2{color:#f4e7d0;margin-top:0}
 .founder p{color:#d9e1e3}
-.projectBox{
- border-top:1px solid #ffffff35;margin-top:25px;padding-top:20px
-}
+.projectBox{border-top:1px solid #ffffff35;margin-top:25px;padding-top:20px}
 .projectBox h3{color:#f4e7d0}
 .projectBox a{color:var(--goldlight);font-weight:800}
-
-/* FOOTER */
 footer{background:#102431;color:#c6d0d3;padding:35px 0;text-align:center}
 footer strong{display:block;color:#f4e7d0;font-size:25px}
 footer small{display:block;margin-top:8px}
-
-/* RESPONSIVE */
-@media(max-width:900px){
- .roadmap{grid-template-columns:repeat(2,1fr)}
- .grid3{grid-template-columns:repeat(2,1fr)}
- .heroGrid{gap:28px}
-}
+@media(max-width:900px){.roadmap{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}.heroGrid{gap:28px}.statsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){
- .nav{min-height:70px}
- .brand strong{font-size:25px}
- .menuToggle{display:block}
- .navlinks{
-  display:none;position:absolute;top:70px;right:0;left:0;
-  background:var(--paper);padding:15px 5%;
-  border-bottom:1px solid var(--line);
-  align-items:stretch;flex-direction:column;gap:8px;
-  max-height:calc(100vh - 70px);overflow-y:auto
- }
- .navlinks.mobileOpen{display:flex}
- .navlinks a,.navDropBtn{display:block;text-align:start;padding:10px}
- .navDropBtn{display:flex;width:100%}
- .navDrop{width:100%}
- .dropdown{
-  position:static;width:100%;box-shadow:none;
-  margin-top:5px
- }
- .hero{padding:48px 0}
- .heroGrid,.issueDetailHero,.founder{grid-template-columns:1fr}
- .heroImage{height:280px}
- .section{padding:55px 0}
- .grid3,.featureGrid{grid-template-columns:1fr}
- .roadmap{grid-template-columns:1fr}
- .founder{padding:23px}
- .founder img{max-width:220px}
- .article{padding:21px}
- .issueDetailHero img{height:260px}
+ .nav{min-height:70px}.brand strong{font-size:25px}.menuToggle{display:block}
+ .navlinks{display:none;position:absolute;top:70px;right:0;left:0;background:var(--paper);padding:15px 5%;border-bottom:1px solid var(--line);align-items:stretch;flex-direction:column;gap:8px;max-height:calc(100vh - 70px);overflow-y:auto}
+ .navlinks.mobileOpen{display:flex}.navlinks a,.navDropBtn{display:block;text-align:start;padding:10px}.navDropBtn{display:flex;width:100%}.navDrop{width:100%}
+ .dropdown{position:static;width:100%;box-shadow:none;margin-top:5px}
+ .hero{padding:48px 0}.heroGrid,.issueDetailHero,.founder{grid-template-columns:1fr}
+ .heroImage{height:280px}.section{padding:55px 0}.grid3{grid-template-columns:1fr}
+ .roadmap{grid-template-columns:1fr}.founder{padding:23px}.founder img{max-width:220px}
+ .article{padding:21px}.issueDetailHero img{height:260px}.statsGrid{grid-template-columns:1fr}.statsIntro h2{font-size:25px}
 }
 </style>
 </head>
-
 <body>
-
 <header>
  <div class="wrap nav">
   <a href="#" class="brand" onclick="goHome();return false">
-   <strong>نَبْضَهُم</strong>
-   <small>THE PULSE OF HUMANITY</small>
+   <strong>نَبْضَهُم</strong><small>THE PULSE OF HUMANITY</small>
   </a>
-
   <button type="button" class="menuToggle" id="menuToggle" aria-label="Menu">☰</button>
-
   <nav class="navlinks" id="navlinks">
    <a href="#" data-ar="الرئيسية" data-en="Home" onclick="goHome();return false">الرئيسية</a>
    <a href="#" data-ar="عن المنصة" data-en="About" onclick="showPage('about');return false">عن المنصة</a>
-
    <div class="navDrop" id="navDrop">
-    <button type="button" class="navDropBtn" id="issueMenuBtn"
-      aria-expanded="false" aria-controls="issueDropdown">
-     <span data-ar="القضايا" data-en="Issues">القضايا</span>
-     <span aria-hidden="true">⌄</span>
+    <button type="button" class="navDropBtn" id="issueMenuBtn" aria-expanded="false" aria-controls="issueDropdown">
+     <span data-ar="القضايا" data-en="Issues">القضايا</span><span aria-hidden="true">⌄</span>
     </button>
-    <div class="dropdown" id="issueDropdown">
-     <div id="dropdownItems"></div>
-    </div>
+    <div class="dropdown" id="issueDropdown"><div id="dropdownItems"></div></div>
    </div>
-
-   <a href="#" data-ar="أصوات من الواقع" data-en="Real Voices" onclick="showPage('voices');return false">أصوات من الواقع</a>
-   <a href="#" data-ar="التقارير" data-en="Reports" onclick="showPage('reports');return false">التقارير</a>
-   <a href="#" data-ar="المبادرات" data-en="Initiatives" onclick="showPage('initiatives');return false">المبادرات</a>
-   <a href="#" data-ar="من العالم العربي" data-en="Arab World" onclick="showPage('arab');return false">من العالم العربي</a>
    <a href="#" data-ar="المؤسس" data-en="Founder" onclick="showPage('founder');return false">المؤسس</a>
    <button type="button" class="langBtn" id="langBtn">English</button>
   </nav>
  </div>
 </header>
-
 <main id="app" class="page"></main>
-
 <footer>
  <div class="wrap">
-  <strong>نَبْضَهُم</strong>
-  THE PULSE OF HUMANITY
+  <strong>نَبْضَهُم</strong>THE PULSE OF HUMANITY
   <small data-ar="قصص إنسانية بكرامة ومصداقية." data-en="Human stories, told with dignity and integrity.">قصص إنسانية بكرامة ومصداقية.</small>
   <small>© 2026 NABDHUM</small>
  </div>
 </footer>
-
 <script>
 let lang="ar";
 let currentPage="home";
-
 const issues=[
 {
  id:"food",ar:"انعدام الأمن الغذائي",en:"Food Insecurity",
@@ -341,8 +164,12 @@ const issues=[
  ["كيف تتأثر العائلات؟","قد تتأثر صحة الأطفال ونموهم وتركيزهم في المدرسة، وقد تضطر الأسر إلى الاستدانة أو تقليل احتياجات أساسية أخرى لتأمين الطعام."],
  ["ما الذي يمكن أن يساعد؟","المساعدات الغذائية والنقدية عند الضرورة، ودعم فرص العمل والزراعة والأسواق المحلية والخدمات الأساسية، إضافة إلى حماية الفئات الأكثر عرضة للخطر."]
  ],
- source:"https://www.wfp.org/countries/syrian-arab-republic",
- sourceName:"برنامج الأغذية العالمي — سوريا"
+ source:"https://www.wfp.org/countries/syrian-arab-republic",sourceName:"برنامج الأغذية العالمي — سوريا",
+ stats:[
+  {date:"2025 / تقرير 2026",value:"266 مليون شخص",label:"واجهوا مستويات مرتفعة من انعدام الأمن الغذائي الحاد في 47 بلداً وإقليماً خلال 2025.",url:"https://knowledge-for-policy.ec.europa.eu/publication/global-report-food-crises-2026_en",source:"التقرير العالمي عن الأزمات الغذائية 2026"},
+  {date:"تقييم سوريا لعام 2025",value:"14.5 مليون شخص",label:"قُدّر أنهم يعانون من انعدام الأمن الغذائي في سوريا؛ وهذا يشمل مستويات متفاوتة ولا يعني أن الجميع في المرحلة الحادة.",url:"https://dip-aws.euaa.europa.eu/syria-country-focus/44-food-security",source:"وكالة الاتحاد الأوروبي للجوء — تركيز سوريا، يوليو 2026"},
+  {date:"مسح الأسر 2025 — نُشر 12 يناير 2026",value:"18.4% من الأسر",label:"صُنّفت أسرًا آمنة غذائياً في المسح الوطني؛ شمل المسح 34,820 أسرة في 267 ناحية.",url:"https://sana.sy/en/economic/2290069/",source:"نتائج مسح الأمن الغذائي الأسري في سوريا"}
+ ]
 },
 {
  id:"marriage",ar:"زواج القاصرات",en:"Child Marriage",
@@ -357,8 +184,11 @@ const issues=[
  ["ما أثره على المستقبل؟","قد ينقطع التعليم، وتتحمل الفتاة مسؤوليات لا تناسب عمرها، وقد تواجه مخاطر صحية ونفسية وعنفاً أو عزلة. لذلك تبرز أهمية الحماية والدعم النفسي والمساعدة القانونية وإعادة الفتيات إلى التعليم."],
  ["ما الذي يجب أن يتغير؟","حماية حق الفتاة في التعليم والاختيار، ومساندة الأسر، وتوفير خدمات آمنة للفتيات، وتطبيق القوانين التي تحمي الأطفال."]
  ],
- source:"https://www.unfpa.org/news/child-marriage-takes-brutal-toll-syrian-girls",
- sourceName:"صندوق الأمم المتحدة للسكان — قصة نور"
+ source:"https://www.unfpa.org/news/child-marriage-takes-brutal-toll-syrian-girls",sourceName:"صندوق الأمم المتحدة للسكان — قصة نور",
+ stats:[
+  {date:"تقدير عالمي منشور في 2025",value:"نحو 650 مليون امرأة وفتاة",label:"على قيد الحياة اليوم تزوجن أو دخلن في اتحاد قبل سن 18؛ هذا رقم تراكمي وليس عدد حالات سنة 2025.",url:"https://data.unicef.org/topic/gender/child-marriage/",source:"اليونيسف — بيانات زواج الأطفال"},
+  {date:"تقدير سنوي عالمي",value:"12 مليون فتاة سنوياً",label:"يتزوجن قبل بلوغ 18 عاماً وفق تقديرات اليونيسف؛ لا يمثل هذا تعداداً مباشراً لكل حالات سنة 2025.",url:"https://www.unicef.org/media/180786/file/2025%20ANNUAL%20RESULTS%20REPORT_Protecting%20Progress%20Adapting%20to%20a%20Changing%20Aid%20Landscape_GPECM_May%202026.pdf.pdf",source:"تقرير نتائج اليونيسف 2025"}
+ ]
 },
 {
  id:"education",ar:"التعليم للجميع",en:"Education for All",
@@ -373,8 +203,11 @@ const issues=[
  ["ما الذي يقدمه التعليم؟","يساعد التعليم الطفل على القراءة والحساب والتفكير والتواصل، ويمنحه فرصاً أوسع في المستقبل، كما يوفر بيئة للتفاعل والدعم."],
  ["كيف نضمن حق التعلم؟","من خلال إعادة تأهيل المدارس، وتوفير التعليم التعويضي، ودعم المعلمين، وتخفيف التكاليف عن الأسر، وتوفير برامج مرنة."]
  ],
- source:"https://www.unicef.org/syria/",
- sourceName:"اليونيسف — سوريا"
+ source:"https://www.unicef.org/syria/",sourceName:"اليونيسف — سوريا",
+ stats:[
+  {date:"تقدير اليونسكو المنشور في 2025؛ أحدث تقدير عالمي قابل للمقارنة في ذلك الإصدار يعود إلى 2023",value:"272 مليون طفل وشاب",label:"كانوا خارج المدرسة عالمياً. الرقم تقدير منشور في 2025 وليس تعداداً لحالات جديدة حدثت خلال سنة 2025.",url:"https://www.uis.unesco.org/en/publication/sdg-4-scorecard-countries-track-education-targets",source:"معهد اليونسكو للإحصاء — بطاقة أداء الهدف الرابع 2025"},
+  {date:"بيانات التقرير الأممي لعام 2025",value:"13 مليوناً على الأقل",label:"تقدير إضافي للأطفال خارج المدرسة في عشر دول متأثرة بالنزاعات، ضمن تقدير اليونسكو لعام 2025.",url:"https://www.unesco.org/en/articles/countries-commit-reducing-number-out-school-children-165-million?hub=83541",source:"اليونسكو — تقديرات الأطفال خارج المدرسة"}
+ ]
 },
 {
  id:"refugees",ar:"اللاجئون والنزوح",en:"Refugees & Displacement",
@@ -389,8 +222,12 @@ const issues=[
  ["ما الاحتياجات الأساسية؟","السكن الآمن والماء والغذاء والرعاية الصحية والتعليم والحماية القانونية والدعم النفسي وفرص العمل."],
  ["كيف تكون المساندة فعالة؟","بإشراك النازحين واللاجئين في القرارات التي تخصهم، وحماية حقوقهم، وتوفير الخدمات دون تمييز، ودعم المجتمعات المستضيفة أيضاً."]
  ],
- source:"https://www.unhcr.org/",
- sourceName:"المفوضية السامية للأمم المتحدة لشؤون اللاجئين"
+ source:"https://www.unhcr.org/",sourceName:"المفوضية السامية للأمم المتحدة لشؤون اللاجئين",
+ stats:[
+  {date:"31 ديسمبر 2025 — نُشر في 2026",value:"117.8 مليون شخص",label:"كانوا نازحين قسراً حول العالم بسبب الاضطهاد أو النزاع أو العنف أو انتهاكات حقوق الإنسان أو اضطراب خطير للنظام العام.",url:"https://www.unhcr.org/global-trends",source:"المفوضية السامية — الاتجاهات العالمية 2025"},
+  {date:"خلال عام 2025",value:"5.4 مليون شخص",label:"اضطروا إلى عبور الحدود وطلب الأمان في بلدان أخرى.",url:"https://www.unhcr.org/global-trends",source:"المفوضية السامية — الاتجاهات العالمية 2025"},
+  {date:"نهاية 2025",value:"68.7 مليون شخص",label:"ظلوا نازحين داخل بلدانهم بسبب النزاع أو العنف.",url:"https://www.unhcr.org/global-trends",source:"المفوضية السامية — الاتجاهات العالمية 2025"}
+ ]
 },
 {
  id:"women",ar:"حقوق المرأة",en:"Women's Rights",
@@ -404,8 +241,11 @@ const issues=[
  ["لماذا تمكين المرأة مهم؟","عندما تحصل المرأة على التعليم والموارد والفرص، تستفيد الأسرة والمجتمع أيضاً. فالاستقلال الاقتصادي والمشاركة في اتخاذ القرار يساعدان على توسيع الخيارات."],
  ["ما الذي يصنع فرقاً؟","التعليم الجيد، وفرص العمل الآمنة، والمساواة أمام القانون، وخدمات الحماية والدعم النفسي والقانوني، وإشراك النساء في القرارات."]
  ],
- source:"https://www.unwomen.org/",
- sourceName:"هيئة الأمم المتحدة للمرأة"
+ source:"https://www.unwomen.org/",sourceName:"هيئة الأمم المتحدة للمرأة",
+ stats:[
+  {date:"تقديرات WHO المنشورة في 2026 عن بيانات حتى 2023",value:"840 مليون امرأة وفتاة",label:"تعرضن للعنف الجسدي و/أو الجنسي من الشريك أو للعنف الجنسي من غير الشريك مرة واحدة على الأقل خلال حياتهن؛ أي نحو واحدة من كل ثلاث.",url:"https://www.who.int/en/news-room/fact-sheets/detail/violence-against-women",source:"منظمة الصحة العالمية — العنف ضد المرأة"},
+  {date:"خلال الاثني عشر شهراً السابقة لتقديرات 2023",value:"316 مليون امرأة",label:"تعرضن لعنف جسدي و/أو جنسي من الشريك الحميم؛ هذا مؤشر محدد للعنف وليس قياساً لكل جوانب حقوق المرأة.",url:"https://unstats.un.org/sdgs/report/2026/goal-05",source:"الأمم المتحدة — تقرير أهداف التنمية المستدامة، الهدف الخامس"}
+ ]
 },
 {
  id:"poverty",ar:"الفقر وعدم المساواة",en:"Poverty & Inequality",
@@ -419,323 +259,139 @@ const issues=[
  ["كيف تتسع الفجوة؟","عندما تختلف فرص التعليم والعمل والخدمات بين منطقة وأخرى أو بين أسرة وأخرى، تنتقل آثار الحرمان إلى الجيل التالي."],
  ["ما الحلول طويلة الأمد؟","تحتاج المجتمعات إلى فرص عمل مستقرة، وتعليم ورعاية صحية ميسورين، وحماية اجتماعية، وخدمات عامة، وسياسات تقلل التفاوت."]
  ],
- source:"https://www.worldbank.org/en/topic/poverty",
- sourceName:"البنك الدولي — الفقر"
+ source:"https://www.worldbank.org/en/topic/poverty",sourceName:"البنك الدولي — الفقر",
+ stats:[
+  {date:"تقدير 2025 منشور في أكتوبر 2025",value:"نحو 831 مليون شخص",label:"كانوا يعيشون في فقر مدقع عالمياً وفق خط 3 دولارات يومياً بتعادل القوة الشرائية لعام 2021؛ وهو تقدير وليس إحصاءً فردياً مباشراً.",url:"https://thedocs.worldbank.org/en/doc/229ff18129687a785f08af7cfb28e5e1-0350012025/original/WBG-Poverty-and-Inequality-Update-Fall-2025.pdf",source:"مجموعة البنك الدولي — تحديث الفقر وعدم المساواة، أكتوبر 2025"},
+  {date:"تحديث البنك الدولي، مارس 2026 عن بيانات 2024",value:"10.4% من سكان العالم",label:"قُدرت نسبتهم ضمن الفقر المدقع في 2024؛ نذكر سنة البيانات بوضوح لأن تاريخ نشر التحديث هو 2026.",url:"https://blogs.worldbank.org/en/opendata/march-2026-global-poverty-update-from-the-world-bank--new-data-a",source:"البنك الدولي — تحديث الفقر العالمي، مارس 2026"}
+ ]
 }
 ];
-
 function t(ar,en){return lang==="ar"?ar:en}
-
-function closeMobile(){
- document.getElementById("navlinks").classList.remove("mobileOpen");
-}
-
+function closeMobile(){document.getElementById("navlinks").classList.remove("mobileOpen")}
 function closeIssueDropdown(){
  const dropdown=document.getElementById("issueDropdown");
  const button=document.getElementById("issueMenuBtn");
- dropdown.classList.remove("open");
- button.setAttribute("aria-expanded","false");
+ dropdown.classList.remove("open");button.setAttribute("aria-expanded","false")
 }
-
 function toggleIssueDropdown(){
  const dropdown=document.getElementById("issueDropdown");
  const button=document.getElementById("issueMenuBtn");
  const willOpen=!dropdown.classList.contains("open");
-
- dropdown.classList.toggle("open",willOpen);
- button.setAttribute("aria-expanded",String(willOpen));
+ dropdown.classList.toggle("open",willOpen);button.setAttribute("aria-expanded",String(willOpen))
 }
-
-function goHome(){
- currentPage="home";
- closeIssueDropdown();
- closeMobile();
- render();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function showPage(name){
- currentPage=name;
- closeIssueDropdown();
- closeMobile();
- render();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function showIssue(index){
- currentPage="issue";
- closeIssueDropdown();
- closeMobile();
- render(index);
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
+function goHome(){currentPage="home";closeIssueDropdown();closeMobile();render();window.scrollTo({top:0,behavior:"smooth"})}
+function showPage(name){currentPage=name;closeIssueDropdown();closeMobile();render();window.scrollTo({top:0,behavior:"smooth"})}
+function showIssue(index){currentPage="issue";closeIssueDropdown();closeMobile();render(index);window.scrollTo({top:0,behavior:"smooth"})}
 function renderDropdown(){
- document.getElementById("dropdownItems").innerHTML=issues.map((x,i)=>
- `<button type="button" onclick="showIssue(${i})">${String(i+1).padStart(2,"0")} — ${t(x.ar,x.en)}</button>`
- ).join("");
+ document.getElementById("dropdownItems").innerHTML=issues.map((x,i)=>`<button type="button" onclick="showIssue(${i})">${String(i+1).padStart(2,"0")} — ${t(x.ar,x.en)}</button>`).join("")
 }
-
 function homePage(){
  return `
- <section class="hero">
-  <div class="wrap heroGrid">
-   <div>
-    <div class="kicker">${t("منصة إنسانية مستقلة","AN INDEPENDENT HUMANITARIAN PLATFORM")}</div>
-    <h1>${t("لكل حكاية نبض… ولكل إنسان صوت.","Every story has a pulse. Every human deserves a voice.")}</h1>
-    <p>${t("نَبْضَهُم مساحة إنسانية تسلّط الضوء على القضايا التي تمس حياة الناس. نقترب من الحكايات الحقيقية، ونقرأ ما وراء الأرقام، ونمنح القضايا مساحة للفهم والنقاش.","NABDHUM is a human-centered platform highlighting issues that shape people's lives. We explore human stories, look beyond statistics, and create space for understanding and discussion.")}</p>
-    <button class="btnGold" onclick="showPage('about')">${t("اكتشف المنصة","Discover the platform")}</button>
-   </div>
-   <div>
-    <div class="heroImage">
-     <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1200&q=85" alt="مساعدة إنسانية">
-    </div>
-    <div class="imageCaption">${t("الإنسان أولاً — الكرامة أساس الحكاية","People first — dignity at the heart of every story")}</div>
-   </div>
-  </div>
- </section>
-
- <section class="section white">
-  <div class="wrap">
-   <div class="kicker">${t("من نحن","WHO WE ARE")}</div>
-   <h2>${t("وراء كل رقم… إنسان.","Behind every number, there is a person.")}</h2>
-   <p class="lead">${t("قد تختصر التقارير حياة الناس في أرقام ونسب مئوية، لكن كل رقم يرتبط بعائلة وطفل وأحلام وظروف حقيقية. نَبْضَهُم تحاول إعادة الإنسان إلى قلب النقاش.","Reports often reduce people's lives to numbers. But every number represents a family, a child, and real circumstances. NABDHUM puts people back at the centre of the conversation.")}</p>
-   <button class="btnOutline" onclick="showPage('about')">${t("اقرأ عن المنصة","Read about us")}</button>
-  </div>
- </section>
-
- <section class="section">
-  <div class="wrap">
-   <div class="kicker">${t("القضايا الإنسانية","HUMANITARIAN ISSUES")}</div>
-   <h2>${t("قضايا تستحق أن نسمعها","Issues that deserve to be heard")}</h2>
-   <p class="lead">${t("اختر قضية لقراءة تفاصيلها ومصادرها.","Choose an issue to explore its details and sources.")}</p>
-   <div class="grid3">${issues.map((x,i)=>`
-    <article class="card">
-     <img src="${x.image}" alt="${x.alt}">
-     <div class="cardBody">
-      <div class="number">ISSUE ${String(i+1).padStart(2,"0")}</div>
-      <h3>${t(x.ar,x.en)}</h3>
-      <p>${t(x.shortAr,x.shortEn)}</p>
-      <button onclick="showIssue(${i})">${t("اكتشف القضية ←","Explore issue →")}</button>
-     </div>
-    </article>`).join("")}
-   </div>
-  </div>
- </section>
-
- <section class="section dark">
-  <div class="wrap">
-   <div class="kicker">${t("مساحات إنسانية","HUMAN STORIES")}</div>
-   <h2>${t("من الحكاية إلى المعرفة والعمل","From stories to knowledge and action")}</h2>
-   <div class="featureGrid">
-    ${featureCard("voices","◉","أصوات من الواقع","Real Voices","حكايات وتجارب إنسانية تُروى باحترام وكرامة.","Human experiences and stories told with respect and dignity.")}
-    ${featureCard("reports","▤","التقارير","Reports","مواد تحليلية ومعلومات موثقة ومصادر واضحة.","Research, analysis, documented information, and clear sources.")}
-    ${featureCard("initiatives","✳","المبادرات","Initiatives","مساحة لعرض الحلول والأفكار والمبادرات المجتمعية.","A space for solutions, ideas, and community initiatives.")}
-    ${featureCard("arab","⌖","من العالم العربي","From the Arab World","قضايا وتجارب من المجتمعات العربية بتنوعها.","Issues and experiences from diverse Arab communities.")}
-   </div>
-  </div>
- </section>
-
- <section class="section white">
-  <div class="wrap">
-   <div class="kicker">${t("كيف نطوّر نَبْضَهُم؟","HOW WE ARE BUILDING NABDHUM")}</div>
-   <h2>${t("خطة التطوير","Development Roadmap")}</h2>
-   <p class="lead">${t("خمس مراحل لبناء منصة إنسانية واضحة وموثوقة وقابلة للنمو.","Five stages for building a clear, trustworthy, and growing humanitarian platform.")}</p>
-   ${roadmap()}
-   <button class="btnOutline" onclick="showPage('roadmap')">${t("شاهد خطة التنفيذ كاملة","View the full roadmap")}</button>
-  </div>
- </section>
-
- <section class="section">
-  <div class="wrap">
-   <div class="kicker">${t("صاحب الفكرة","THE FOUNDER")}</div>
-   <h2>${t("عن المؤسس","About the Founder")}</h2>
-   <p class="lead">${t("تعرّف على صاحب فكرة نَبْضَهُم ورؤيته للمشروع.","Meet the founder of NABDHUM and learn about his vision.")}</p>
-   <button class="btnGold" onclick="showPage('founder')">${t("اكتشف قصة المؤسس","Meet the founder")}</button>
-  </div>
- </section>`;
+ <section class="hero"><div class="wrap heroGrid"><div>
+  <div class="kicker">${t("منصة إنسانية مستقلة","AN INDEPENDENT HUMANITARIAN PLATFORM")}</div>
+  <h1>${t("لكل حكاية نبض… ولكل إنسان صوت.","Every story has a pulse. Every human deserves a voice.")}</h1>
+  <p>${t("نَبْضَهُم مساحة إنسانية تسلّط الضوء على القضايا التي تمس حياة الناس. نقترب من الحكايات الحقيقية، ونقرأ ما وراء الأرقام، ونمنح القضايا مساحة للفهم والنقاش.","NABDHUM is a human-centered platform highlighting issues that shape people's lives. We explore human stories, look beyond statistics, and create space for understanding and discussion.")}</p>
+  <button class="btnGold" onclick="showPage('about')">${t("اكتشف المنصة","Discover the platform")}</button>
+ </div><div><div class="heroImage"><img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1200&q=85" alt="مساعدة إنسانية"></div>
+ <div class="imageCaption">${t("الإنسان أولاً — الكرامة أساس الحكاية","People first — dignity at the heart of every story")}</div></div></div></section>
+ <section class="section white"><div class="wrap">
+  <div class="kicker">${t("من نحن","WHO WE ARE")}</div><h2>${t("وراء كل رقم… إنسان.","Behind every number, there is a person.")}</h2>
+  <p class="lead">${t("قد تختصر الإحصاءات حياة الناس في أرقام ونسب مئوية، لكن كل رقم يرتبط بأشخاص وعائلات وظروف حقيقية. تسعى نَبْضَهُم إلى شرح السياق الإنساني وراء البيانات.","Statistics can summarize a crisis, but every figure represents people, families, and real circumstances. NABDHUM explains the human context behind the data.")}</p>
+  <button class="btnOutline" onclick="showPage('about')">${t("اقرأ عن المنصة","Read about us")}</button>
+ </div></section>
+ <section class="section"><div class="wrap">
+  <div class="kicker">${t("القضايا الإنسانية","HUMANITARIAN ISSUES")}</div><h2>${t("قضايا تستحق أن نسمعها","Issues that deserve to be heard")}</h2>
+  <p class="lead">${t("اختر قضية لقراءة تفاصيلها ومصادرها.","Choose an issue to explore its details and sources.")}</p>
+  <div class="grid3">${issues.map((x,i)=>`<article class="card">
+   <img src="${x.image}" alt="${x.alt}"><div class="cardBody">
+   <div class="number">ISSUE ${String(i+1).padStart(2,"0")}</div><h3>${t(x.ar,x.en)}</h3>
+   <p>${t(x.shortAr,x.shortEn)}</p><button onclick="showIssue(${i})">${t("اكتشف القضية ←","Explore issue →")}</button>
+  </div></article>`).join("")}</div>
+ </div></section>
+ <section class="section white"><div class="wrap">
+  <div class="kicker">${t("كيف نطوّر نَبْضَهُم؟","HOW WE ARE BUILDING NABDHUM")}</div><h2>${t("خطة التطوير","Development Roadmap")}</h2>
+  <p class="lead">${t("خمس مراحل لبناء منصة إنسانية واضحة وموثوقة وقابلة للنمو.","Five stages for building a clear, trustworthy, and growing humanitarian platform.")}</p>
+  ${roadmap()}<button class="btnOutline" onclick="showPage('roadmap')">${t("شاهد خطة التنفيذ كاملة","View the full roadmap")}</button>
+ </div></section>
+ <section class="section"><div class="wrap">
+  <div class="kicker">${t("صاحب الفكرة","THE FOUNDER")}</div><h2>${t("عن المؤسس","About the Founder")}</h2>
+  <p class="lead">${t("تعرّف على صاحب فكرة نَبْضَهُم ورؤيته للمشروع.","Meet the founder of NABDHUM and learn about his vision.")}</p>
+  <button class="btnGold" onclick="showPage('founder')">${t("اكتشف قصة المؤسس","Meet the founder")}</button>
+ </div></section>`
 }
-
-function featureCard(id,icon,ar,en,descAr,descEn){
- return `<div class="feature">
-  <div class="symbol">${icon}</div><h3>${t(ar,en)}</h3>
-  <p>${t(descAr,descEn)}</p>
-  <button class="btnOutline" onclick="showPage('${id}')">${t("اكتشف المزيد","Explore more")}</button>
- </div>`;
-}
-
 function roadmap(){
  const phases=[
-  ["إتقان الموقع","Perfect the website","الخطوط، الصور، الألوان، النصوص، الترجمة، وتجربة الهاتف والكمبيوتر.","Fonts, images, colours, text, translation, and mobile and desktop experience."],
-  ["بناء المحتوى","Build the content","كتابة ستة ملفات إنسانية عميقة وموثقة، ملف لكل قضية.","Create six in-depth, documented human-interest dossiers, one for each issue."],
-  ["إضافة الأقسام","Add new sections","تطوير أصوات من الواقع، والتقارير، والمبادرات، ومن العالم العربي.","Develop Real Voices, Reports, Initiatives, and From the Arab World."],
-  ["إطلاق الهوية","Launch the identity","الشعار النهائي، وصفحات التواصل، والتعريف بالمؤسس والمشروع.","Final logo, social media pages, and founder and project profiles."],
-  ["الإطلاق الرسمي","Official launch","اختبار الروابط واللغتين والسرعة، ثم نشر المنصة للجمهور.","Test links, both languages, and speed, then launch to the public."]
+ ["إتقان الموقع","Perfect the website","الخطوط، الصور، الألوان، النصوص، الترجمة، وتجربة الهاتف والكمبيوتر.","Fonts, images, colours, text, translation, and mobile and desktop experience."],
+ ["بناء المحتوى","Build the content","كتابة ستة ملفات إنسانية عميقة وموثقة، ملف لكل قضية.","Create six in-depth, documented human-interest dossiers, one for each issue."],
+ ["إضافة الأقسام","Add new sections","تعميق ملفات القضايا الستة بالأرقام والتواريخ والمصادر الموثوقة.","Expand all six issue dossiers with figures, dates, and reliable sources."],
+ ["إطلاق الهوية","Launch the identity","الشعار النهائي، وصفحات التواصل، والتعريف بالمؤسس والمشروع.","Final logo, social media pages, and founder and project profiles."],
+ ["الإطلاق الرسمي","Official launch","اختبار الروابط واللغتين والسرعة، ثم نشر المنصة للجمهور.","Test links, both languages, and speed, then launch to the public."]
  ];
- return `<div class="roadmap">${phases.map((p,i)=>`
-  <div class="phase"><div class="num">PHASE 0${i+1}</div>
-   <h3>${t(p[0],p[1])}</h3><p>${t(p[2],p[3])}</p>
-  </div>`).join("")}</div>`;
+ return `<div class="roadmap">${phases.map((p,i)=>`<div class="phase"><div class="num">PHASE 0${i+1}</div><h3>${t(p[0],p[1])}</h3><p>${t(p[2],p[3])}</p></div>`).join("")}</div>`
 }
-
 function aboutPage(){
- return `
- <section class="pageHero"><div class="wrap">
-  <div class="kicker">NABDHUM / ABOUT</div>
-  <h1>${t("عن منصة نَبْضَهُم","About NABDHUM")}</h1>
-  <p>${t("مساحة إنسانية لفهم القضايا التي تمس حياة الناس، والاستماع إلى قصصهم، والبحث عن المعرفة والحلول.","A human-centered space to understand the issues affecting people's lives, listen to their stories, and explore knowledge and solutions.")}</p>
- </div></section>
+ return `<section class="pageHero"><div class="wrap"><div class="kicker">NABDHUM / ABOUT</div>
+ <h1>${t("عن منصة نَبْضَهُم","About NABDHUM")}</h1>
+ <p>${t("مساحة إنسانية لفهم القضايا التي تمس حياة الناس، والاستماع إلى قصصهم، والبحث عن المعرفة والحلول.","A human-centered space to understand the issues affecting people's lives, listen to their stories, and explore knowledge and solutions.")}</p></div></section>
  <section class="section"><div class="wrap">
-  <div class="contentBox"><h3>${t("ما هي نَبْضَهُم؟","What is NABDHUM?")}</h3>
-   <p>${t("نَبْضَهُم منصة إنسانية مستقلة تهتم بالقضايا الاجتماعية والإنسانية. تسعى إلى تقديم محتوى يشرح خلفية القضايا وتأثيرها على الأفراد والعائلات والمجتمعات، مع الاهتمام بالمصادر والكرامة الإنسانية.","NABDHUM is an independent humanitarian platform focused on social and human issues. It aims to explain the background of issues and their impact on individuals, families, and communities, while respecting sources and human dignity.")}</p>
-  </div>
-  <div class="contentBox"><h3>${t("رسالتنا","Our Mission")}</h3>
-   <p>${t("إيصال القضايا الإنسانية بوضوح وصدق، وتقديم مساحة تحترم الأشخاص الذين تقف خلف كل قصة، وتساعد القارئ على فهم ما وراء العناوين والأرقام.","To communicate humanitarian issues clearly and honestly, respect the people behind every story, and help readers understand what lies beyond headlines and statistics.")}</p>
-  </div>
-  <div class="contentBox"><h3>${t("رؤيتنا","Our Vision")}</h3>
-   <p>${t("أن تصبح نَبْضَهُم مساحة معرفية موثوقة تربط القصص الإنسانية بالمعلومات الموثقة، وتفتح المجال للحوار والتعاون والأفكار التي تدعم الإنسان.","To become a trusted knowledge space connecting human stories with documented information and encouraging dialogue, cooperation, and ideas that support people.")}</p>
-  </div>
-  <div class="contentBox"><h3>${t("قيمنا","Our Values")}</h3>
-   <ul>
-    <li>${t("كرامة الإنسان واحترام خصوصيته.","Human dignity and respect for privacy.")}</li>
-    <li>${t("الدقة والتحقق من المعلومات والمصادر.","Accuracy and source verification.")}</li>
-    <li>${t("الإنصاف وعدم التمييز.","Fairness and non-discrimination.")}</li>
-    <li>${t("الاستماع إلى التجارب الإنسانية دون استغلالها.","Listening to human experiences without exploiting them.")}</li>
-    <li>${t("الشفافية في عرض المعلومات وحدود ما نعرفه.","Transparency about information and its limitations.")}</li>
-   </ul>
-  </div>
-  <div class="quote">${t("نحن لا نرى الأرقام وحدها؛ نرى البشر والحكايات والآمال التي تقف خلفها.","We do not see numbers alone; we see the people, stories, and hopes behind them.")}</div>
-  <button class="btnGold" onclick="goHome()">${t("العودة للرئيسية","Back to Home")}</button>
- </div></section>`;
+ <div class="contentBox"><h3>${t("ما هي نَبْضَهُم؟","What is NABDHUM?")}</h3><p>${t("نَبْضَهُم منصة إنسانية مستقلة تهتم بالقضايا الاجتماعية والإنسانية. تسعى إلى تقديم محتوى يشرح خلفية القضايا وتأثيرها على الأفراد والعائلات والمجتمعات، مع الاهتمام بالمصادر والكرامة الإنسانية.","NABDHUM is an independent humanitarian platform focused on social and human issues. It aims to explain the background of issues and their impact on individuals, families, and communities, while respecting sources and human dignity.")}</p></div>
+ <div class="contentBox"><h3>${t("رسالتنا","Our Mission")}</h3><p>${t("إيصال القضايا الإنسانية بوضوح وصدق، وتقديم مساحة تحترم الأشخاص الذين تقف خلف كل قصة، وتساعد القارئ على فهم ما وراء العناوين والأرقام.","To communicate humanitarian issues clearly and honestly, respect the people behind every story, and help readers understand what lies beyond headlines and statistics.")}</p></div>
+ <div class="contentBox"><h3>${t("رؤيتنا","Our Vision")}</h3><p>${t("أن تصبح نَبْضَهُم مساحة معرفية موثوقة تربط القصص الإنسانية بالمعلومات الموثقة، وتفتح المجال للحوار والتعاون والأفكار التي تدعم الإنسان.","To become a trusted knowledge space connecting human stories with documented information and encouraging dialogue, cooperation, and ideas that support people.")}</p></div>
+ <div class="contentBox"><h3>${t("قيمنا","Our Values")}</h3><ul>
+ <li>${t("كرامة الإنسان واحترام خصوصيته.","Human dignity and respect for privacy.")}</li><li>${t("الدقة والتحقق من المعلومات والمصادر.","Accuracy and source verification.")}</li><li>${t("الإنصاف وعدم التمييز.","Fairness and non-discrimination.")}</li><li>${t("الاستماع إلى التجارب الإنسانية دون استغلالها.","Listening to human experiences without exploiting them.")}</li><li>${t("الشفافية في عرض المعلومات وحدود ما نعرفه.","Transparency about information and its limitations.")}</li></ul></div>
+ <div class="quote">${t("نحن لا نرى الأرقام وحدها؛ نرى البشر والحكايات والآمال التي تقف خلفها.","We do not see numbers alone; we see the people, stories, and hopes behind them.")}</div>
+ <button class="btnGold" onclick="goHome()">${t("العودة للرئيسية","Back to Home")}</button></div></section>`
 }
-
 function founderPage(){
- return `
- <section class="pageHero"><div class="wrap">
-  <div class="kicker">THE FOUNDER</div>
-  <h1>${t("المؤسس","The Founder")}</h1>
-  <p>${t("الفكرة تبدأ من شخص يؤمن أن لكل إنسان قصة تستحق أن تُسمع.","An idea begins with someone who believes every person has a story worth hearing.")}</p>
- </div></section>
- <section class="section"><div class="wrap">
-  <div class="founder">
-   <img src="https://raw.githubusercontent.com/rafi92-maker/nabdhum/main/Rafi.jpeg" alt="رافي الهنـداوي">
-   <div>
-    <div class="kicker">FOUNDER OF NABDHUM</div>
-    <h2>رافي الهنـداوي | Rafi Alhendawi</h2>
-    <p>${t("درستُ الأدب العربي في سوريا، وأواصل اليوم دراسة اللغة الإنجليزية للأغراض الأكاديمية في كلية هامبر بكندا. تنقلت خبرتي بين مجالات الصحافة والإعلام والتصوير الفوتوغرافي والسياحة، كما عملت في بيع الفضة والحرير والتجارة.","I studied Arabic Literature in Syria and am currently studying English for Academic Purposes at Humber College in Canada. My experience spans journalism, media, photography, tourism, and the trade of silver and silk.")}</p>
-    <p>${t("جاءت فكرة نَبْضَهُم من إيماني بأن القصص الإنسانية تستحق أن تُروى بصدق واحترام، وأن المعرفة قد تكون بداية التغيير. أطمح إلى تطوير هذه المنصة لتكون مساحة تنقل القضايا من مجرد عناوين إلى فهم أعمق للناس والظروف التي يعيشونها.","NABDHUM grew from my belief that human stories deserve to be told with honesty and respect, and that knowledge can be the beginning of change. I hope to develop this platform into a space that moves beyond headlines toward a deeper understanding of people and their circumstances.")}</p>
-    <div class="projectBox">
-     <h3>LeapLingo | ليب لينغو</h3>
-     <p>${t("إلى جانب نَبْضَهُم، أعمل على تطوير LeapLingo، وهي منصة تعليمية تهدف إلى مساعدة الأشخاص على تعلم اللغة الإنجليزية من الصفر بطريقة سهلة وتفاعلية، من خلال المفردات والقواعد والأفعال والتدريب والتمارين التعليمية.","Alongside NABDHUM, I am developing LeapLingo, an educational platform designed to help people learn English from the beginning through vocabulary, grammar, verbs, practice, and interactive exercises.")}</p>
-     <a href="https://rafi92-maker.github.io/Leap-lingo/" target="_blank" rel="noopener">Visit LeapLingo ↗</a>
-    </div>
-   </div>
-  </div>
- </div></section>`;
+ return `<section class="pageHero"><div class="wrap"><div class="kicker">THE FOUNDER</div>
+ <h1>${t("المؤسس","The Founder")}</h1><p>${t("الفكرة تبدأ من شخص يؤمن أن لكل إنسان قصة تستحق أن تُسمع.","An idea begins with someone who believes every person has a story worth hearing.")}</p></div></section>
+ <section class="section"><div class="wrap"><div class="founder">
+ <img src="Rafi.jpeg" alt="رافي الهنداوي">
+ <div><div class="kicker">FOUNDER OF NABDHUM</div><h2>رافي الهنداوي | Rafi Alhendawi</h2>
+ <p>${t("درستُ الأدب العربي في سوريا، وأواصل اليوم دراسة اللغة الإنجليزية للأغراض الأكاديمية في كلية هامبر بكندا. تنقلت خبرتي بين مجالات الصحافة والإعلام والتصوير الفوتوغرافي والسياحة، كما عملت في بيع الفضة والحرير والتجارة.","I studied Arabic Literature in Syria and am currently studying English for Academic Purposes at Humber College in Canada. My experience spans journalism, media, photography, tourism, and the trade of silver and silk.")}</p>
+ <p>${t("جاءت فكرة نَبْضَهُم من إيماني بأن القصص الإنسانية تستحق أن تُروى بصدق واحترام، وأن المعرفة قد تكون بداية التغيير. أطمح إلى تطوير هذه المنصة لتكون مساحة تنقل القضايا من مجرد عناوين إلى فهم أعمق للناس والظروف التي يعيشونها.","NABDHUM grew from my belief that human stories deserve to be told with honesty and respect, and that knowledge can be the beginning of change. I hope to develop this platform into a space that moves beyond headlines toward a deeper understanding of people and their circumstances.")}</p>
+ <div class="projectBox"><h3>LeapLingo | ليب لينغو</h3>
+ <p>${t("إلى جانب نَبْضَهُم، أعمل على تطوير LeapLingo، وهي منصة تعليمية تهدف إلى مساعدة الأشخاص على تعلم اللغة الإنجليزية من الصفر بطريقة سهلة وتفاعلية، من خلال المفردات والقواعد والأفعال والتدريب والتمارين التعليمية.","Alongside NABDHUM, I am developing LeapLingo, an educational platform designed to help people learn English from the beginning through vocabulary, grammar, verbs, practice, and interactive exercises.")}</p>
+ <a href="https://rafi92-maker.github.io/Leap-lingo/" target="_blank" rel="noopener">Visit LeapLingo ↗</a></div></div></div></div></section>`
 }
-
 function issuePage(index){
  const x=issues[index];
- return `
- <section class="pageHero"><div class="wrap">
-  <div class="kicker">NABDHUM / ISSUE ${String(index+1).padStart(2,"0")}</div>
-  <h1>${t(x.ar,x.en)}</h1>
-  <p>${t(x.shortAr,x.shortEn)}</p>
- </div></section>
+ return `<section class="pageHero"><div class="wrap"><div class="kicker">NABDHUM / ISSUE ${String(index+1).padStart(2,"0")}</div>
+ <h1>${t(x.ar,x.en)}</h1><p>${t(x.shortAr,x.shortEn)}</p></div></section>
  <section class="section"><div class="wrap">
-  <button class="backBtn" onclick="goHome()">← ${t("العودة إلى الرئيسية","Back to Home")}</button>
-  <div class="issueDetailHero">
-   <div><img src="${x.image}" alt="${x.alt}"></div>
-   <div><div class="kicker">${t("ملف القضية","ISSUE PROFILE")}</div>
-    <h2>${t(x.ar,x.en)}</h2>
-    <p class="lead">${t(x.shortAr,x.shortEn)}</p>
-   </div>
-  </div>
-  <article class="article">
-   ${x.sections.map(s=>`<h3>${t(s[0],s[0])}</h3><p>${t(s[1],s[1])}</p>`).join("")}
-   <div class="sourceNote">
-    <strong>${t("مصدر للقراءة والتحقق:","Source for further reading and verification:")}</strong><br>
-    <a href="${x.source}" target="_blank" rel="noopener">${x.sourceName}</a>
-    <p>${t("ملاحظة تحريرية: هذه صفحة تعريفية أولية. يجب مراجعة المصدر الأصلي وتحديث المعلومات قبل نشر أرقام أو تفاصيل إضافية.","Editorial note: This is an introductory page. Original sources should be reviewed and information updated before publishing additional figures or details.")}</p>
-   </div>
-  </article>
- </div></section>`;
+ <button class="backBtn" onclick="goHome()">← ${t("العودة إلى الرئيسية","Back to Home")}</button>
+ <div class="issueDetailHero"><div><img src="${x.image}" alt="${x.alt}"></div><div><div class="kicker">${t("ملف القضية","ISSUE PROFILE")}</div><h2>${t(x.ar,x.en)}</h2><p class="lead">${t(x.shortAr,x.shortEn)}</p></div></div>
+ <div class="statsIntro"><div class="kicker">${t("أرقام موثقة وسياقها الزمني","VERIFIED FIGURES & TIMEFRAME")}</div><h2>${t("ماذا تقول البيانات؟","What do the data tell us?")}</h2>
+ <p>${t("كل رقم أدناه مرتبط بمصدر وفترة زمنية محددة. انتبه إلى أن سنة نشر التقرير قد تختلف عن السنة التي تقيسها البيانات، كما تختلف التعريفات وطرق القياس بين المؤسسات.","Each figure below is linked to a source and a defined timeframe. The report publication year may differ from the year measured, and definitions and methods vary across organizations.")}</p></div>
+ <div class="statsGrid">${(x.stats||[]).map(st=>`<div class="statCard"><small>${st.date}</small><strong>${st.value}</strong><p>${st.label}</p><a href="${st.url}" target="_blank" rel="noopener">${t("المصدر: ","Source: ")}${st.source} ↗</a></div>`).join("")}</div>
+ <article class="article">${x.sections.map(s=>`<h3>${s[0]}</h3><p>${s[1]}</p>`).join("")}
+ <div class="sourceNote"><strong>${t("مصدر للقراءة والتحقق:","Source for further reading and verification:")}</strong><br>
+ <a href="${x.source}" target="_blank" rel="noopener">${x.sourceName}</a>
+ <p>${t("ملاحظة تحريرية: هذه صفحة تعريفية أولية. يجب مراجعة المصدر الأصلي وتحديث المعلومات قبل نشر أرقام أو تفاصيل إضافية.","Editorial note: This is an introductory page. Original sources should be reviewed and information updated before publishing additional figures or details.")}</p></div></article>
+ </div></section>`
 }
-
-function simpleSectionPage(kind){
- const data={
- voices:["أصوات من الواقع","Real Voices","هنا سننشر قصصاً وتجارب إنسانية بموافقة أصحابها، مع حماية الخصوصية والكرامة وعدم استغلال المعاناة.","This section will feature human stories and experiences shared with consent, protecting privacy and dignity."],
- reports:["التقارير","Reports","هنا سنضع تقارير تحليلية مبنية على بيانات ومصادر موثوقة، مع ذكر تاريخ النشر والمراجع وحدود المعلومات.","This section will host analytical reports based on reliable data and sources, with publication dates, references, and limitations."],
- initiatives:["المبادرات","Initiatives","هنا سنعرض مبادرات مجتمعية وأفكاراً عملية تساعد في الاستجابة للقضايا الإنسانية والاجتماعية.","This section will present community initiatives and practical ideas responding to humanitarian and social issues."],
- arab:["من العالم العربي","From the Arab World","مساحة لتسليط الضوء على قضايا وتجارب من سوريا والعراق وفلسطين ولبنان واليمن وبقية المجتمعات العربية.","A space highlighting issues and experiences from Syria, Iraq, Palestine, Lebanon, Yemen, and other Arab communities."],
- roadmap:["خطة التنفيذ","Development Roadmap","خمس مراحل لبناء المنصة وتطويرها وصولاً إلى الإطلاق الرسمي.","Five stages for building and developing the platform toward its official launch."]
- };
- const d=data[kind];
- return `
- <section class="pageHero"><div class="wrap">
-  <div class="kicker">NABDHUM / ${kind.toUpperCase()}</div>
-  <h1>${t(d[0],d[1])}</h1>
-  <p>${t(d[2],d[3])}</p>
- </div></section>
- <section class="section"><div class="wrap">
-  <button class="backBtn" onclick="goHome()">← ${t("العودة إلى الرئيسية","Back to Home")}</button>
-  ${kind==="roadmap"?roadmap():`
-   <div class="contentBox">
-    <h3>${t("هذا القسم قيد التطوير","This section is being developed")}</h3>
-    <p>${t("سيتم إضافة محتوى موثق إلى هذا القسم تدريجياً. لن ننشر قصصاً شخصية أو أرقاماً غير متحقق منها، وسنحرص على توضيح المصادر واحترام خصوصية الأشخاص.","Documented content will be added to this section gradually. We will not publish unverified personal stories or figures, and will identify sources and respect people's privacy.")}</p>
-   </div>`}
-  <button class="btnGold" onclick="goHome()">${t("العودة للرئيسية","Back to Home")}</button>
- </div></section>`;
-}
-
 function render(issueIndex){
  const app=document.getElementById("app");
  if(currentPage==="home")app.innerHTML=homePage();
  else if(currentPage==="about")app.innerHTML=aboutPage();
  else if(currentPage==="founder")app.innerHTML=founderPage();
  else if(currentPage==="issue")app.innerHTML=issuePage(issueIndex);
- else app.innerHTML=simpleSectionPage(currentPage);
+ else if(currentPage==="roadmap")app.innerHTML=`<section class="pageHero"><div class="wrap"><h1>${t("خطة التنفيذ","Development Roadmap")}</h1></div></section><section class="section"><div class="wrap">${roadmap()}</div></section>`;
  document.title="نَبْضَهُم | The Pulse of Humanity";
 }
-
 function translateStatic(){
- document.querySelectorAll("[data-ar]").forEach(el=>{
-  el.textContent=lang==="ar"?el.dataset.ar:el.dataset.en;
- });
- document.documentElement.lang=lang;
- document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(el=>{el.textContent=lang==="ar"?el.dataset.ar:el.dataset.en});
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  document.body.classList.toggle("en",lang==="en");
  document.getElementById("langBtn").textContent=lang==="ar"?"English":"العربية";
- renderDropdown();
- render();
- closeIssueDropdown();
+ renderDropdown();render();closeIssueDropdown();
 }
-
-document.getElementById("issueMenuBtn").addEventListener("click",(e)=>{
- e.preventDefault();
- e.stopPropagation();
- toggleIssueDropdown();
-});
-
-document.addEventListener("click",(e)=>{
- const menu=document.getElementById("navDrop");
- if(!menu.contains(e.target)){
-  closeIssueDropdown();
- }
-});
-
-document.getElementById("langBtn").addEventListener("click",()=>{
- lang=lang==="ar"?"en":"ar";
- translateStatic();
-});
-
-document.getElementById("menuToggle").addEventListener("click",()=>{
- document.getElementById("navlinks").classList.toggle("mobileOpen");
-});
-
-renderDropdown();
-render();
+document.getElementById("issueMenuBtn").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();toggleIssueDropdown()});
+document.addEventListener("click",e=>{if(!document.getElementById("navDrop").contains(e.target))closeIssueDropdown()});
+document.getElementById("langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";translateStatic()});
+document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("mobileOpen"));
+renderDropdown();render();
 </script>
-
 </body>
 </html>
+
