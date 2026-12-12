@@ -1,297 +1,32 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#142b3a">
-<meta name="description" content="NABDHUM — The Pulse of Humanity">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="نَبْضَهُم — منصة إنسانية لفهم القضايا التي تمس حياة الإنسان">
 <title>نَبْضَهُم | The Pulse of Humanity</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#142b3a;--navy2:#203e50;--gold:#b58a4b;--goldlight:#ead9b9;--paper:#f7f5ef;--white:#fff;--ink:#263743;--muted:#687781;--line:#e8e2d8;--shadow:0 12px 35px #142b3a12}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans Arabic","DM Sans",sans-serif;line-height:1.9;font-size:16px}
-body.en{font-family:"DM Sans","Noto Sans Arabic",sans-serif}
-button,a{font:inherit}button{cursor:pointer}a{color:inherit}img{max-width:100%;display:block}
-.wrap{width:min(1160px,92%);margin:auto}
-header{position:sticky;top:0;z-index:100;background:#f7f5eff2;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{text-decoration:none;color:var(--navy);line-height:1.15}
-.brand strong{font-size:31px;font-weight:800;letter-spacing:-1px}
-.brand small{display:block;font:700 10px "DM Sans",sans-serif;letter-spacing:3px;color:var(--gold);direction:ltr}
-.navlinks{display:flex;align-items:center;gap:22px}
-.navlinks a,.navDropBtn{border:0;background:none;text-decoration:none;color:var(--navy);font-size:14px;font-weight:700;padding:10px 3px}
-.navlinks a:hover,.navDropBtn:hover{color:var(--gold)}
-.navDropBtn{display:flex;align-items:center;gap:7px;cursor:pointer}
-.navDrop{position:relative}
-.dropdown{display:none;position:absolute;top:calc(100% + 8px);right:0;width:280px;padding:10px;background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 15px 35px #142b3a25;z-index:9999}
-html[dir="ltr"] .dropdown{right:auto;left:0}
-.dropdown.open{display:block}
-.dropdown button{display:block;width:100%;text-align:start;border:0;background:white;color:var(--navy);padding:12px;border-radius:6px;font-size:14px;cursor:pointer}
-.dropdown button:hover{background:var(--paper);color:var(--gold)}
-.langBtn{border:1px solid var(--gold);border-radius:30px;padding:8px 17px;background:transparent;color:var(--navy);font-weight:700}
-.langBtn:hover{background:var(--goldlight)}
-.menuToggle{display:none;background:none;border:0;color:var(--navy);font-size:25px}
-.page{min-height:65vh}
-.section{padding:76px 0}
-.section.white{background:white}
-.section.dark{background:var(--navy);color:white}
-.kicker{color:var(--gold);font-size:13px;font-weight:800;letter-spacing:.05em}
-h1,h2,h3,h4{line-height:1.45}
-h2{font-size:clamp(29px,4vw,42px);color:var(--navy);margin:8px 0 16px}
-.dark h2{color:#f4e7d0}
-.lead{font-size:18px;color:var(--muted);max-width:780px}
-.dark .lead{color:#d8e0e3}
-.btnGold{display:inline-block;background:var(--gold);color:var(--navy);border:0;padding:12px 23px;border-radius:5px;text-decoration:none;font-weight:800}
-.btnGold:hover{background:var(--goldlight)}
-.btnOutline{display:inline-block;background:transparent;color:var(--navy);border:1px solid var(--gold);padding:10px 20px;border-radius:5px;text-decoration:none;font-weight:700}
-.btnOutline:hover{background:var(--goldlight)}
-.backBtn{background:transparent;border:1px solid var(--gold);padding:9px 18px;border-radius:30px;color:var(--navy);font-weight:700;margin-bottom:28px}
-.hero{background:var(--navy);color:white;padding:80px 0}
-.heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
-.hero h1{font-size:clamp(38px,5vw,61px);color:#f5ead6;margin:15px 0}
-.hero p{font-size:18px;color:#dbe2e4;max-width:650px}
-.heroImage{height:420px;border-radius:12px;overflow:hidden;border:1px solid #ffffff30}
-.heroImage img{width:100%;height:100%;object-fit:cover}
-.imageCaption{font-size:12px;color:var(--muted);margin-top:8px}
-.hero .imageCaption{color:#c6d0d3}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
-.card img{width:100%;height:190px;object-fit:cover}
-.cardBody{padding:22px}
-.card h3{color:var(--navy);font-size:20px;margin:4px 0 8px}
-.card p{color:var(--muted);font-size:15px;margin:0 0 15px}
-.card .number{color:var(--gold);font:800 12px "DM Sans",sans-serif}
-.card button{border:0;background:none;color:#916a32;font-weight:800;padding:5px 0}
-.pageHero{background:var(--navy);color:white;padding:55px 0}
-.pageHero h1{font-size:clamp(34px,5vw,49px);color:#f5ead6;margin:8px 0}
-.pageHero p{color:#d9e1e3;font-size:18px;max-width:800px}
-.contentBox{background:white;padding:30px;border:1px solid var(--line);border-radius:10px;margin:22px 0}
-.contentBox h3{color:var(--navy);font-size:22px;margin:0 0 10px}
-.contentBox p{color:#52616b}
-.contentBox ul{padding-inline-start:25px;color:#52616b}
-.quote{border-inline-start:3px solid var(--gold);background:#f6f2e9;padding:20px 24px;margin:25px 0;color:var(--navy);font-size:19px}
-.issueDetailHero{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;margin:20px 0 35px}
-.issueDetailHero img{width:100%;height:350px;object-fit:cover;border-radius:10px}
-.issueDetailHero h2{font-size:35px}
-.article{background:white;border:1px solid var(--line);border-radius:10px;padding:30px;max-width:900px}
-.article h3{color:var(--navy);margin:25px 0 8px;font-size:22px}
-.article p{color:#4e5e67;line-height:2}
-.article a{color:#916a32;font-weight:700;overflow-wrap:anywhere}
-.sourceNote{background:#f6f2e9;padding:17px;border-radius:7px;color:#52616b;font-size:14px;margin-top:25px}
-.statsIntro{max-width:900px;margin:42px 0 18px}
-.statsIntro h2{font-size:30px;margin:5px 0}
-.statsIntro p{color:var(--muted);max-width:850px}
-.statsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 35px}
-.statCard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:9px;padding:20px;box-shadow:var(--shadow)}
-.statCard small{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:10px}
-.statCard strong{display:block;color:var(--navy);font-size:clamp(22px,2.6vw,30px);line-height:1.4}
-.statCard p{color:#52616b;font-size:14px;line-height:1.85}
-.statCard a{font-size:13px;color:#916a32;font-weight:800}
-.founder{display:grid;grid-template-columns:280px 1fr;gap:38px;background:var(--navy);color:white;padding:35px;border-radius:12px}
-.founder img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:2px solid var(--gold)}
-.founder h2{color:#f4e7d0;margin-top:0}
-.founder p{color:#d9e1e3}
-.projectBox{border-top:1px solid #ffffff35;margin-top:25px;padding-top:20px}
-.projectBox h3{color:#f4e7d0}
-.projectBox a{color:var(--goldlight);font-weight:800}
-footer{background:#102431;color:#c6d0d3;padding:35px 0;text-align:center}
-footer strong{display:block;color:#f4e7d0;font-size:25px}
-footer small{display:block;margin-top:8px}
-@media(max-width:900px){.grid3{grid-template-columns:repeat(2,1fr)}.heroGrid{gap:28px}.statsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){
- .nav{min-height:70px}.brand strong{font-size:25px}.menuToggle{display:block}
- .navlinks{display:none;position:absolute;top:70px;right:0;left:0;background:var(--paper);padding:15px 5%;border-bottom:1px solid var(--line);align-items:stretch;flex-direction:column;gap:8px;max-height:calc(100vh - 70px);overflow-y:auto}
- .navlinks.mobileOpen{display:flex}.navlinks a,.navDropBtn{display:block;text-align:start;padding:10px}.navDropBtn{display:flex;width:100%}.navDrop{width:100%}
- .dropdown{position:static;width:100%;box-shadow:none;margin-top:5px}
- .hero{padding:48px 0}.heroGrid,.issueDetailHero,.founder{grid-template-columns:1fr}
- .heroImage{height:280px}.section{padding:55px 0}.grid3{grid-template-columns:1fr}
- .founder{padding:23px}.founder img{max-width:220px}
- .article{padding:21px}.issueDetailHero img{height:260px}.statsGrid{grid-template-columns:1fr}
-}
-</style>
-</head>
+:root{--ink:#172d3b;--navy:#102735;--gold:#c19a5b;--cream:#f7f4ed;--paper:#fffefa;--muted:#687780;--line:#e6e0d5;--green:#607b68;--shadow:0 14px 36px #10273512}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/2 "IBM Plex Sans Arabic",sans-serif}body.en{font-family:"DM Sans","IBM Plex Sans Arabic",sans-serif}a{color:inherit}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}img{display:block;max-width:100%}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:50;background:#fbf9f3f2;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{text-decoration:none;color:var(--ink);line-height:1.2}.brand b{font-size:29px;letter-spacing:-1px}.brand small{display:block;font:700 9px "DM Sans";letter-spacing:3px;color:var(--gold);direction:ltr}.navlinks{display:flex;align-items:center;gap:24px}.navlinks a,.dropbtn{border:0;background:none;text-decoration:none;font-weight:700;font-size:14px;color:var(--ink);padding:9px 0}.navlinks a:hover,.dropbtn:hover{color:var(--gold)}.drop{position:relative}.dropbtn{display:flex;gap:8px;align-items:center}.dropmenu{display:none;position:absolute;top:100%;right:0;background:white;border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow);padding:9px;width:270px}.dropmenu.open{display:block}.dropmenu button{display:block;width:100%;text-align:start;padding:9px 12px;background:white;border:0;border-radius:6px;color:var(--ink)}.dropmenu button:hover{background:var(--cream)}.lang{border:1px solid var(--gold);background:transparent;border-radius:30px;padding:7px 16px;color:var(--ink);font-weight:700}.hamb{display:none;border:0;background:none;font-size:25px;color:var(--ink)}
+.hero{background:var(--navy);color:#fff;padding:76px 0 68px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:450px;height:450px;border:1px solid #ffffff18;border-radius:50%;left:-140px;top:-180px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}.heroGrid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;z-index:1}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font:700 clamp(39px,5.2vw,65px)/1.45 "Amiri",serif;margin:14px 0;color:#f7f0e4}.hero p{font-size:18px;color:#d6e0e3;max-width:620px}.heroPhoto{height:410px;border-radius:12px;overflow:hidden;border:1px solid #ffffff35}.heroPhoto img{width:100%;height:100%;object-fit:cover}.btn{display:inline-block;padding:11px 23px;background:var(--gold);color:#182d39;text-decoration:none;border:0;border-radius:4px;font-weight:800;margin-top:14px}.btn:hover{background:#dfc69e}.section{padding:74px 0}.white{background:var(--paper)}.sectionHead{max-width:800px;margin-bottom:28px}.sectionHead h2{font:700 clamp(29px,4vw,43px)/1.45 "Amiri",serif;color:var(--ink);margin:5px 0}.sectionHead p{color:var(--muted);font-size:17px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:var(--shadow);transition:.2s}.card:hover{transform:translateY(-4px)}.card img{width:100%;height:205px;object-fit:cover}.cardbody{padding:20px}.card .tag{font:700 11px "DM Sans";letter-spacing:1.6px;color:var(--gold)}.card h3{font:700 24px "Amiri";margin:4px 0;color:var(--ink)}.card p{font-size:14px;color:var(--muted);line-height:1.9;margin:0 0 12px}.read{border:0;background:none;padding:0;color:#98713a;font-weight:800}.band{background:#eae4d8;padding:48px 0}.bandgrid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.band h2{font:700 32px "Amiri";margin:0 0 8px}.band p{color:#52616a}.quote{font:700 25px/1.8 "Amiri";color:var(--ink);border-right:3px solid var(--gold);padding:10px 20px}
+.pagehead{background:var(--navy);color:white;padding:46px 0}.pagehead h1{font:700 42px "Amiri";margin:5px 0;color:#f5ead8}.pagehead p{color:#d5dfe2;max-width:800px;margin:0}.crumb{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:1px}
+.articleTop{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin:22px 0 42px}.articleTop img{width:100%;height:340px;object-fit:cover;border-radius:10px}.articleTop h2{font:700 34px "Amiri";margin:5px 0}.articleTop p{color:var(--muted)}.article{max-width:920px}.article section{background:white;border:1px solid var(--line);border-radius:9px;padding:25px 28px;margin:18px 0;box-shadow:0 6px 20px #10273508}.article h3{font:700 25px "Amiri";color:var(--ink);margin:0 0 10px}.article p{color:#4d5d66;margin:0 0 12px}.article ul{color:#4d5d66;padding-inline-start:24px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:18px 0}.stat{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;padding:19px}.stat small{color:var(--muted);font-size:12px;font-weight:700}.stat strong{display:block;font:700 30px "DM Sans";color:var(--ink);margin:5px 0;direction:rtl}.stat p{font-size:13px;color:#56666e;line-height:1.8}.stat a,.source a{color:#8c672f;font-weight:700;font-size:13px}.source{background:#f1ece2;border-radius:8px;padding:18px;margin-top:25px}.source p{font-size:13px}.notice{font-size:13px;color:#65747b;background:#f5f2eb;padding:14px;border-radius:7px;margin:18px 0}.founder{display:grid;grid-template-columns:260px 1fr;gap:30px;background:var(--navy);color:white;padding:30px;border-radius:10px}.founder img{width:100%;border-radius:8px;aspect-ratio:1;object-fit:cover}.founder h2{font:700 33px "Amiri";color:#f5ead8}.founder p{color:#d7e0e2}footer{background:#0c202c;color:#cbd4d7;padding:36px 0;text-align:center}footer b{font:700 26px "Amiri";color:#f5ead8}footer small{display:block}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.heroGrid{gap:25px}.statgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.nav{min-height:68px}.hamb{display:block}.navlinks{display:none;position:absolute;top:68px;right:0;left:0;background:#fbf9f3;padding:15px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:8px}.navlinks.show{display:flex}.dropmenu{position:static;width:100%;box-shadow:none}.hero{padding:48px 0}.heroGrid,.bandgrid,.articleTop,.founder{grid-template-columns:1fr}.heroPhoto{height:260px}.section{padding:52px 0}.grid,.statgrid{grid-template-columns:1fr}.articleTop img{height:250px}.pagehead h1{font-size:34px}.article section{padding:20px}.founder img{max-width:210px}}
+</style></head>
 <body>
-<header>
- <div class="wrap nav">
-  <a href="#" class="brand" onclick="goHome();return false">
-   <strong id="brandName">نَبْضَهُم</strong><small>THE PULSE OF HUMANITY</small>
-  </a>
-  <button type="button" class="menuToggle" id="menuToggle" aria-label="Menu">☰</button>
-  <nav class="navlinks" id="navlinks">
-   <a href="#" data-ar="الرئيسية" data-en="Home" onclick="goHome();return false">الرئيسية</a>
-   <a href="#" data-ar="عن المنصة" data-en="About" onclick="showPage('about');return false">عن المنصة</a>
-   <div class="navDrop" id="navDrop">
-    <button type="button" class="navDropBtn" id="issueMenuBtn" aria-expanded="false" aria-controls="issueDropdown">
-     <span data-ar="القضايا" data-en="Issues">القضايا</span><span aria-hidden="true">⌄</span>
-    </button>
-    <div class="dropdown" id="issueDropdown"><div id="dropdownItems"></div></div>
-   </div>
-   <a href="#" data-ar="المؤسس" data-en="Founder" onclick="showPage('founder');return false">المؤسس</a>
-   <button type="button" class="langBtn" id="langBtn">English</button>
-  </nav>
- </div>
-</header>
-<main id="app" class="page"></main>
-<footer>
- <div class="wrap">
-  <strong id="footerBrand">نَبْضَهُم</strong><span>THE PULSE OF HUMANITY</span>
-  <small data-ar="قصص إنسانية بكرامة ومصداقية." data-en="Human stories, told with dignity and integrity.">قصص إنسانية بكرامة ومصداقية.</small>
-  <small>© 2026 NABDHUM</small>
- </div>
-</footer>
+<header><div class="wrap nav">
+<a class="brand" href="#" onclick="home();return false"><b id="brand">نَبْضَهُم</b><small>THE PULSE OF HUMANITY</small></a>
+<button class="hamb" id="hamb" aria-label="القائمة">☰</button>
+<nav class="navlinks" id="navlinks">
+<a href="#" data-key="home" onclick="home();return false">الرئيسية</a>
+<a href="#" data-key="about" onclick="about();return false">عن المنصة</a>
+<div class="drop"><button class="dropbtn" id="dropbtn" onclick="toggleDrop()"><span data-key="issues">القضايا</span>⌄</button><div class="dropmenu" id="dropmenu"></div></div>
+<a href="#" data-key="founder" onclick="founder();return false">المؤسس</a>
+<button class="lang" id="lang">English</button>
+</nav></div></header>
+<main id="app"></main>
+<footer><div class="wrap"><b id="footbrand">نَبْضَهُم</b><small>THE PULSE OF HUMANITY</small><small data-ar="المعرفة بداية الفهم، والإنسان هو الحكاية." data-en="Knowledge begins understanding. People are the story.">المعرفة بداية الفهم، والإنسان هو الحكاية.</small><small>© NABDHUM 2026</small></div></footer>
 <script>
-let lang="ar";
-let currentPage="home";
-const issues=[
-{id:"food",ar:"انعدام الأمن الغذائي",en:"Food Insecurity",shortAr:"حين لا تعرف الأسرة إن كانت ستتمكن من تأمين وجبتها التالية.",shortEn:"When a family cannot be certain it can provide its next meal.",image:"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1100&q=85",alt:"مساعدة غذائية وأطفال",sections:[["ما المقصود بانعدام الأمن الغذائي؟","هو عدم قدرة الأفراد أو الأسر على الوصول بشكل مستمر إلى غذاء كافٍ وآمن ومغذٍ. وقد يظهر في صورة تقليل الوجبات أو شراء طعام أقل تنوعاً أو عدم معرفة مصدر الوجبة التالية."],["لماذا تحدث الأزمة؟","تتداخل عوامل عديدة، منها النزاعات والنزوح والفقر وارتفاع الأسعار وفقدان فرص العمل والجفاف وتراجع الإنتاج الزراعي."],["كيف تتأثر العائلات؟","قد تتأثر صحة الأطفال ونموهم وتركيزهم في المدرسة، وقد تضطر الأسر إلى الاستدانة أو تقليل احتياجات أساسية أخرى لتأمين الطعام."],["ما الذي يمكن أن يساعد؟","المساعدات الغذائية والنقدية عند الضرورة، ودعم فرص العمل والزراعة والأسواق المحلية والخدمات الأساسية."]],source:"https://www.wfp.org/countries/syrian-arab-republic",sourceName:"برنامج الأغذية العالمي — سوريا",stats:[{date:"2025 / تقرير 2026",value:"266 مليون شخص",label:"واجهوا مستويات مرتفعة من انعدام الأمن الغذائي الحاد في 47 بلداً وإقليماً خلال 2025.",url:"https://knowledge-for-policy.ec.europa.eu/publication/global-report-food-crises-2026_en",source:"التقرير العالمي عن الأزمات الغذائية 2026"},{date:"تقييم سوريا لعام 2025",value:"14.5 مليون شخص",label:"قُدّر أنهم يعانون من انعدام الأمن الغذائي في سوريا؛ وهذا يشمل مستويات متفاوتة.",url:"https://dip-aws.euaa.europa.eu/syria-country-focus/44-food-security",source:"وكالة الاتحاد الأوروبي للجوء"},{date:"مسح الأسر 2025",value:"18.4% من الأسر",label:"صُنّفت أسرًا آمنة غذائياً في المسح الوطني.",url:"https://sana.sy/en/economic/2290069/",source:"نتائج مسح الأمن الغذائي الأسري في سوريا"}]},
-{id:"marriage",ar:"زواج القاصرات",en:"Child Marriage",shortAr:"عندما تُسلب من فتاة صغيرة فرصة أن تكمل طفولتها وتختار مستقبلها.",shortEn:"When a girl loses the chance to complete her childhood and choose her future.",image:"https://images.unsplash.com/photo-1494386346843-e12284507169?auto=format&fit=crop&w=1100&q=85",alt:"طفلة في سياق إنساني",sections:[["قصة نور","في تقرير نشره صندوق الأمم المتحدة للسكان عام 2014، رُويت قصة فتاة سورية عُرفت باسم مستعار هو نور. كانت في الثانية عشرة ومن مدينة حلب. بعد نزوح أسرتها إلى دمشق، عاشت الأسرة المؤلفة من تسعة أشخاص في غرفة واحدة وسط ظروف اقتصادية صعبة."],["ماذا حدث بعد ذلك؟","ذكر التقرير أن نور عانت من الخوف والضغط النفسي والإساءة داخل الزواج. وبعد نحو ستة أشهر غادرت منزل الزوج، وتلقت دعماً نفسياً ومساعدة قانونية. اسم نور مستعار لحماية هويتها."],["لماذا يحدث زواج القاصرات؟","قد تتداخل الضغوط الاقتصادية والنزوح والخوف على سلامة الفتيات وانقطاع التعليم والأعراف الاجتماعية وضعف الحماية."],["ما أثره على المستقبل؟","قد ينقطع التعليم، وتتحمل الفتاة مسؤوليات لا تناسب عمرها، وقد تواجه مخاطر صحية ونفسية وعنفاً أو عزلة."],["ما الذي يجب أن يتغير؟","حماية حق الفتاة في التعليم والاختيار، ومساندة الأسر، وتوفير خدمات آمنة للفتيات، وتطبيق القوانين التي تحمي الأطفال."]],source:"https://www.unfpa.org/news/child-marriage-takes-brutal-toll-syrian-girls",sourceName:"صندوق الأمم المتحدة للسكان — قصة نور",stats:[{date:"تقدير عالمي منشور في 2025",value:"نحو 650 مليون امرأة وفتاة",label:"على قيد الحياة اليوم تزوجن أو دخلن في اتحاد قبل سن 18؛ هذا رقم تراكمي.",url:"https://data.unicef.org/topic/gender/child-marriage/",source:"اليونيسف — بيانات زواج الأطفال"},{date:"تقدير سنوي عالمي",value:"12 مليون فتاة سنوياً",label:"يتزوجن قبل بلوغ 18 عاماً وفق تقديرات اليونيسف.",url:"https://www.unicef.org/media/180786/file/2025%20ANNUAL%20RESULTS%20REPORT_Protecting%20Progress%20Adapting%20to%20a%20Changing%20Aid%20Landscape_GPECM_May%202026.pdf.pdf",source:"تقرير نتائج اليونيسف 2025"}]},
-{id:"education",ar:"التعليم للجميع",en:"Education for All",shortAr:"مقعد دراسي قد يفتح لطفل باباً ظن أنه أُغلق إلى الأبد.",shortEn:"A place in a classroom can reopen a future a child thought was lost.",image:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1100&q=85",alt:"أطفال يتعلمون في صف",sections:[["التعليم حق وليس امتيازاً","يعني التعليم للجميع أن يتمكن كل طفل من التعلم بأمان وجودة، بصرف النظر عن دخله أو مكان سكنه أو ظروف أسرته."],["قصة خطر","وثّقت اليونيسف عام 2024 قصة طفلة اسمها خطر، تبلغ تسع سنوات، تعيش في مخيم في ريف درعا. نزحت مع أسرتها من الرقة عام 2012 بسبب الوضع الأمني. تحدثت عن تمنّيها أن تتمكن من الذهاب إلى المدرسة مثل الأطفال الآخرين."],["لماذا يترك الأطفال المدرسة؟","قد تمنعهم تكاليف النقل واللوازم المدرسية، أو الحاجة إلى العمل ومساعدة الأسرة، أو النزوح وتضرر المدارس، أو نقص الوثائق والمعلمين."],["ما الذي يقدمه التعليم؟","يساعد التعليم الطفل على القراءة والحساب والتفكير والتواصل، ويمنحه فرصاً أوسع في المستقبل."],["كيف نضمن حق التعلم؟","من خلال إعادة تأهيل المدارس، وتوفير التعليم التعويضي، ودعم المعلمين، وتخفيف التكاليف عن الأسر."]],source:"https://www.unicef.org/syria/",sourceName:"اليونيسف — سوريا",stats:[{date:"تقدير اليونسكو المنشور في 2025؛ البيانات تعود إلى 2023",value:"272 مليون طفل وشاب",label:"كانوا خارج المدرسة عالمياً. الرقم ليس تعداداً لحالات جديدة حدثت خلال 2025.",url:"https://www.uis.unesco.org/en/publication/sdg-4-scorecard-countries-track-education-targets",source:"معهد اليونسكو للإحصاء"},{date:"بيانات التقرير الأممي لعام 2025",value:"13 مليوناً على الأقل",label:"تقدير إضافي للأطفال خارج المدرسة في عشر دول متأثرة بالنزاعات.",url:"https://www.unesco.org/en/articles/countries-commit-reducing-number-out-school-children-165-million?hub=83541",source:"اليونسكو"}]},
-{id:"refugees",ar:"اللاجئون والنزوح",en:"Refugees & Displacement",shortAr:"بيت يُترك خلف الإنسان، وذكريات يحملها معه إلى مكان لا يعرفه.",shortEn:"A home left behind, and memories carried into an unfamiliar place.",image:"https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1100&q=85",alt:"مساعدة إنسانية للأسر",sections:[["ما الفرق بين النزوح واللجوء؟","النازح داخلياً هو شخص اضطر إلى ترك منزله لكنه بقي داخل حدود بلده. أما اللاجئ فهو شخص عبر حدود بلده ويحتاج إلى حماية دولية."],["الحياة بعد مغادرة البيت","لا تنتهي الأزمة بمجرد الوصول إلى مكان أكثر أمناً. قد تواجه الأسرة نقص السكن والعمل والمدارس والرعاية الصحية والوثائق."],["العودة ليست نهاية القصة","قد تجد بعض العائلات العائدة منازل متضررة وخدمات محدودة وسبل عيش ضعيفة. لذلك يجب أن تكون العودة طوعية وآمنة وكريمة."],["ما الاحتياجات الأساسية؟","السكن الآمن والماء والغذاء والرعاية الصحية والتعليم والحماية القانونية والدعم النفسي وفرص العمل."],["كيف تكون المساندة فعالة؟","بإشراك النازحين واللاجئين في القرارات التي تخصهم، وحماية حقوقهم، وتوفير الخدمات دون تمييز."]],source:"https://www.unhcr.org/",sourceName:"المفوضية السامية للأمم المتحدة لشؤون اللاجئين",stats:[{date:"31 ديسمبر 2025 — نُشر في 2026",value:"117.8 مليون شخص",label:"كانوا نازحين قسراً حول العالم بسبب الاضطهاد أو النزاع أو العنف أو انتهاكات حقوق الإنسان.",url:"https://www.unhcr.org/global-trends",source:"المفوضية السامية — الاتجاهات العالمية 2025"},{date:"خلال عام 2025",value:"5.4 مليون شخص",label:"اضطروا إلى عبور الحدود وطلب الأمان في بلدان أخرى.",url:"https://www.unhcr.org/global-trends",source:"المفوضية السامية — الاتجاهات العالمية 2025"},{date:"نهاية 2025",value:"68.7 مليون شخص",label:"ظلوا نازحين داخل بلدانهم بسبب النزاع أو العنف.",url:"https://www.unhcr.org/global-trends",source:"المفوضية السامية — الاتجاهات العالمية 2025"}]},
-{id:"women",ar:"حقوق المرأة",en:"Women's Rights",shortAr:"أن تتمكن المرأة من التعلم والعمل والاختيار والعيش بأمان وكرامة.",shortEn:"A woman's ability to learn, work, choose, and live safely and with dignity.",image:"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1100&q=85",alt:"امرأة في بيئة عمل",sections:[["الحقوق في الحياة اليومية","تظهر حقوق المرأة في قدرتها على إكمال تعليمها، والحصول على عمل عادل، والمشاركة في القرارات، والوصول إلى الرعاية الصحية، وطلب الحماية عند التعرض للعنف."],["العوائق التي تواجه النساء","قد تتعرض النساء للتمييز في فرص العمل والأجور، أو يتحملن مسؤولية الرعاية المنزلية وحدهن، أو يواجهن العنف والقيود على الحركة والتعليم."],["لماذا تمكين المرأة مهم؟","عندما تحصل المرأة على التعليم والموارد والفرص، تستفيد الأسرة والمجتمع أيضاً."],["ما الذي يصنع فرقاً؟","التعليم الجيد، وفرص العمل الآمنة، والمساواة أمام القانون، وخدمات الحماية والدعم النفسي والقانوني."]],source:"https://www.unwomen.org/",sourceName:"هيئة الأمم المتحدة للمرأة",stats:[{date:"تقديرات WHO المنشورة في 2026 عن بيانات حتى 2023",value:"840 مليون امرأة وفتاة",label:"تعرضن للعنف الجسدي و/أو الجنسي من الشريك أو للعنف الجنسي من غير الشريك مرة واحدة على الأقل خلال حياتهن.",url:"https://www.who.int/en/news-room/fact-sheets/detail/violence-against-women",source:"منظمة الصحة العالمية — العنف ضد المرأة"},{date:"خلال الاثني عشر شهراً السابقة لتقديرات 2023",value:"316 مليون امرأة",label:"تعرضن لعنف جسدي و/أو جنسي من الشريك الحميم.",url:"https://unstats.un.org/sdgs/report/2026/goal-05",source:"الأمم المتحدة — الهدف الخامس"}]},
-{id:"poverty",ar:"الفقر وعدم المساواة",en:"Poverty & Inequality",shortAr:"حين لا تتساوى الفرص، يصبح تأمين أبسط الاحتياجات معركة يومية.",shortEn:"When opportunities are unequal, meeting basic needs becomes a daily struggle.",image:"https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1100&q=85",alt:"مشهد إنساني",sections:[["الفقر أكثر من نقص المال","قد يعني الفقر عدم القدرة على دفع الإيجار أو شراء الدواء أو تأمين غذاء كافٍ أو إرسال الأطفال إلى المدرسة."],["الصورة في سوريا","تأثرت الأسر السورية بسنوات النزاع والصدمات الاقتصادية وتراجع فرص العمل والخدمات. تختلف مستويات الفقر والاحتياجات بين المناطق والأسر."],["كيف تتسع الفجوة؟","عندما تختلف فرص التعليم والعمل والخدمات بين منطقة وأخرى أو بين أسرة وأخرى، تنتقل آثار الحرمان إلى الجيل التالي."],["ما الحلول طويلة الأمد؟","تحتاج المجتمعات إلى فرص عمل مستقرة، وتعليم ورعاية صحية ميسورين، وحماية اجتماعية، وخدمات عامة، وسياسات تقلل التفاوت."]],source:"https://www.worldbank.org/en/topic/poverty",sourceName:"البنك الدولي — الفقر",stats:[{date:"تقدير 2025 منشور في أكتوبر 2025",value:"نحو 831 مليون شخص",label:"كانوا يعيشون في فقر مدقع عالمياً وفق خط 3 دولارات يومياً بتعادل القوة الشرائية لعام 2021.",url:"https://thedocs.worldbank.org/en/doc/229ff18129687a785f08af7cfb28e5e1-0350012025/original/WBG-Poverty-and-Inequality-Update-Fall-2025.pdf",source:"مجموعة البنك الدولي — تحديث الفقر وعدم المساواة"},{date:"تحديث البنك الدولي، مارس 2026 عن بيانات 2024",value:"10.4% من سكان العالم",label:"قُدرت نسبتهم ضمن الفقر المدقع في 2024.",url:"https://blogs.worldbank.org/en/opendata/march-2026-global-poverty-update-from-the-world-bank--new-data-a",source:"البنك الدولي — تحديث الفقر العالمي"}]}
-];
-const translations={
-brand:{ar:"نَبْضَهُم",en:"NABDHUM"},
-home:{ar:"الرئيسية",en:"Home"},
-about:{ar:"عن المنصة",en:"About"},
-issues:{ar:"القضايا",en:"Issues"},
-founder:{ar:"المؤسس",en:"Founder"},
-heroKicker:{ar:"منصة إنسانية مستقلة",en:"AN INDEPENDENT HUMANITARIAN PLATFORM"},
-heroTitle:{ar:"لكل حكاية نبض… ولكل إنسان صوت.",en:"Every story has a pulse. Every human deserves a voice."},
-heroText:{ar:"نَبْضَهُم مساحة إنسانية تسلّط الضوء على القضايا التي تمس حياة الناس. نقترب من الحكايات الحقيقية، ونقرأ ما وراء الأرقام، ونمنح القضايا مساحة للفهم والنقاش.",en:"NABDHUM is a human-centered platform highlighting issues that shape people's lives. We explore human stories, look beyond statistics, and create space for understanding and discussion."},
-discover:{ar:"اكتشف المنصة",en:"Discover the platform"},
-peopleFirst:{ar:"الإنسان أولاً — الكرامة أساس الحكاية",en:"People first — dignity at the heart of every story"},
-who:{ar:"من نحن",en:"WHO WE ARE"},
-behind:{ar:"وراء كل رقم… إنسان.",en:"Behind every number, there is a person."},
-behindText:{ar:"قد تختصر الإحصاءات حياة الناس في أرقام ونسب مئوية، لكن كل رقم يرتبط بأشخاص وعائلات وظروف حقيقية. تسعى نَبْضَهُم إلى شرح السياق الإنساني وراء البيانات.",en:"Statistics can summarize a crisis, but every figure represents people, families, and real circumstances. NABDHUM explains the human context behind the data."},
-readAbout:{ar:"اقرأ عن المنصة",en:"Read about us"},
-issuesKicker:{ar:"القضايا الإنسانية",en:"HUMANITARIAN ISSUES"},
-issuesTitle:{ar:"قضايا تستحق أن نسمعها",en:"Issues that deserve to be heard"},
-issuesText:{ar:"اختر قضية لقراءة تفاصيلها ومصادرها.",en:"Choose an issue to explore its details and sources."},
-explore:{ar:"اكتشف القضية ←",en:"Explore issue →"},
-founderKicker:{ar:"صاحب الفكرة",en:"THE FOUNDER"},
-founderTitle:{ar:"عن المؤسس",en:"About the Founder"},
-founderText:{ar:"تعرّف على صاحب فكرة نَبْضَهُم ورؤيته للمشروع.",en:"Meet the founder of NABDHUM and learn about his vision."},
-meetFounder:{ar:"اكتشف قصة المؤسس",en:"Meet the founder"},
-footerText:{ar:"قصص إنسانية بكرامة ومصداقية.",en:"Human stories, told with dignity and integrity."},
-profile:{ar:"ملف القضية",en:"ISSUE PROFILE"},
-dataTitle:{ar:"ماذا تقول البيانات؟",en:"What do the data tell us?"},
-dataKicker:{ar:"أرقام موثقة وسياقها الزمني",en:"VERIFIED FIGURES & TIMEFRAME"},
-dataText:{ar:"كل رقم أدناه مرتبط بمصدر وفترة زمنية محددة. انتبه إلى أن سنة نشر التقرير قد تختلف عن السنة التي تقيسها البيانات، كما تختلف التعريفات وطرق القياس بين المؤسسات.",en:"Each figure below is linked to a source and a defined timeframe. The report publication year may differ from the year measured, and definitions and methods vary across organizations."},
-sourceLabel:{ar:"مصدر للقراءة والتحقق:",en:"Source for further reading and verification:"},
-editorial:{ar:"ملاحظة تحريرية: هذه صفحة تعريفية أولية. يجب مراجعة المصدر الأصلي وتحديث المعلومات قبل نشر أرقام أو تفاصيل إضافية.",en:"Editorial note: This is an introductory page. Original sources should be reviewed and information updated before publishing additional figures or details."},
-back:{ar:"العودة إلى الرئيسية",en:"Back to Home"},
-aboutTitle:{ar:"عن منصة نَبْضَهُم",en:"About NABDHUM"},
-aboutIntro:{ar:"مساحة إنسانية لفهم القضايا التي تمس حياة الناس، والاستماع إلى قصصهم، والبحث عن المعرفة والحلول.",en:"A human-centered space to understand the issues affecting people's lives, listen to their stories, and explore knowledge and solutions."},
-what:{ar:"ما هي نَبْضَهُم؟",en:"What is NABDHUM?"},
-whatText:{ar:"نَبْضَهُم منصة إنسانية مستقلة تهتم بالقضايا الاجتماعية والإنسانية. تسعى إلى تقديم محتوى يشرح خلفية القضايا وتأثيرها على الأفراد والعائلات والمجتمعات، مع الاهتمام بالمصادر والكرامة الإنسانية.",en:"NABDHUM is an independent humanitarian platform focused on social and human issues. It aims to explain the background of issues and their impact on individuals, families, and communities, while respecting sources and human dignity."},
-mission:{ar:"رسالتنا",en:"Our Mission"},
-missionText:{ar:"إيصال القضايا الإنسانية بوضوح وصدق، وتقديم مساحة تحترم الأشخاص الذين تقف خلف كل قصة، وتساعد القارئ على فهم ما وراء العناوين والأرقام.",en:"To communicate humanitarian issues clearly and honestly, respect the people behind every story, and help readers understand what lies beyond headlines and statistics."},
-vision:{ar:"رؤيتنا",en:"Our Vision"},
-visionText:{ar:"أن تصبح نَبْضَهُم مساحة معرفية موثوقة تربط القصص الإنسانية بالمعلومات الموثقة، وتفتح المجال للحوار والتعاون والأفكار التي تدعم الإنسان.",en:"To become a trusted knowledge space connecting human stories with documented information and encouraging dialogue, cooperation, and ideas that support people."},
-values:{ar:"قيمنا",en:"Our Values"},
-valuesList:{ar:["كرامة الإنسان واحترام خصوصيته.","الدقة والتحقق من المعلومات والمصادر.","الإنصاف وعدم التمييز.","الاستماع إلى التجارب الإنسانية دون استغلالها.","الشفافية في عرض المعلومات وحدود ما نعرفه."],en:["Human dignity and respect for privacy.","Accuracy and source verification.","Fairness and non-discrimination.","Listening to human experiences without exploiting them.","Transparency about information and its limitations."]},
-quote:{ar:"نحن لا نرى الأرقام وحدها؛ نرى البشر والحكايات والآمال التي تقف خلفها.",en:"We do not see numbers alone; we see the people, stories, and hopes behind them."},
-founderPageTitle:{ar:"المؤسس",en:"The Founder"},
-founderIntro:{ar:"الفكرة تبدأ من شخص يؤمن أن لكل إنسان قصة تستحق أن تُسمع.",en:"An idea begins with someone who believes every person has a story worth hearing."},
-founderName:{ar:"رافي الهنداوي",en:"Rafi Alhendawi"},
-founderBio1:{ar:"درستُ الأدب العربي في سوريا، وأواصل اليوم دراسة اللغة الإنجليزية للأغراض الأكاديمية في كلية هامبر بكندا. تنقلت خبرتي بين مجالات الصحافة والإعلام والتصوير الفوتوغرافي والسياحة، كما عملت في بيع الفضة والحرير والتجارة.",en:"I studied Arabic Literature in Syria and am currently studying English for Academic Purposes at Humber College in Canada. My experience spans journalism, media, photography, tourism, and the trade of silver and silk."},
-founderBio2:{ar:"جاءت فكرة نَبْضَهُم من إيماني بأن القصص الإنسانية تستحق أن تُروى بصدق واحترام، وأن المعرفة قد تكون بداية التغيير. أطمح إلى تطوير هذه المنصة لتكون مساحة تنقل القضايا من مجرد عناوين إلى فهم أعمق للناس والظروف التي يعيشونها.",en:"NABDHUM grew from my belief that human stories deserve to be told with honesty and respect, and that knowledge can be the beginning of change. I hope to develop this platform into a space that moves beyond headlines toward a deeper understanding of people and their circumstances."},
-leapTitle:{ar:"ليب لينغو | LeapLingo",en:"LeapLingo"},
-leapText:{ar:"إلى جانب نَبْضَهُم، أعمل على تطوير LeapLingo، وهي منصة تعليمية تهدف إلى مساعدة الأشخاص على تعلم اللغة الإنجليزية من الصفر بطريقة سهلة وتفاعلية، من خلال المفردات والقواعد والأفعال والتدريب والتمارين التعليمية.",en:"Alongside NABDHUM, I am developing LeapLingo, an educational platform designed to help people learn English from the beginning through vocabulary, grammar, verbs, practice, and interactive exercises."},
-visitLeap:{ar:"زيارة منصة LeapLingo ↗",en:"Visit LeapLingo ↗"}
-};
-function tr(key){return translations[key]?.[lang]||key}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function closeMobile(){document.getElementById("navlinks").classList.remove("mobileOpen")}
-function closeIssueDropdown(){const d=document.getElementById("issueDropdown");const b=document.getElementById("issueMenuBtn");d.classList.remove("open");b.setAttribute("aria-expanded","false")}
-function toggleIssueDropdown(){const d=document.getElementById("issueDropdown");const b=document.getElementById("issueMenuBtn");const open=!d.classList.contains("open");d.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open))}
-function goHome(){currentPage="home";closeIssueDropdown();closeMobile();render();window.scrollTo({top:0,behavior:"smooth"})}
-function showPage(name){currentPage=name;closeIssueDropdown();closeMobile();render();window.scrollTo({top:0,behavior:"smooth"})}
-function showIssue(index){currentPage="issue";closeIssueDropdown();closeMobile();render(index);window.scrollTo({top:0,behavior:"smooth"})}
-function renderDropdown(){document.getElementById("dropdownItems").innerHTML=issues.map((x,i)=>`<button type="button" onclick="showIssue(${i})">${String(i+1).padStart(2,"0")} — ${esc(x[lang])}</button>`).join("")}
-function homePage(){return `
-<section class="hero"><div class="wrap heroGrid"><div>
-<div class="kicker">${tr("heroKicker")}</div><h1>${tr("heroTitle")}</h1><p>${tr("heroText")}</p>
-<button class="btnGold" onclick="showPage('about')">${tr("discover")}</button>
-</div><div><div class="heroImage"><img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1200&q=85" alt="${lang==="ar"?"مساعدة إنسانية":"Humanitarian aid"}"></div><div class="imageCaption">${tr("peopleFirst")}</div></div></div></section>
-<section class="section white"><div class="wrap"><div class="kicker">${tr("who")}</div><h2>${tr("behind")}</h2><p class="lead">${tr("behindText")}</p><button class="btnOutline" onclick="showPage('about')">${tr("readAbout")}</button></div></section>
-<section class="section"><div class="wrap"><div class="kicker">${tr("issuesKicker")}</div><h2>${tr("issuesTitle")}</h2><p class="lead">${tr("issuesText")}</p>
-<div class="grid3">${issues.map((x,i)=>`<article class="card"><img src="${x.image}" alt="${esc(x.alt)}"><div class="cardBody"><div class="number">ISSUE ${String(i+1).padStart(2,"0")}</div><h3>${esc(x[lang])}</h3><p>${esc(x[lang==="ar"?"shortAr":"shortEn"])}</p><button onclick="showIssue(${i})">${tr("explore")}</button></div></article>`).join("")}</div></div></section>
-<section class="section white"><div class="wrap"><div class="kicker">${tr("founderKicker")}</div><h2>${tr("founderTitle")}</h2><p class="lead">${tr("founderText")}</p><button class="btnGold" onclick="showPage('founder')">${tr("meetFounder")}</button></div></section>`}
-function aboutPage(){return `<section class="pageHero"><div class="wrap"><div class="kicker">NABDHUM / ABOUT</div><h1>${tr("aboutTitle")}</h1><p>${tr("aboutIntro")}</p></div></section><section class="section"><div class="wrap">
-<div class="contentBox"><h3>${tr("what")}</h3><p>${tr("whatText")}</p></div>
-<div class="contentBox"><h3>${tr("mission")}</h3><p>${tr("missionText")}</p></div>
-<div class="contentBox"><h3>${tr("vision")}</h3><p>${tr("visionText")}</p></div>
-<div class="contentBox"><h3>${tr("values")}</h3><ul>${translations.valuesList[lang].map(v=>`<li>${v}</li>`).join("")}</ul></div>
-<div class="quote">${tr("quote")}</div><button class="btnGold" onclick="goHome()">${tr("back")}</button></div></section>`}
-function founderPage(){return `<section class="pageHero"><div class="wrap"><div class="kicker">THE FOUNDER</div><h1>${tr("founderPageTitle")}</h1><p>${tr("founderIntro")}</p></div></section><section class="section"><div class="wrap"><div class="founder">
-<img src="Rafi.jpeg" alt="${tr("founderName")}">
-<div><div class="kicker">FOUNDER OF NABDHUM</div><h2>${tr("founderName")}</h2>
-<p>${tr("founderBio1")}</p><p>${tr("founderBio2")}</p>
-<div class="projectBox"><h3>${tr("leapTitle")}</h3><p>${tr("leapText")}</p><a href="https://rafi92-maker.github.io/Leap-lingo/" target="_blank" rel="noopener">${tr("visitLeap")}</a></div>
-</div></div></div></section>`}
-function issuePage(index){const x=issues[index];return `<section class="pageHero"><div class="wrap"><div class="kicker">NABDHUM / ISSUE ${String(index+1).padStart(2,"0")}</div><h1>${esc(x[lang])}</h1><p>${esc(x[lang==="ar"?"shortAr":"shortEn"])}</p></div></section><section class="section"><div class="wrap">
-<button class="backBtn" onclick="goHome()">← ${tr("back")}</button>
-<div class="issueDetailHero"><div><img src="${x.image}" alt="${esc(x.alt)}"></div><div><div class="kicker">${tr("profile")}</div><h2>${esc(x[lang])}</h2><p class="lead">${esc(x[lang==="ar"?"shortAr":"shortEn"])}</p></div></div>
-<div class="statsIntro"><div class="kicker">${tr("dataKicker")}</div><h2>${tr("dataTitle")}</h2><p>${tr("dataText")}</p></div>
-<div class="statsGrid">${(x.stats||[]).map(st=>`<div class="statCard"><small>${esc(st.date)}</small><strong>${esc(st.value)}</strong><p>${esc(st.label)}</p><a href="${st.url}" target="_blank" rel="noopener">${lang==="ar"?"المصدر: ":"Source: "}${esc(st.source)} ↗</a></div>`).join("")}</div>
-<article class="article">${x.sections.map(s=>`<h3>${esc(lang==="ar"?s[0]:sectionTitle(s[0]))}</h3><p>${esc(lang==="ar"?s[1]:sectionBody(s[0],s[1]))}</p>`).join("")}
-<div class="sourceNote"><strong>${tr("sourceLabel")}</strong><br><a href="${x.source}" target="_blank" rel="noopener">${esc(x.sourceName)}</a><p>${tr("editorial")}</p></div></article></div></section>`}
-const sectionTranslations={
-"ما المقصود بانعدام الأمن الغذائي؟":["What is food insecurity?","It is the ongoing inability of individuals or households to access enough safe and nutritious food. It may mean reducing meals, buying less varied food, or not knowing where the next meal will come from."],
-"لماذا تحدث الأزمة؟":["Why does the crisis happen?","Many factors can overlap, including conflict, displacement, poverty, rising prices, job losses, drought, and declining agricultural production."],
-"كيف تتأثر العائلات؟":["How are families affected?","Children's health, growth, and concentration at school may suffer. Families may also go into debt or reduce other essential spending to afford food."],
-"ما الذي يمكن أن يساعد؟":["What can help?","Food and cash assistance when needed, support for jobs, agriculture, local markets, and essential services can all help."],
-"قصة نور":["Noor's story","A 2014 UNFPA report told the story of a Syrian girl identified by the pseudonym Noor. She was twelve and from Aleppo. After her family was displaced to Damascus, nine family members lived in one room amid difficult economic conditions."],
-"ماذا حدث بعد ذلك؟":["What happened next?","The report said Noor experienced fear, psychological pressure, and abuse in the marriage. After about six months she left her husband's home and received psychological and legal support. Noor is a pseudonym used to protect her identity."],
-"لماذا يحدث زواج القاصرات؟":["Why does child marriage happen?","Economic pressure, displacement, fears about girls' safety, interrupted education, social norms, and weak protection systems can overlap."],
-"ما أثره على المستقبل؟":["What is its impact on the future?","Education may be interrupted, and a girl may face responsibilities beyond her age, as well as health and psychological risks, violence, or isolation."],
-"ما الذي يجب أن يتغير؟":["What needs to change?","Protect girls' rights to education and choice, support families, provide safe services for girls, and enforce laws that protect children."],
-"التعليم حق وليس امتيازاً":["Education is a right, not a privilege","Education for all means every child can learn safely and well, regardless of income, location, or family circumstances."],
-"قصة خطر":["Khatar's story","In 2024, UNICEF documented the story of a nine-year-old girl named Khatar living in a camp in rural Daraa. She was displaced with her family from Raqqa in 2012 because of insecurity. She spoke about wanting to go to school like other children."],
-"لماذا يترك الأطفال المدرسة؟":["Why do children leave school?","Transport and school supply costs, the need to work, displacement, damaged schools, missing documents, and teacher shortages can all prevent attendance."],
-"ما الذي يقدمه التعليم؟":["What does education provide?","Education helps children develop literacy, numeracy, thinking, and communication skills, while expanding future opportunities."],
-"كيف نضمن حق التعلم؟":["How can the right to learn be protected?","By repairing schools, providing catch-up learning, supporting teachers, reducing costs for families, and offering flexible programs."],
-"ما الفرق بين النزوح واللجوء؟":["What is the difference between internal displacement and seeking asylum?","An internally displaced person has been forced to leave home but remains within their own country's borders. A refugee has crossed an international border and needs international protection."],
-"الحياة بعد مغادرة البيت":["Life after leaving home","The crisis does not end upon reaching a safer place. Families may face shortages of housing, work, schools, health care, and documents."],
-"العودة ليست نهاية القصة":["Return is not the end of the story","Returning families may find damaged homes, limited services, and weak livelihoods. Return should therefore be voluntary, safe, and dignified."],
-"ما الاحتياجات الأساسية؟":["What are the basic needs?","Safe housing, water, food, health care, education, legal protection, psychological support, and job opportunities."],
-"كيف تكون المساندة فعالة؟":["How can support be effective?","By including displaced people and refugees in decisions affecting them, protecting their rights, and providing services without discrimination."],
-"الحقوق في الحياة اليومية":["Rights in everyday life","Women's rights include the ability to complete education, access fair work, participate in decisions, receive health care, and seek protection from violence."],
-"العوائق التي تواجه النساء":["Barriers women face","Women may face discrimination in jobs and wages, unequal unpaid care responsibilities, violence, and restrictions on movement and education."],
-"لماذا تمكين المرأة مهم؟":["Why does women's empowerment matter?","When women gain access to education, resources, and opportunities, families and communities benefit too."],
-"ما الذي يصنع فرقاً؟":["What makes a difference?","Quality education, safe work opportunities, equality before the law, and protection, psychological, and legal support services."],
-"الفقر أكثر من نقص المال":["Poverty is more than a lack of money","Poverty may mean being unable to pay rent, buy medicine, secure enough food, or send children to school."],
-"الصورة في سوريا":["The situation in Syria","Syrian families have been affected by years of conflict, economic shocks, and declining work opportunities and services. Poverty and needs vary between areas and households."],
-"كيف تتسع الفجوة؟":["How does the gap widen?","When access to education, work, and services differs between areas or households, deprivation can pass from one generation to the next."],
-"ما الحلول طويلة الأمد؟":["What are the long-term solutions?","Communities need stable jobs, affordable education and health care, social protection, public services, and policies that reduce inequality."]
-};
-function sectionTitle(ar){return sectionTranslations[ar]?.[0]||ar}
-function sectionBody(ar){return sectionTranslations[ar]?.[1]||"More information about this issue will be added after reviewing reliable original sources."}
-function render(issueIndex){
- const app=document.getElementById("app");
- if(currentPage==="home")app.innerHTML=homePage();
- else if(currentPage==="about")app.innerHTML=aboutPage();
- else if(currentPage==="founder")app.innerHTML=founderPage();
- else if(currentPage==="issue")app.innerHTML=issuePage(issueIndex);
- document.getElementById("brandName").textContent=tr("brand");
- document.getElementById("footerBrand").textContent=tr("brand");
- document.querySelectorAll(".navlinks a[data-ar]").forEach(el=>el.textContent=el.dataset[lang]);
- document.querySelector("#issueMenuBtn span:first-child").textContent=tr("issues");
- document.getElementById("langBtn").textContent=lang==="ar"?"English":"العربية";
- document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- document.body.classList.toggle("en",lang==="en");
-}
-document.getElementById("issueMenuBtn").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();toggleIssueDropdown()});
-document.addEventListener("click",e=>{if(!document.getElementById("navDrop").contains(e.target))closeIssueDropdown()});
-document.getElementById("langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";renderDropdown();render();closeIssueDropdown()});
-document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("mobileOpen"));
-renderDropdown();render();
-</script>
-</body>
-</html>
