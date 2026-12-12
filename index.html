@@ -91,11 +91,6 @@ h2{font-size:clamp(29px,4vw,42px);color:var(--navy);margin:8px 0 16px}
 .statCard strong{display:block;color:var(--navy);font-size:clamp(22px,2.6vw,30px);line-height:1.4}
 .statCard p{color:#52616b;font-size:14px;line-height:1.85}
 .statCard a{font-size:13px;color:#916a32;font-weight:800}
-.roadmap{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.phase{background:white;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;padding:18px}
-.phase .num{font:800 13px "DM Sans",sans-serif;color:var(--gold)}
-.phase h3{font-size:17px;color:var(--navy);margin:8px 0}
-.phase p{font-size:14px;color:var(--muted);margin:0}
 .founder{display:grid;grid-template-columns:280px 1fr;gap:38px;background:var(--navy);color:white;padding:35px;border-radius:12px}
 .founder img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:2px solid var(--gold)}
 .founder h2{color:#f4e7d0;margin-top:0}
@@ -106,7 +101,7 @@ h2{font-size:clamp(29px,4vw,42px);color:var(--navy);margin:8px 0 16px}
 footer{background:#102431;color:#c6d0d3;padding:35px 0;text-align:center}
 footer strong{display:block;color:#f4e7d0;font-size:25px}
 footer small{display:block;margin-top:8px}
-@media(max-width:900px){.roadmap{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}.heroGrid{gap:28px}.statsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,1fr)}.heroGrid{gap:28px}.statsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){
  .nav{min-height:70px}.brand strong{font-size:25px}.menuToggle{display:block}
  .navlinks{display:none;position:absolute;top:70px;right:0;left:0;background:var(--paper);padding:15px 5%;border-bottom:1px solid var(--line);align-items:stretch;flex-direction:column;gap:8px;max-height:calc(100vh - 70px);overflow-y:auto}
@@ -114,8 +109,8 @@ footer small{display:block;margin-top:8px}
  .dropdown{position:static;width:100%;box-shadow:none;margin-top:5px}
  .hero{padding:48px 0}.heroGrid,.issueDetailHero,.founder{grid-template-columns:1fr}
  .heroImage{height:280px}.section{padding:55px 0}.grid3{grid-template-columns:1fr}
- .roadmap{grid-template-columns:1fr}.founder{padding:23px}.founder img{max-width:220px}
- .article{padding:21px}.issueDetailHero img{height:260px}.statsGrid{grid-template-columns:1fr}.statsIntro h2{font-size:25px}
+ .founder{padding:23px}.founder img{max-width:220px}
+ .article{padding:21px}.issueDetailHero img{height:260px}.statsGrid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -123,7 +118,7 @@ footer small{display:block;margin-top:8px}
 <header>
  <div class="wrap nav">
   <a href="#" class="brand" onclick="goHome();return false">
-   <strong>نَبْضَهُم</strong><small>THE PULSE OF HUMANITY</small>
+   <strong id="brandName">نَبْضَهُم</strong><small>THE PULSE OF HUMANITY</small>
   </a>
   <button type="button" class="menuToggle" id="menuToggle" aria-label="Menu">☰</button>
   <nav class="navlinks" id="navlinks">
@@ -143,7 +138,7 @@ footer small{display:block;margin-top:8px}
 <main id="app" class="page"></main>
 <footer>
  <div class="wrap">
-  <strong>نَبْضَهُم</strong>THE PULSE OF HUMANITY
+  <strong id="footerBrand">نَبْضَهُم</strong><span>THE PULSE OF HUMANITY</span>
   <small data-ar="قصص إنسانية بكرامة ومصداقية." data-en="Human stories, told with dignity and integrity.">قصص إنسانية بكرامة ومصداقية.</small>
   <small>© 2026 NABDHUM</small>
  </div>
@@ -152,246 +147,151 @@ footer small{display:block;margin-top:8px}
 let lang="ar";
 let currentPage="home";
 const issues=[
-{
- id:"food",ar:"انعدام الأمن الغذائي",en:"Food Insecurity",
- shortAr:"حين لا تعرف الأسرة إن كانت ستتمكن من تأمين وجبتها التالية.",
- shortEn:"When a family cannot be certain it can provide its next meal.",
- image:"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1100&q=85",
- alt:"مساعدة غذائية وأطفال",
- sections:[
- ["ما المقصود بانعدام الأمن الغذائي؟","هو عدم قدرة الأفراد أو الأسر على الوصول بشكل مستمر إلى غذاء كافٍ وآمن ومغذٍ. وقد يظهر في صورة تقليل الوجبات أو شراء طعام أقل تنوعاً أو عدم معرفة مصدر الوجبة التالية."],
- ["لماذا تحدث الأزمة؟","تتداخل عوامل عديدة، منها النزاعات والنزوح والفقر وارتفاع الأسعار وفقدان فرص العمل والجفاف وتراجع الإنتاج الزراعي. ولا يمكن فهم كل حالة من خلال سبب واحد فقط."],
- ["كيف تتأثر العائلات؟","قد تتأثر صحة الأطفال ونموهم وتركيزهم في المدرسة، وقد تضطر الأسر إلى الاستدانة أو تقليل احتياجات أساسية أخرى لتأمين الطعام."],
- ["ما الذي يمكن أن يساعد؟","المساعدات الغذائية والنقدية عند الضرورة، ودعم فرص العمل والزراعة والأسواق المحلية والخدمات الأساسية، إضافة إلى حماية الفئات الأكثر عرضة للخطر."]
- ],
- source:"https://www.wfp.org/countries/syrian-arab-republic",sourceName:"برنامج الأغذية العالمي — سوريا",
- stats:[
-  {date:"2025 / تقرير 2026",value:"266 مليون شخص",label:"واجهوا مستويات مرتفعة من انعدام الأمن الغذائي الحاد في 47 بلداً وإقليماً خلال 2025.",url:"https://knowledge-for-policy.ec.europa.eu/publication/global-report-food-crises-2026_en",source:"التقرير العالمي عن الأزمات الغذائية 2026"},
-  {date:"تقييم سوريا لعام 2025",value:"14.5 مليون شخص",label:"قُدّر أنهم يعانون من انعدام الأمن الغذائي في سوريا؛ وهذا يشمل مستويات متفاوتة ولا يعني أن الجميع في المرحلة الحادة.",url:"https://dip-aws.euaa.europa.eu/syria-country-focus/44-food-security",source:"وكالة الاتحاد الأوروبي للجوء — تركيز سوريا، يوليو 2026"},
-  {date:"مسح الأسر 2025 — نُشر 12 يناير 2026",value:"18.4% من الأسر",label:"صُنّفت أسرًا آمنة غذائياً في المسح الوطني؛ شمل المسح 34,820 أسرة في 267 ناحية.",url:"https://sana.sy/en/economic/2290069/",source:"نتائج مسح الأمن الغذائي الأسري في سوريا"}
- ]
-},
-{
- id:"marriage",ar:"زواج القاصرات",en:"Child Marriage",
- shortAr:"عندما تُسلب من فتاة صغيرة فرصة أن تكمل طفولتها وتختار مستقبلها.",
- shortEn:"When a girl loses the chance to complete her childhood and choose her future.",
- image:"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1100&q=85",
- alt:"طفلة في سياق إنساني",
- sections:[
- ["قصة نور","في تقرير نشره صندوق الأمم المتحدة للسكان عام 2014، رُويت قصة فتاة سورية عُرفت باسم مستعار هو نور. كانت في الثانية عشرة ومن مدينة حلب. بعد نزوح أسرتها إلى دمشق، عاشت الأسرة المؤلفة من تسعة أشخاص في غرفة واحدة وسط ظروف اقتصادية صعبة. وافقت الأسرة على تزويجها لرجل بالغ لم تكن تعرفه."],
- ["ماذا حدث بعد ذلك؟","ذكر التقرير أن نور عانت من الخوف والضغط النفسي والإساءة داخل الزواج. وبعد نحو ستة أشهر غادرت منزل الزوج، وتلقت دعماً نفسياً ومساعدة قانونية. كما ساعدها العاملون في المركز على استعادة وثائقها والتسجيل في المدرسة من جديد. اسم نور مستعار لحماية هويتها."],
- ["لماذا يحدث زواج القاصرات؟","قد تتداخل الضغوط الاقتصادية والنزوح والخوف على سلامة الفتيات وانقطاع التعليم والأعراف الاجتماعية وضعف الحماية. لكن الفقر أو الحرب لا يجعلان تزويج الطفلة حلاً آمناً."],
- ["ما أثره على المستقبل؟","قد ينقطع التعليم، وتتحمل الفتاة مسؤوليات لا تناسب عمرها، وقد تواجه مخاطر صحية ونفسية وعنفاً أو عزلة. لذلك تبرز أهمية الحماية والدعم النفسي والمساعدة القانونية وإعادة الفتيات إلى التعليم."],
- ["ما الذي يجب أن يتغير؟","حماية حق الفتاة في التعليم والاختيار، ومساندة الأسر، وتوفير خدمات آمنة للفتيات، وتطبيق القوانين التي تحمي الأطفال."]
- ],
- source:"https://www.unfpa.org/news/child-marriage-takes-brutal-toll-syrian-girls",sourceName:"صندوق الأمم المتحدة للسكان — قصة نور",
- stats:[
-  {date:"تقدير عالمي منشور في 2025",value:"نحو 650 مليون امرأة وفتاة",label:"على قيد الحياة اليوم تزوجن أو دخلن في اتحاد قبل سن 18؛ هذا رقم تراكمي وليس عدد حالات سنة 2025.",url:"https://data.unicef.org/topic/gender/child-marriage/",source:"اليونيسف — بيانات زواج الأطفال"},
-  {date:"تقدير سنوي عالمي",value:"12 مليون فتاة سنوياً",label:"يتزوجن قبل بلوغ 18 عاماً وفق تقديرات اليونيسف؛ لا يمثل هذا تعداداً مباشراً لكل حالات سنة 2025.",url:"https://www.unicef.org/media/180786/file/2025%20ANNUAL%20RESULTS%20REPORT_Protecting%20Progress%20Adapting%20to%20a%20Changing%20Aid%20Landscape_GPECM_May%202026.pdf.pdf",source:"تقرير نتائج اليونيسف 2025"}
- ]
-},
-{
- id:"education",ar:"التعليم للجميع",en:"Education for All",
- shortAr:"مقعد دراسي قد يفتح لطفل باباً ظن أنه أُغلق إلى الأبد.",
- shortEn:"A place in a classroom can reopen a future a child thought was lost.",
- image:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1100&q=85",
- alt:"أطفال يتعلمون في صف",
- sections:[
- ["التعليم حق وليس امتيازاً","يعني التعليم للجميع أن يتمكن كل طفل من التعلم بأمان وجودة، بصرف النظر عن دخله أو مكان سكنه أو ظروف أسرته."],
- ["قصة خطر","وثّقت اليونيسف عام 2024 قصة طفلة اسمها خطر، تبلغ تسع سنوات، تعيش في مخيم في ريف درعا. نزحت مع أسرتها من الرقة عام 2012 بسبب الوضع الأمني. تحدثت عن تمنّيها أن تتمكن من الذهاب إلى المدرسة مثل الأطفال الآخرين. ساعدها برنامج التعلم الذاتي على استعادة فرصة التعلم."],
- ["لماذا يترك الأطفال المدرسة؟","قد تمنعهم تكاليف النقل واللوازم المدرسية، أو الحاجة إلى العمل ومساعدة الأسرة، أو النزوح وتضرر المدارس، أو نقص الوثائق والمعلمين."],
- ["ما الذي يقدمه التعليم؟","يساعد التعليم الطفل على القراءة والحساب والتفكير والتواصل، ويمنحه فرصاً أوسع في المستقبل، كما يوفر بيئة للتفاعل والدعم."],
- ["كيف نضمن حق التعلم؟","من خلال إعادة تأهيل المدارس، وتوفير التعليم التعويضي، ودعم المعلمين، وتخفيف التكاليف عن الأسر، وتوفير برامج مرنة."]
- ],
- source:"https://www.unicef.org/syria/",sourceName:"اليونيسف — سوريا",
- stats:[
-  {date:"تقدير اليونسكو المنشور في 2025؛ أحدث تقدير عالمي قابل للمقارنة في ذلك الإصدار يعود إلى 2023",value:"272 مليون طفل وشاب",label:"كانوا خارج المدرسة عالمياً. الرقم تقدير منشور في 2025 وليس تعداداً لحالات جديدة حدثت خلال سنة 2025.",url:"https://www.uis.unesco.org/en/publication/sdg-4-scorecard-countries-track-education-targets",source:"معهد اليونسكو للإحصاء — بطاقة أداء الهدف الرابع 2025"},
-  {date:"بيانات التقرير الأممي لعام 2025",value:"13 مليوناً على الأقل",label:"تقدير إضافي للأطفال خارج المدرسة في عشر دول متأثرة بالنزاعات، ضمن تقدير اليونسكو لعام 2025.",url:"https://www.unesco.org/en/articles/countries-commit-reducing-number-out-school-children-165-million?hub=83541",source:"اليونسكو — تقديرات الأطفال خارج المدرسة"}
- ]
-},
-{
- id:"refugees",ar:"اللاجئون والنزوح",en:"Refugees & Displacement",
- shortAr:"بيت يُترك خلف الإنسان، وذكريات يحملها معه إلى مكان لا يعرفه.",
- shortEn:"A home left behind, and memories carried into an unfamiliar place.",
- image:"https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1100&q=85",
- alt:"مساعدة إنسانية للأسر",
- sections:[
- ["ما الفرق بين النزوح واللجوء؟","النازح داخلياً هو شخص اضطر إلى ترك منزله لكنه بقي داخل حدود بلده. أما اللاجئ فهو شخص عبر حدود بلده ويحتاج إلى حماية دولية."],
- ["الحياة بعد مغادرة البيت","لا تنتهي الأزمة بمجرد الوصول إلى مكان أكثر أمناً. قد تواجه الأسرة نقص السكن والعمل والمدارس والرعاية الصحية والوثائق."],
- ["العودة ليست نهاية القصة","قد تجد بعض العائلات العائدة منازل متضررة وخدمات محدودة وسبل عيش ضعيفة. لذلك يجب أن تكون العودة طوعية وآمنة وكريمة."],
- ["ما الاحتياجات الأساسية؟","السكن الآمن والماء والغذاء والرعاية الصحية والتعليم والحماية القانونية والدعم النفسي وفرص العمل."],
- ["كيف تكون المساندة فعالة؟","بإشراك النازحين واللاجئين في القرارات التي تخصهم، وحماية حقوقهم، وتوفير الخدمات دون تمييز، ودعم المجتمعات المستضيفة أيضاً."]
- ],
- source:"https://www.unhcr.org/",sourceName:"المفوضية السامية للأمم المتحدة لشؤون اللاجئين",
- stats:[
-  {date:"31 ديسمبر 2025 — نُشر في 2026",value:"117.8 مليون شخص",label:"كانوا نازحين قسراً حول العالم بسبب الاضطهاد أو النزاع أو العنف أو انتهاكات حقوق الإنسان أو اضطراب خطير للنظام العام.",url:"https://www.unhcr.org/global-trends",source:"المفوضية السامية — الاتجاهات العالمية 2025"},
-  {date:"خلال عام 2025",value:"5.4 مليون شخص",label:"اضطروا إلى عبور الحدود وطلب الأمان في بلدان أخرى.",url:"https://www.unhcr.org/global-trends",source:"المفوضية السامية — الاتجاهات العالمية 2025"},
-  {date:"نهاية 2025",value:"68.7 مليون شخص",label:"ظلوا نازحين داخل بلدانهم بسبب النزاع أو العنف.",url:"https://www.unhcr.org/global-trends",source:"المفوضية السامية — الاتجاهات العالمية 2025"}
- ]
-},
-{
- id:"women",ar:"حقوق المرأة",en:"Women's Rights",
- shortAr:"أن تتمكن المرأة من التعلم والعمل والاختيار والعيش بأمان وكرامة.",
- shortEn:"A woman's ability to learn, work, choose, and live safely and with dignity.",
- image:"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1100&q=85",
- alt:"امرأة في بيئة عمل",
- sections:[
- ["الحقوق في الحياة اليومية","تظهر حقوق المرأة في قدرتها على إكمال تعليمها، والحصول على عمل عادل، والمشاركة في القرارات، والوصول إلى الرعاية الصحية، وطلب الحماية عند التعرض للعنف."],
- ["العوائق التي تواجه النساء","قد تتعرض النساء للتمييز في فرص العمل والأجور، أو يتحملن مسؤولية الرعاية المنزلية وحدهن، أو يواجهن العنف والقيود على الحركة والتعليم."],
- ["لماذا تمكين المرأة مهم؟","عندما تحصل المرأة على التعليم والموارد والفرص، تستفيد الأسرة والمجتمع أيضاً. فالاستقلال الاقتصادي والمشاركة في اتخاذ القرار يساعدان على توسيع الخيارات."],
- ["ما الذي يصنع فرقاً؟","التعليم الجيد، وفرص العمل الآمنة، والمساواة أمام القانون، وخدمات الحماية والدعم النفسي والقانوني، وإشراك النساء في القرارات."]
- ],
- source:"https://www.unwomen.org/",sourceName:"هيئة الأمم المتحدة للمرأة",
- stats:[
-  {date:"تقديرات WHO المنشورة في 2026 عن بيانات حتى 2023",value:"840 مليون امرأة وفتاة",label:"تعرضن للعنف الجسدي و/أو الجنسي من الشريك أو للعنف الجنسي من غير الشريك مرة واحدة على الأقل خلال حياتهن؛ أي نحو واحدة من كل ثلاث.",url:"https://www.who.int/en/news-room/fact-sheets/detail/violence-against-women",source:"منظمة الصحة العالمية — العنف ضد المرأة"},
-  {date:"خلال الاثني عشر شهراً السابقة لتقديرات 2023",value:"316 مليون امرأة",label:"تعرضن لعنف جسدي و/أو جنسي من الشريك الحميم؛ هذا مؤشر محدد للعنف وليس قياساً لكل جوانب حقوق المرأة.",url:"https://unstats.un.org/sdgs/report/2026/goal-05",source:"الأمم المتحدة — تقرير أهداف التنمية المستدامة، الهدف الخامس"}
- ]
-},
-{
- id:"poverty",ar:"الفقر وعدم المساواة",en:"Poverty & Inequality",
- shortAr:"حين لا تتساوى الفرص، يصبح تأمين أبسط الاحتياجات معركة يومية.",
- shortEn:"When opportunities are unequal, meeting basic needs becomes a daily struggle.",
- image:"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1100&q=85",
- alt:"مشهد إنساني",
- sections:[
- ["الفقر أكثر من نقص المال","قد يعني الفقر عدم القدرة على دفع الإيجار أو شراء الدواء أو تأمين غذاء كافٍ أو إرسال الأطفال إلى المدرسة. وقد يحرم الإنسان من خيارات أساسية."],
- ["الصورة في سوريا","تأثرت الأسر السورية بسنوات النزاع والصدمات الاقتصادية وتراجع فرص العمل والخدمات. تختلف مستويات الفقر والاحتياجات بين المناطق والأسر، ولذلك يجب الرجوع إلى البيانات الحديثة عند نشر أي رقم."],
- ["كيف تتسع الفجوة؟","عندما تختلف فرص التعليم والعمل والخدمات بين منطقة وأخرى أو بين أسرة وأخرى، تنتقل آثار الحرمان إلى الجيل التالي."],
- ["ما الحلول طويلة الأمد؟","تحتاج المجتمعات إلى فرص عمل مستقرة، وتعليم ورعاية صحية ميسورين، وحماية اجتماعية، وخدمات عامة، وسياسات تقلل التفاوت."]
- ],
- source:"https://www.worldbank.org/en/topic/poverty",sourceName:"البنك الدولي — الفقر",
- stats:[
-  {date:"تقدير 2025 منشور في أكتوبر 2025",value:"نحو 831 مليون شخص",label:"كانوا يعيشون في فقر مدقع عالمياً وفق خط 3 دولارات يومياً بتعادل القوة الشرائية لعام 2021؛ وهو تقدير وليس إحصاءً فردياً مباشراً.",url:"https://thedocs.worldbank.org/en/doc/229ff18129687a785f08af7cfb28e5e1-0350012025/original/WBG-Poverty-and-Inequality-Update-Fall-2025.pdf",source:"مجموعة البنك الدولي — تحديث الفقر وعدم المساواة، أكتوبر 2025"},
-  {date:"تحديث البنك الدولي، مارس 2026 عن بيانات 2024",value:"10.4% من سكان العالم",label:"قُدرت نسبتهم ضمن الفقر المدقع في 2024؛ نذكر سنة البيانات بوضوح لأن تاريخ نشر التحديث هو 2026.",url:"https://blogs.worldbank.org/en/opendata/march-2026-global-poverty-update-from-the-world-bank--new-data-a",source:"البنك الدولي — تحديث الفقر العالمي، مارس 2026"}
- ]
-}
+{id:"food",ar:"انعدام الأمن الغذائي",en:"Food Insecurity",shortAr:"حين لا تعرف الأسرة إن كانت ستتمكن من تأمين وجبتها التالية.",shortEn:"When a family cannot be certain it can provide its next meal.",image:"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1100&q=85",alt:"مساعدة غذائية وأطفال",sections:[["ما المقصود بانعدام الأمن الغذائي؟","هو عدم قدرة الأفراد أو الأسر على الوصول بشكل مستمر إلى غذاء كافٍ وآمن ومغذٍ. وقد يظهر في صورة تقليل الوجبات أو شراء طعام أقل تنوعاً أو عدم معرفة مصدر الوجبة التالية."],["لماذا تحدث الأزمة؟","تتداخل عوامل عديدة، منها النزاعات والنزوح والفقر وارتفاع الأسعار وفقدان فرص العمل والجفاف وتراجع الإنتاج الزراعي."],["كيف تتأثر العائلات؟","قد تتأثر صحة الأطفال ونموهم وتركيزهم في المدرسة، وقد تضطر الأسر إلى الاستدانة أو تقليل احتياجات أساسية أخرى لتأمين الطعام."],["ما الذي يمكن أن يساعد؟","المساعدات الغذائية والنقدية عند الضرورة، ودعم فرص العمل والزراعة والأسواق المحلية والخدمات الأساسية."]],source:"https://www.wfp.org/countries/syrian-arab-republic",sourceName:"برنامج الأغذية العالمي — سوريا",stats:[{date:"2025 / تقرير 2026",value:"266 مليون شخص",label:"واجهوا مستويات مرتفعة من انعدام الأمن الغذائي الحاد في 47 بلداً وإقليماً خلال 2025.",url:"https://knowledge-for-policy.ec.europa.eu/publication/global-report-food-crises-2026_en",source:"التقرير العالمي عن الأزمات الغذائية 2026"},{date:"تقييم سوريا لعام 2025",value:"14.5 مليون شخص",label:"قُدّر أنهم يعانون من انعدام الأمن الغذائي في سوريا؛ وهذا يشمل مستويات متفاوتة.",url:"https://dip-aws.euaa.europa.eu/syria-country-focus/44-food-security",source:"وكالة الاتحاد الأوروبي للجوء"},{date:"مسح الأسر 2025",value:"18.4% من الأسر",label:"صُنّفت أسرًا آمنة غذائياً في المسح الوطني.",url:"https://sana.sy/en/economic/2290069/",source:"نتائج مسح الأمن الغذائي الأسري في سوريا"}]},
+{id:"marriage",ar:"زواج القاصرات",en:"Child Marriage",shortAr:"عندما تُسلب من فتاة صغيرة فرصة أن تكمل طفولتها وتختار مستقبلها.",shortEn:"When a girl loses the chance to complete her childhood and choose her future.",image:"https://images.unsplash.com/photo-1494386346843-e12284507169?auto=format&fit=crop&w=1100&q=85",alt:"طفلة في سياق إنساني",sections:[["قصة نور","في تقرير نشره صندوق الأمم المتحدة للسكان عام 2014، رُويت قصة فتاة سورية عُرفت باسم مستعار هو نور. كانت في الثانية عشرة ومن مدينة حلب. بعد نزوح أسرتها إلى دمشق، عاشت الأسرة المؤلفة من تسعة أشخاص في غرفة واحدة وسط ظروف اقتصادية صعبة."],["ماذا حدث بعد ذلك؟","ذكر التقرير أن نور عانت من الخوف والضغط النفسي والإساءة داخل الزواج. وبعد نحو ستة أشهر غادرت منزل الزوج، وتلقت دعماً نفسياً ومساعدة قانونية. اسم نور مستعار لحماية هويتها."],["لماذا يحدث زواج القاصرات؟","قد تتداخل الضغوط الاقتصادية والنزوح والخوف على سلامة الفتيات وانقطاع التعليم والأعراف الاجتماعية وضعف الحماية."],["ما أثره على المستقبل؟","قد ينقطع التعليم، وتتحمل الفتاة مسؤوليات لا تناسب عمرها، وقد تواجه مخاطر صحية ونفسية وعنفاً أو عزلة."],["ما الذي يجب أن يتغير؟","حماية حق الفتاة في التعليم والاختيار، ومساندة الأسر، وتوفير خدمات آمنة للفتيات، وتطبيق القوانين التي تحمي الأطفال."]],source:"https://www.unfpa.org/news/child-marriage-takes-brutal-toll-syrian-girls",sourceName:"صندوق الأمم المتحدة للسكان — قصة نور",stats:[{date:"تقدير عالمي منشور في 2025",value:"نحو 650 مليون امرأة وفتاة",label:"على قيد الحياة اليوم تزوجن أو دخلن في اتحاد قبل سن 18؛ هذا رقم تراكمي.",url:"https://data.unicef.org/topic/gender/child-marriage/",source:"اليونيسف — بيانات زواج الأطفال"},{date:"تقدير سنوي عالمي",value:"12 مليون فتاة سنوياً",label:"يتزوجن قبل بلوغ 18 عاماً وفق تقديرات اليونيسف.",url:"https://www.unicef.org/media/180786/file/2025%20ANNUAL%20RESULTS%20REPORT_Protecting%20Progress%20Adapting%20to%20a%20Changing%20Aid%20Landscape_GPECM_May%202026.pdf.pdf",source:"تقرير نتائج اليونيسف 2025"}]},
+{id:"education",ar:"التعليم للجميع",en:"Education for All",shortAr:"مقعد دراسي قد يفتح لطفل باباً ظن أنه أُغلق إلى الأبد.",shortEn:"A place in a classroom can reopen a future a child thought was lost.",image:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1100&q=85",alt:"أطفال يتعلمون في صف",sections:[["التعليم حق وليس امتيازاً","يعني التعليم للجميع أن يتمكن كل طفل من التعلم بأمان وجودة، بصرف النظر عن دخله أو مكان سكنه أو ظروف أسرته."],["قصة خطر","وثّقت اليونيسف عام 2024 قصة طفلة اسمها خطر، تبلغ تسع سنوات، تعيش في مخيم في ريف درعا. نزحت مع أسرتها من الرقة عام 2012 بسبب الوضع الأمني. تحدثت عن تمنّيها أن تتمكن من الذهاب إلى المدرسة مثل الأطفال الآخرين."],["لماذا يترك الأطفال المدرسة؟","قد تمنعهم تكاليف النقل واللوازم المدرسية، أو الحاجة إلى العمل ومساعدة الأسرة، أو النزوح وتضرر المدارس، أو نقص الوثائق والمعلمين."],["ما الذي يقدمه التعليم؟","يساعد التعليم الطفل على القراءة والحساب والتفكير والتواصل، ويمنحه فرصاً أوسع في المستقبل."],["كيف نضمن حق التعلم؟","من خلال إعادة تأهيل المدارس، وتوفير التعليم التعويضي، ودعم المعلمين، وتخفيف التكاليف عن الأسر."]],source:"https://www.unicef.org/syria/",sourceName:"اليونيسف — سوريا",stats:[{date:"تقدير اليونسكو المنشور في 2025؛ البيانات تعود إلى 2023",value:"272 مليون طفل وشاب",label:"كانوا خارج المدرسة عالمياً. الرقم ليس تعداداً لحالات جديدة حدثت خلال 2025.",url:"https://www.uis.unesco.org/en/publication/sdg-4-scorecard-countries-track-education-targets",source:"معهد اليونسكو للإحصاء"},{date:"بيانات التقرير الأممي لعام 2025",value:"13 مليوناً على الأقل",label:"تقدير إضافي للأطفال خارج المدرسة في عشر دول متأثرة بالنزاعات.",url:"https://www.unesco.org/en/articles/countries-commit-reducing-number-out-school-children-165-million?hub=83541",source:"اليونسكو"}]},
+{id:"refugees",ar:"اللاجئون والنزوح",en:"Refugees & Displacement",shortAr:"بيت يُترك خلف الإنسان، وذكريات يحملها معه إلى مكان لا يعرفه.",shortEn:"A home left behind, and memories carried into an unfamiliar place.",image:"https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1100&q=85",alt:"مساعدة إنسانية للأسر",sections:[["ما الفرق بين النزوح واللجوء؟","النازح داخلياً هو شخص اضطر إلى ترك منزله لكنه بقي داخل حدود بلده. أما اللاجئ فهو شخص عبر حدود بلده ويحتاج إلى حماية دولية."],["الحياة بعد مغادرة البيت","لا تنتهي الأزمة بمجرد الوصول إلى مكان أكثر أمناً. قد تواجه الأسرة نقص السكن والعمل والمدارس والرعاية الصحية والوثائق."],["العودة ليست نهاية القصة","قد تجد بعض العائلات العائدة منازل متضررة وخدمات محدودة وسبل عيش ضعيفة. لذلك يجب أن تكون العودة طوعية وآمنة وكريمة."],["ما الاحتياجات الأساسية؟","السكن الآمن والماء والغذاء والرعاية الصحية والتعليم والحماية القانونية والدعم النفسي وفرص العمل."],["كيف تكون المساندة فعالة؟","بإشراك النازحين واللاجئين في القرارات التي تخصهم، وحماية حقوقهم، وتوفير الخدمات دون تمييز."]],source:"https://www.unhcr.org/",sourceName:"المفوضية السامية للأمم المتحدة لشؤون اللاجئين",stats:[{date:"31 ديسمبر 2025 — نُشر في 2026",value:"117.8 مليون شخص",label:"كانوا نازحين قسراً حول العالم بسبب الاضطهاد أو النزاع أو العنف أو انتهاكات حقوق الإنسان.",url:"https://www.unhcr.org/global-trends",source:"المفوضية السامية — الاتجاهات العالمية 2025"},{date:"خلال عام 2025",value:"5.4 مليون شخص",label:"اضطروا إلى عبور الحدود وطلب الأمان في بلدان أخرى.",url:"https://www.unhcr.org/global-trends",source:"المفوضية السامية — الاتجاهات العالمية 2025"},{date:"نهاية 2025",value:"68.7 مليون شخص",label:"ظلوا نازحين داخل بلدانهم بسبب النزاع أو العنف.",url:"https://www.unhcr.org/global-trends",source:"المفوضية السامية — الاتجاهات العالمية 2025"}]},
+{id:"women",ar:"حقوق المرأة",en:"Women's Rights",shortAr:"أن تتمكن المرأة من التعلم والعمل والاختيار والعيش بأمان وكرامة.",shortEn:"A woman's ability to learn, work, choose, and live safely and with dignity.",image:"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1100&q=85",alt:"امرأة في بيئة عمل",sections:[["الحقوق في الحياة اليومية","تظهر حقوق المرأة في قدرتها على إكمال تعليمها، والحصول على عمل عادل، والمشاركة في القرارات، والوصول إلى الرعاية الصحية، وطلب الحماية عند التعرض للعنف."],["العوائق التي تواجه النساء","قد تتعرض النساء للتمييز في فرص العمل والأجور، أو يتحملن مسؤولية الرعاية المنزلية وحدهن، أو يواجهن العنف والقيود على الحركة والتعليم."],["لماذا تمكين المرأة مهم؟","عندما تحصل المرأة على التعليم والموارد والفرص، تستفيد الأسرة والمجتمع أيضاً."],["ما الذي يصنع فرقاً؟","التعليم الجيد، وفرص العمل الآمنة، والمساواة أمام القانون، وخدمات الحماية والدعم النفسي والقانوني."]],source:"https://www.unwomen.org/",sourceName:"هيئة الأمم المتحدة للمرأة",stats:[{date:"تقديرات WHO المنشورة في 2026 عن بيانات حتى 2023",value:"840 مليون امرأة وفتاة",label:"تعرضن للعنف الجسدي و/أو الجنسي من الشريك أو للعنف الجنسي من غير الشريك مرة واحدة على الأقل خلال حياتهن.",url:"https://www.who.int/en/news-room/fact-sheets/detail/violence-against-women",source:"منظمة الصحة العالمية — العنف ضد المرأة"},{date:"خلال الاثني عشر شهراً السابقة لتقديرات 2023",value:"316 مليون امرأة",label:"تعرضن لعنف جسدي و/أو جنسي من الشريك الحميم.",url:"https://unstats.un.org/sdgs/report/2026/goal-05",source:"الأمم المتحدة — الهدف الخامس"}]},
+{id:"poverty",ar:"الفقر وعدم المساواة",en:"Poverty & Inequality",shortAr:"حين لا تتساوى الفرص، يصبح تأمين أبسط الاحتياجات معركة يومية.",shortEn:"When opportunities are unequal, meeting basic needs becomes a daily struggle.",image:"https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1100&q=85",alt:"مشهد إنساني",sections:[["الفقر أكثر من نقص المال","قد يعني الفقر عدم القدرة على دفع الإيجار أو شراء الدواء أو تأمين غذاء كافٍ أو إرسال الأطفال إلى المدرسة."],["الصورة في سوريا","تأثرت الأسر السورية بسنوات النزاع والصدمات الاقتصادية وتراجع فرص العمل والخدمات. تختلف مستويات الفقر والاحتياجات بين المناطق والأسر."],["كيف تتسع الفجوة؟","عندما تختلف فرص التعليم والعمل والخدمات بين منطقة وأخرى أو بين أسرة وأخرى، تنتقل آثار الحرمان إلى الجيل التالي."],["ما الحلول طويلة الأمد؟","تحتاج المجتمعات إلى فرص عمل مستقرة، وتعليم ورعاية صحية ميسورين، وحماية اجتماعية، وخدمات عامة، وسياسات تقلل التفاوت."]],source:"https://www.worldbank.org/en/topic/poverty",sourceName:"البنك الدولي — الفقر",stats:[{date:"تقدير 2025 منشور في أكتوبر 2025",value:"نحو 831 مليون شخص",label:"كانوا يعيشون في فقر مدقع عالمياً وفق خط 3 دولارات يومياً بتعادل القوة الشرائية لعام 2021.",url:"https://thedocs.worldbank.org/en/doc/229ff18129687a785f08af7cfb28e5e1-0350012025/original/WBG-Poverty-and-Inequality-Update-Fall-2025.pdf",source:"مجموعة البنك الدولي — تحديث الفقر وعدم المساواة"},{date:"تحديث البنك الدولي، مارس 2026 عن بيانات 2024",value:"10.4% من سكان العالم",label:"قُدرت نسبتهم ضمن الفقر المدقع في 2024.",url:"https://blogs.worldbank.org/en/opendata/march-2026-global-poverty-update-from-the-world-bank--new-data-a",source:"البنك الدولي — تحديث الفقر العالمي"}]}
 ];
-function t(ar,en){return lang==="ar"?ar:en}
+const translations={
+brand:{ar:"نَبْضَهُم",en:"NABDHUM"},
+home:{ar:"الرئيسية",en:"Home"},
+about:{ar:"عن المنصة",en:"About"},
+issues:{ar:"القضايا",en:"Issues"},
+founder:{ar:"المؤسس",en:"Founder"},
+heroKicker:{ar:"منصة إنسانية مستقلة",en:"AN INDEPENDENT HUMANITARIAN PLATFORM"},
+heroTitle:{ar:"لكل حكاية نبض… ولكل إنسان صوت.",en:"Every story has a pulse. Every human deserves a voice."},
+heroText:{ar:"نَبْضَهُم مساحة إنسانية تسلّط الضوء على القضايا التي تمس حياة الناس. نقترب من الحكايات الحقيقية، ونقرأ ما وراء الأرقام، ونمنح القضايا مساحة للفهم والنقاش.",en:"NABDHUM is a human-centered platform highlighting issues that shape people's lives. We explore human stories, look beyond statistics, and create space for understanding and discussion."},
+discover:{ar:"اكتشف المنصة",en:"Discover the platform"},
+peopleFirst:{ar:"الإنسان أولاً — الكرامة أساس الحكاية",en:"People first — dignity at the heart of every story"},
+who:{ar:"من نحن",en:"WHO WE ARE"},
+behind:{ar:"وراء كل رقم… إنسان.",en:"Behind every number, there is a person."},
+behindText:{ar:"قد تختصر الإحصاءات حياة الناس في أرقام ونسب مئوية، لكن كل رقم يرتبط بأشخاص وعائلات وظروف حقيقية. تسعى نَبْضَهُم إلى شرح السياق الإنساني وراء البيانات.",en:"Statistics can summarize a crisis, but every figure represents people, families, and real circumstances. NABDHUM explains the human context behind the data."},
+readAbout:{ar:"اقرأ عن المنصة",en:"Read about us"},
+issuesKicker:{ar:"القضايا الإنسانية",en:"HUMANITARIAN ISSUES"},
+issuesTitle:{ar:"قضايا تستحق أن نسمعها",en:"Issues that deserve to be heard"},
+issuesText:{ar:"اختر قضية لقراءة تفاصيلها ومصادرها.",en:"Choose an issue to explore its details and sources."},
+explore:{ar:"اكتشف القضية ←",en:"Explore issue →"},
+founderKicker:{ar:"صاحب الفكرة",en:"THE FOUNDER"},
+founderTitle:{ar:"عن المؤسس",en:"About the Founder"},
+founderText:{ar:"تعرّف على صاحب فكرة نَبْضَهُم ورؤيته للمشروع.",en:"Meet the founder of NABDHUM and learn about his vision."},
+meetFounder:{ar:"اكتشف قصة المؤسس",en:"Meet the founder"},
+footerText:{ar:"قصص إنسانية بكرامة ومصداقية.",en:"Human stories, told with dignity and integrity."},
+profile:{ar:"ملف القضية",en:"ISSUE PROFILE"},
+dataTitle:{ar:"ماذا تقول البيانات؟",en:"What do the data tell us?"},
+dataKicker:{ar:"أرقام موثقة وسياقها الزمني",en:"VERIFIED FIGURES & TIMEFRAME"},
+dataText:{ar:"كل رقم أدناه مرتبط بمصدر وفترة زمنية محددة. انتبه إلى أن سنة نشر التقرير قد تختلف عن السنة التي تقيسها البيانات، كما تختلف التعريفات وطرق القياس بين المؤسسات.",en:"Each figure below is linked to a source and a defined timeframe. The report publication year may differ from the year measured, and definitions and methods vary across organizations."},
+sourceLabel:{ar:"مصدر للقراءة والتحقق:",en:"Source for further reading and verification:"},
+editorial:{ar:"ملاحظة تحريرية: هذه صفحة تعريفية أولية. يجب مراجعة المصدر الأصلي وتحديث المعلومات قبل نشر أرقام أو تفاصيل إضافية.",en:"Editorial note: This is an introductory page. Original sources should be reviewed and information updated before publishing additional figures or details."},
+back:{ar:"العودة إلى الرئيسية",en:"Back to Home"},
+aboutTitle:{ar:"عن منصة نَبْضَهُم",en:"About NABDHUM"},
+aboutIntro:{ar:"مساحة إنسانية لفهم القضايا التي تمس حياة الناس، والاستماع إلى قصصهم، والبحث عن المعرفة والحلول.",en:"A human-centered space to understand the issues affecting people's lives, listen to their stories, and explore knowledge and solutions."},
+what:{ar:"ما هي نَبْضَهُم؟",en:"What is NABDHUM?"},
+whatText:{ar:"نَبْضَهُم منصة إنسانية مستقلة تهتم بالقضايا الاجتماعية والإنسانية. تسعى إلى تقديم محتوى يشرح خلفية القضايا وتأثيرها على الأفراد والعائلات والمجتمعات، مع الاهتمام بالمصادر والكرامة الإنسانية.",en:"NABDHUM is an independent humanitarian platform focused on social and human issues. It aims to explain the background of issues and their impact on individuals, families, and communities, while respecting sources and human dignity."},
+mission:{ar:"رسالتنا",en:"Our Mission"},
+missionText:{ar:"إيصال القضايا الإنسانية بوضوح وصدق، وتقديم مساحة تحترم الأشخاص الذين تقف خلف كل قصة، وتساعد القارئ على فهم ما وراء العناوين والأرقام.",en:"To communicate humanitarian issues clearly and honestly, respect the people behind every story, and help readers understand what lies beyond headlines and statistics."},
+vision:{ar:"رؤيتنا",en:"Our Vision"},
+visionText:{ar:"أن تصبح نَبْضَهُم مساحة معرفية موثوقة تربط القصص الإنسانية بالمعلومات الموثقة، وتفتح المجال للحوار والتعاون والأفكار التي تدعم الإنسان.",en:"To become a trusted knowledge space connecting human stories with documented information and encouraging dialogue, cooperation, and ideas that support people."},
+values:{ar:"قيمنا",en:"Our Values"},
+valuesList:{ar:["كرامة الإنسان واحترام خصوصيته.","الدقة والتحقق من المعلومات والمصادر.","الإنصاف وعدم التمييز.","الاستماع إلى التجارب الإنسانية دون استغلالها.","الشفافية في عرض المعلومات وحدود ما نعرفه."],en:["Human dignity and respect for privacy.","Accuracy and source verification.","Fairness and non-discrimination.","Listening to human experiences without exploiting them.","Transparency about information and its limitations."]},
+quote:{ar:"نحن لا نرى الأرقام وحدها؛ نرى البشر والحكايات والآمال التي تقف خلفها.",en:"We do not see numbers alone; we see the people, stories, and hopes behind them."},
+founderPageTitle:{ar:"المؤسس",en:"The Founder"},
+founderIntro:{ar:"الفكرة تبدأ من شخص يؤمن أن لكل إنسان قصة تستحق أن تُسمع.",en:"An idea begins with someone who believes every person has a story worth hearing."},
+founderName:{ar:"رافي الهنداوي",en:"Rafi Alhendawi"},
+founderBio1:{ar:"درستُ الأدب العربي في سوريا، وأواصل اليوم دراسة اللغة الإنجليزية للأغراض الأكاديمية في كلية هامبر بكندا. تنقلت خبرتي بين مجالات الصحافة والإعلام والتصوير الفوتوغرافي والسياحة، كما عملت في بيع الفضة والحرير والتجارة.",en:"I studied Arabic Literature in Syria and am currently studying English for Academic Purposes at Humber College in Canada. My experience spans journalism, media, photography, tourism, and the trade of silver and silk."},
+founderBio2:{ar:"جاءت فكرة نَبْضَهُم من إيماني بأن القصص الإنسانية تستحق أن تُروى بصدق واحترام، وأن المعرفة قد تكون بداية التغيير. أطمح إلى تطوير هذه المنصة لتكون مساحة تنقل القضايا من مجرد عناوين إلى فهم أعمق للناس والظروف التي يعيشونها.",en:"NABDHUM grew from my belief that human stories deserve to be told with honesty and respect, and that knowledge can be the beginning of change. I hope to develop this platform into a space that moves beyond headlines toward a deeper understanding of people and their circumstances."},
+leapTitle:{ar:"ليب لينغو | LeapLingo",en:"LeapLingo"},
+leapText:{ar:"إلى جانب نَبْضَهُم، أعمل على تطوير LeapLingo، وهي منصة تعليمية تهدف إلى مساعدة الأشخاص على تعلم اللغة الإنجليزية من الصفر بطريقة سهلة وتفاعلية، من خلال المفردات والقواعد والأفعال والتدريب والتمارين التعليمية.",en:"Alongside NABDHUM, I am developing LeapLingo, an educational platform designed to help people learn English from the beginning through vocabulary, grammar, verbs, practice, and interactive exercises."},
+visitLeap:{ar:"زيارة منصة LeapLingo ↗",en:"Visit LeapLingo ↗"}
+};
+function tr(key){return translations[key]?.[lang]||key}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function closeMobile(){document.getElementById("navlinks").classList.remove("mobileOpen")}
-function closeIssueDropdown(){
- const dropdown=document.getElementById("issueDropdown");
- const button=document.getElementById("issueMenuBtn");
- dropdown.classList.remove("open");button.setAttribute("aria-expanded","false")
-}
-function toggleIssueDropdown(){
- const dropdown=document.getElementById("issueDropdown");
- const button=document.getElementById("issueMenuBtn");
- const willOpen=!dropdown.classList.contains("open");
- dropdown.classList.toggle("open",willOpen);button.setAttribute("aria-expanded",String(willOpen))
-}
+function closeIssueDropdown(){const d=document.getElementById("issueDropdown");const b=document.getElementById("issueMenuBtn");d.classList.remove("open");b.setAttribute("aria-expanded","false")}
+function toggleIssueDropdown(){const d=document.getElementById("issueDropdown");const b=document.getElementById("issueMenuBtn");const open=!d.classList.contains("open");d.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open))}
 function goHome(){currentPage="home";closeIssueDropdown();closeMobile();render();window.scrollTo({top:0,behavior:"smooth"})}
 function showPage(name){currentPage=name;closeIssueDropdown();closeMobile();render();window.scrollTo({top:0,behavior:"smooth"})}
 function showIssue(index){currentPage="issue";closeIssueDropdown();closeMobile();render(index);window.scrollTo({top:0,behavior:"smooth"})}
-function renderDropdown(){
- document.getElementById("dropdownItems").innerHTML=issues.map((x,i)=>`<button type="button" onclick="showIssue(${i})">${String(i+1).padStart(2,"0")} — ${t(x.ar,x.en)}</button>`).join("")
-}
-function homePage(){
- return `
- <section class="hero"><div class="wrap heroGrid"><div>
-  <div class="kicker">${t("منصة إنسانية مستقلة","AN INDEPENDENT HUMANITARIAN PLATFORM")}</div>
-  <h1>${t("لكل حكاية نبض… ولكل إنسان صوت.","Every story has a pulse. Every human deserves a voice.")}</h1>
-  <p>${t("نَبْضَهُم مساحة إنسانية تسلّط الضوء على القضايا التي تمس حياة الناس. نقترب من الحكايات الحقيقية، ونقرأ ما وراء الأرقام، ونمنح القضايا مساحة للفهم والنقاش.","NABDHUM is a human-centered platform highlighting issues that shape people's lives. We explore human stories, look beyond statistics, and create space for understanding and discussion.")}</p>
-  <button class="btnGold" onclick="showPage('about')">${t("اكتشف المنصة","Discover the platform")}</button>
- </div><div><div class="heroImage"><img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1200&q=85" alt="مساعدة إنسانية"></div>
- <div class="imageCaption">${t("الإنسان أولاً — الكرامة أساس الحكاية","People first — dignity at the heart of every story")}</div></div></div></section>
- <section class="section white"><div class="wrap">
-  <div class="kicker">${t("من نحن","WHO WE ARE")}</div><h2>${t("وراء كل رقم… إنسان.","Behind every number, there is a person.")}</h2>
-  <p class="lead">${t("قد تختصر الإحصاءات حياة الناس في أرقام ونسب مئوية، لكن كل رقم يرتبط بأشخاص وعائلات وظروف حقيقية. تسعى نَبْضَهُم إلى شرح السياق الإنساني وراء البيانات.","Statistics can summarize a crisis, but every figure represents people, families, and real circumstances. NABDHUM explains the human context behind the data.")}</p>
-  <button class="btnOutline" onclick="showPage('about')">${t("اقرأ عن المنصة","Read about us")}</button>
- </div></section>
- <section class="section"><div class="wrap">
-  <div class="kicker">${t("القضايا الإنسانية","HUMANITARIAN ISSUES")}</div><h2>${t("قضايا تستحق أن نسمعها","Issues that deserve to be heard")}</h2>
-  <p class="lead">${t("اختر قضية لقراءة تفاصيلها ومصادرها.","Choose an issue to explore its details and sources.")}</p>
-  <div class="grid3">${issues.map((x,i)=>`<article class="card">
-   <img src="${x.image}" alt="${x.alt}"><div class="cardBody">
-   <div class="number">ISSUE ${String(i+1).padStart(2,"0")}</div><h3>${t(x.ar,x.en)}</h3>
-   <p>${t(x.shortAr,x.shortEn)}</p><button onclick="showIssue(${i})">${t("اكتشف القضية ←","Explore issue →")}</button>
-  </div></article>`).join("")}</div>
- </div></section>
- <section class="section white"><div class="wrap">
-  <div class="kicker">${t("كيف نطوّر نَبْضَهُم؟","HOW WE ARE BUILDING NABDHUM")}</div><h2>${t("خطة التطوير","Development Roadmap")}</h2>
-  <p class="lead">${t("خمس مراحل لبناء منصة إنسانية واضحة وموثوقة وقابلة للنمو.","Five stages for building a clear, trustworthy, and growing humanitarian platform.")}</p>
-  ${roadmap()}<button class="btnOutline" onclick="showPage('roadmap')">${t("شاهد خطة التنفيذ كاملة","View the full roadmap")}</button>
- </div></section>
- <section class="section"><div class="wrap">
-  <div class="kicker">${t("صاحب الفكرة","THE FOUNDER")}</div><h2>${t("عن المؤسس","About the Founder")}</h2>
-  <p class="lead">${t("تعرّف على صاحب فكرة نَبْضَهُم ورؤيته للمشروع.","Meet the founder of NABDHUM and learn about his vision.")}</p>
-  <button class="btnGold" onclick="showPage('founder')">${t("اكتشف قصة المؤسس","Meet the founder")}</button>
- </div></section>`
-}
-function roadmap(){
- const phases=[
- ["إتقان الموقع","Perfect the website","الخطوط، الصور، الألوان، النصوص، الترجمة، وتجربة الهاتف والكمبيوتر.","Fonts, images, colours, text, translation, and mobile and desktop experience."],
- ["بناء المحتوى","Build the content","كتابة ستة ملفات إنسانية عميقة وموثقة، ملف لكل قضية.","Create six in-depth, documented human-interest dossiers, one for each issue."],
- ["إضافة الأقسام","Add new sections","تعميق ملفات القضايا الستة بالأرقام والتواريخ والمصادر الموثوقة.","Expand all six issue dossiers with figures, dates, and reliable sources."],
- ["إطلاق الهوية","Launch the identity","الشعار النهائي، وصفحات التواصل، والتعريف بالمؤسس والمشروع.","Final logo, social media pages, and founder and project profiles."],
- ["الإطلاق الرسمي","Official launch","اختبار الروابط واللغتين والسرعة، ثم نشر المنصة للجمهور.","Test links, both languages, and speed, then launch to the public."]
- ];
- return `<div class="roadmap">${phases.map((p,i)=>`<div class="phase"><div class="num">PHASE 0${i+1}</div><h3>${t(p[0],p[1])}</h3><p>${t(p[2],p[3])}</p></div>`).join("")}</div>`
-}
-function aboutPage(){
- return `<section class="pageHero"><div class="wrap"><div class="kicker">NABDHUM / ABOUT</div>
- <h1>${t("عن منصة نَبْضَهُم","About NABDHUM")}</h1>
- <p>${t("مساحة إنسانية لفهم القضايا التي تمس حياة الناس، والاستماع إلى قصصهم، والبحث عن المعرفة والحلول.","A human-centered space to understand the issues affecting people's lives, listen to their stories, and explore knowledge and solutions.")}</p></div></section>
- <section class="section"><div class="wrap">
- <div class="contentBox"><h3>${t("ما هي نَبْضَهُم؟","What is NABDHUM?")}</h3><p>${t("نَبْضَهُم منصة إنسانية مستقلة تهتم بالقضايا الاجتماعية والإنسانية. تسعى إلى تقديم محتوى يشرح خلفية القضايا وتأثيرها على الأفراد والعائلات والمجتمعات، مع الاهتمام بالمصادر والكرامة الإنسانية.","NABDHUM is an independent humanitarian platform focused on social and human issues. It aims to explain the background of issues and their impact on individuals, families, and communities, while respecting sources and human dignity.")}</p></div>
- <div class="contentBox"><h3>${t("رسالتنا","Our Mission")}</h3><p>${t("إيصال القضايا الإنسانية بوضوح وصدق، وتقديم مساحة تحترم الأشخاص الذين تقف خلف كل قصة، وتساعد القارئ على فهم ما وراء العناوين والأرقام.","To communicate humanitarian issues clearly and honestly, respect the people behind every story, and help readers understand what lies beyond headlines and statistics.")}</p></div>
- <div class="contentBox"><h3>${t("رؤيتنا","Our Vision")}</h3><p>${t("أن تصبح نَبْضَهُم مساحة معرفية موثوقة تربط القصص الإنسانية بالمعلومات الموثقة، وتفتح المجال للحوار والتعاون والأفكار التي تدعم الإنسان.","To become a trusted knowledge space connecting human stories with documented information and encouraging dialogue, cooperation, and ideas that support people.")}</p></div>
- <div class="contentBox"><h3>${t("قيمنا","Our Values")}</h3><ul>
- <li>${t("كرامة الإنسان واحترام خصوصيته.","Human dignity and respect for privacy.")}</li><li>${t("الدقة والتحقق من المعلومات والمصادر.","Accuracy and source verification.")}</li><li>${t("الإنصاف وعدم التمييز.","Fairness and non-discrimination.")}</li><li>${t("الاستماع إلى التجارب الإنسانية دون استغلالها.","Listening to human experiences without exploiting them.")}</li><li>${t("الشفافية في عرض المعلومات وحدود ما نعرفه.","Transparency about information and its limitations.")}</li></ul></div>
- <div class="quote">${t("نحن لا نرى الأرقام وحدها؛ نرى البشر والحكايات والآمال التي تقف خلفها.","We do not see numbers alone; we see the people, stories, and hopes behind them.")}</div>
- <button class="btnGold" onclick="goHome()">${t("العودة للرئيسية","Back to Home")}</button></div></section>`
-}
-function founderPage(){
- return `<section class="pageHero"><div class="wrap"><div class="kicker">THE FOUNDER</div>
- <h1>${t("المؤسس","The Founder")}</h1><p>${t("الفكرة تبدأ من شخص يؤمن أن لكل إنسان قصة تستحق أن تُسمع.","An idea begins with someone who believes every person has a story worth hearing.")}</p></div></section>
- <section class="section"><div class="wrap"><div class="founder">
- <img src="Rafi.jpeg" alt="رافي الهنداوي">
- <div><div class="kicker">FOUNDER OF NABDHUM</div><h2>رافي الهنداوي | Rafi Alhendawi</h2>
- <p>${t("درستُ الأدب العربي في سوريا، وأواصل اليوم دراسة اللغة الإنجليزية للأغراض الأكاديمية في كلية هامبر بكندا. تنقلت خبرتي بين مجالات الصحافة والإعلام والتصوير الفوتوغرافي والسياحة، كما عملت في بيع الفضة والحرير والتجارة.","I studied Arabic Literature in Syria and am currently studying English for Academic Purposes at Humber College in Canada. My experience spans journalism, media, photography, tourism, and the trade of silver and silk.")}</p>
- <p>${t("جاءت فكرة نَبْضَهُم من إيماني بأن القصص الإنسانية تستحق أن تُروى بصدق واحترام، وأن المعرفة قد تكون بداية التغيير. أطمح إلى تطوير هذه المنصة لتكون مساحة تنقل القضايا من مجرد عناوين إلى فهم أعمق للناس والظروف التي يعيشونها.","NABDHUM grew from my belief that human stories deserve to be told with honesty and respect, and that knowledge can be the beginning of change. I hope to develop this platform into a space that moves beyond headlines toward a deeper understanding of people and their circumstances.")}</p>
- <div class="projectBox"><h3>LeapLingo | ليب لينغو</h3>
- <p>${t("إلى جانب نَبْضَهُم، أعمل على تطوير LeapLingo، وهي منصة تعليمية تهدف إلى مساعدة الأشخاص على تعلم اللغة الإنجليزية من الصفر بطريقة سهلة وتفاعلية، من خلال المفردات والقواعد والأفعال والتدريب والتمارين التعليمية.","Alongside NABDHUM, I am developing LeapLingo, an educational platform designed to help people learn English from the beginning through vocabulary, grammar, verbs, practice, and interactive exercises.")}</p>
- <a href="https://rafi92-maker.github.io/Leap-lingo/" target="_blank" rel="noopener">Visit LeapLingo ↗</a></div></div></div></div></section>`
-}
-function issuePage(index){
- const x=issues[index];
- return `<section class="pageHero"><div class="wrap"><div class="kicker">NABDHUM / ISSUE ${String(index+1).padStart(2,"0")}</div>
- <h1>${t(x.ar,x.en)}</h1><p>${t(x.shortAr,x.shortEn)}</p></div></section>
- <section class="section"><div class="wrap">
- <button class="backBtn" onclick="goHome()">← ${t("العودة إلى الرئيسية","Back to Home")}</button>
- <div class="issueDetailHero"><div><img src="${x.image}" alt="${x.alt}"></div><div><div class="kicker">${t("ملف القضية","ISSUE PROFILE")}</div><h2>${t(x.ar,x.en)}</h2><p class="lead">${t(x.shortAr,x.shortEn)}</p></div></div>
- <div class="statsIntro"><div class="kicker">${t("أرقام موثقة وسياقها الزمني","VERIFIED FIGURES & TIMEFRAME")}</div><h2>${t("ماذا تقول البيانات؟","What do the data tell us?")}</h2>
- <p>${t("كل رقم أدناه مرتبط بمصدر وفترة زمنية محددة. انتبه إلى أن سنة نشر التقرير قد تختلف عن السنة التي تقيسها البيانات، كما تختلف التعريفات وطرق القياس بين المؤسسات.","Each figure below is linked to a source and a defined timeframe. The report publication year may differ from the year measured, and definitions and methods vary across organizations.")}</p></div>
- <div class="statsGrid">${(x.stats||[]).map(st=>`<div class="statCard"><small>${st.date}</small><strong>${st.value}</strong><p>${st.label}</p><a href="${st.url}" target="_blank" rel="noopener">${t("المصدر: ","Source: ")}${st.source} ↗</a></div>`).join("")}</div>
- <article class="article">${x.sections.map(s=>`<h3>${s[0]}</h3><p>${s[1]}</p>`).join("")}
- <div class="sourceNote"><strong>${t("مصدر للقراءة والتحقق:","Source for further reading and verification:")}</strong><br>
- <a href="${x.source}" target="_blank" rel="noopener">${x.sourceName}</a>
- <p>${t("ملاحظة تحريرية: هذه صفحة تعريفية أولية. يجب مراجعة المصدر الأصلي وتحديث المعلومات قبل نشر أرقام أو تفاصيل إضافية.","Editorial note: This is an introductory page. Original sources should be reviewed and information updated before publishing additional figures or details.")}</p></div></article>
- </div></section>`
-}
+function renderDropdown(){document.getElementById("dropdownItems").innerHTML=issues.map((x,i)=>`<button type="button" onclick="showIssue(${i})">${String(i+1).padStart(2,"0")} — ${esc(x[lang])}</button>`).join("")}
+function homePage(){return `
+<section class="hero"><div class="wrap heroGrid"><div>
+<div class="kicker">${tr("heroKicker")}</div><h1>${tr("heroTitle")}</h1><p>${tr("heroText")}</p>
+<button class="btnGold" onclick="showPage('about')">${tr("discover")}</button>
+</div><div><div class="heroImage"><img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1200&q=85" alt="${lang==="ar"?"مساعدة إنسانية":"Humanitarian aid"}"></div><div class="imageCaption">${tr("peopleFirst")}</div></div></div></section>
+<section class="section white"><div class="wrap"><div class="kicker">${tr("who")}</div><h2>${tr("behind")}</h2><p class="lead">${tr("behindText")}</p><button class="btnOutline" onclick="showPage('about')">${tr("readAbout")}</button></div></section>
+<section class="section"><div class="wrap"><div class="kicker">${tr("issuesKicker")}</div><h2>${tr("issuesTitle")}</h2><p class="lead">${tr("issuesText")}</p>
+<div class="grid3">${issues.map((x,i)=>`<article class="card"><img src="${x.image}" alt="${esc(x.alt)}"><div class="cardBody"><div class="number">ISSUE ${String(i+1).padStart(2,"0")}</div><h3>${esc(x[lang])}</h3><p>${esc(x[lang==="ar"?"shortAr":"shortEn"])}</p><button onclick="showIssue(${i})">${tr("explore")}</button></div></article>`).join("")}</div></div></section>
+<section class="section white"><div class="wrap"><div class="kicker">${tr("founderKicker")}</div><h2>${tr("founderTitle")}</h2><p class="lead">${tr("founderText")}</p><button class="btnGold" onclick="showPage('founder')">${tr("meetFounder")}</button></div></section>`}
+function aboutPage(){return `<section class="pageHero"><div class="wrap"><div class="kicker">NABDHUM / ABOUT</div><h1>${tr("aboutTitle")}</h1><p>${tr("aboutIntro")}</p></div></section><section class="section"><div class="wrap">
+<div class="contentBox"><h3>${tr("what")}</h3><p>${tr("whatText")}</p></div>
+<div class="contentBox"><h3>${tr("mission")}</h3><p>${tr("missionText")}</p></div>
+<div class="contentBox"><h3>${tr("vision")}</h3><p>${tr("visionText")}</p></div>
+<div class="contentBox"><h3>${tr("values")}</h3><ul>${translations.valuesList[lang].map(v=>`<li>${v}</li>`).join("")}</ul></div>
+<div class="quote">${tr("quote")}</div><button class="btnGold" onclick="goHome()">${tr("back")}</button></div></section>`}
+function founderPage(){return `<section class="pageHero"><div class="wrap"><div class="kicker">THE FOUNDER</div><h1>${tr("founderPageTitle")}</h1><p>${tr("founderIntro")}</p></div></section><section class="section"><div class="wrap"><div class="founder">
+<img src="Rafi.jpeg" alt="${tr("founderName")}">
+<div><div class="kicker">FOUNDER OF NABDHUM</div><h2>${tr("founderName")}</h2>
+<p>${tr("founderBio1")}</p><p>${tr("founderBio2")}</p>
+<div class="projectBox"><h3>${tr("leapTitle")}</h3><p>${tr("leapText")}</p><a href="https://rafi92-maker.github.io/Leap-lingo/" target="_blank" rel="noopener">${tr("visitLeap")}</a></div>
+</div></div></div></section>`}
+function issuePage(index){const x=issues[index];return `<section class="pageHero"><div class="wrap"><div class="kicker">NABDHUM / ISSUE ${String(index+1).padStart(2,"0")}</div><h1>${esc(x[lang])}</h1><p>${esc(x[lang==="ar"?"shortAr":"shortEn"])}</p></div></section><section class="section"><div class="wrap">
+<button class="backBtn" onclick="goHome()">← ${tr("back")}</button>
+<div class="issueDetailHero"><div><img src="${x.image}" alt="${esc(x.alt)}"></div><div><div class="kicker">${tr("profile")}</div><h2>${esc(x[lang])}</h2><p class="lead">${esc(x[lang==="ar"?"shortAr":"shortEn"])}</p></div></div>
+<div class="statsIntro"><div class="kicker">${tr("dataKicker")}</div><h2>${tr("dataTitle")}</h2><p>${tr("dataText")}</p></div>
+<div class="statsGrid">${(x.stats||[]).map(st=>`<div class="statCard"><small>${esc(st.date)}</small><strong>${esc(st.value)}</strong><p>${esc(st.label)}</p><a href="${st.url}" target="_blank" rel="noopener">${lang==="ar"?"المصدر: ":"Source: "}${esc(st.source)} ↗</a></div>`).join("")}</div>
+<article class="article">${x.sections.map(s=>`<h3>${esc(lang==="ar"?s[0]:sectionTitle(s[0]))}</h3><p>${esc(lang==="ar"?s[1]:sectionBody(s[0],s[1]))}</p>`).join("")}
+<div class="sourceNote"><strong>${tr("sourceLabel")}</strong><br><a href="${x.source}" target="_blank" rel="noopener">${esc(x.sourceName)}</a><p>${tr("editorial")}</p></div></article></div></section>`}
+const sectionTranslations={
+"ما المقصود بانعدام الأمن الغذائي؟":["What is food insecurity?","It is the ongoing inability of individuals or households to access enough safe and nutritious food. It may mean reducing meals, buying less varied food, or not knowing where the next meal will come from."],
+"لماذا تحدث الأزمة؟":["Why does the crisis happen?","Many factors can overlap, including conflict, displacement, poverty, rising prices, job losses, drought, and declining agricultural production."],
+"كيف تتأثر العائلات؟":["How are families affected?","Children's health, growth, and concentration at school may suffer. Families may also go into debt or reduce other essential spending to afford food."],
+"ما الذي يمكن أن يساعد؟":["What can help?","Food and cash assistance when needed, support for jobs, agriculture, local markets, and essential services can all help."],
+"قصة نور":["Noor's story","A 2014 UNFPA report told the story of a Syrian girl identified by the pseudonym Noor. She was twelve and from Aleppo. After her family was displaced to Damascus, nine family members lived in one room amid difficult economic conditions."],
+"ماذا حدث بعد ذلك؟":["What happened next?","The report said Noor experienced fear, psychological pressure, and abuse in the marriage. After about six months she left her husband's home and received psychological and legal support. Noor is a pseudonym used to protect her identity."],
+"لماذا يحدث زواج القاصرات؟":["Why does child marriage happen?","Economic pressure, displacement, fears about girls' safety, interrupted education, social norms, and weak protection systems can overlap."],
+"ما أثره على المستقبل؟":["What is its impact on the future?","Education may be interrupted, and a girl may face responsibilities beyond her age, as well as health and psychological risks, violence, or isolation."],
+"ما الذي يجب أن يتغير؟":["What needs to change?","Protect girls' rights to education and choice, support families, provide safe services for girls, and enforce laws that protect children."],
+"التعليم حق وليس امتيازاً":["Education is a right, not a privilege","Education for all means every child can learn safely and well, regardless of income, location, or family circumstances."],
+"قصة خطر":["Khatar's story","In 2024, UNICEF documented the story of a nine-year-old girl named Khatar living in a camp in rural Daraa. She was displaced with her family from Raqqa in 2012 because of insecurity. She spoke about wanting to go to school like other children."],
+"لماذا يترك الأطفال المدرسة؟":["Why do children leave school?","Transport and school supply costs, the need to work, displacement, damaged schools, missing documents, and teacher shortages can all prevent attendance."],
+"ما الذي يقدمه التعليم؟":["What does education provide?","Education helps children develop literacy, numeracy, thinking, and communication skills, while expanding future opportunities."],
+"كيف نضمن حق التعلم؟":["How can the right to learn be protected?","By repairing schools, providing catch-up learning, supporting teachers, reducing costs for families, and offering flexible programs."],
+"ما الفرق بين النزوح واللجوء؟":["What is the difference between internal displacement and seeking asylum?","An internally displaced person has been forced to leave home but remains within their own country's borders. A refugee has crossed an international border and needs international protection."],
+"الحياة بعد مغادرة البيت":["Life after leaving home","The crisis does not end upon reaching a safer place. Families may face shortages of housing, work, schools, health care, and documents."],
+"العودة ليست نهاية القصة":["Return is not the end of the story","Returning families may find damaged homes, limited services, and weak livelihoods. Return should therefore be voluntary, safe, and dignified."],
+"ما الاحتياجات الأساسية؟":["What are the basic needs?","Safe housing, water, food, health care, education, legal protection, psychological support, and job opportunities."],
+"كيف تكون المساندة فعالة؟":["How can support be effective?","By including displaced people and refugees in decisions affecting them, protecting their rights, and providing services without discrimination."],
+"الحقوق في الحياة اليومية":["Rights in everyday life","Women's rights include the ability to complete education, access fair work, participate in decisions, receive health care, and seek protection from violence."],
+"العوائق التي تواجه النساء":["Barriers women face","Women may face discrimination in jobs and wages, unequal unpaid care responsibilities, violence, and restrictions on movement and education."],
+"لماذا تمكين المرأة مهم؟":["Why does women's empowerment matter?","When women gain access to education, resources, and opportunities, families and communities benefit too."],
+"ما الذي يصنع فرقاً؟":["What makes a difference?","Quality education, safe work opportunities, equality before the law, and protection, psychological, and legal support services."],
+"الفقر أكثر من نقص المال":["Poverty is more than a lack of money","Poverty may mean being unable to pay rent, buy medicine, secure enough food, or send children to school."],
+"الصورة في سوريا":["The situation in Syria","Syrian families have been affected by years of conflict, economic shocks, and declining work opportunities and services. Poverty and needs vary between areas and households."],
+"كيف تتسع الفجوة؟":["How does the gap widen?","When access to education, work, and services differs between areas or households, deprivation can pass from one generation to the next."],
+"ما الحلول طويلة الأمد؟":["What are the long-term solutions?","Communities need stable jobs, affordable education and health care, social protection, public services, and policies that reduce inequality."]
+};
+function sectionTitle(ar){return sectionTranslations[ar]?.[0]||ar}
+function sectionBody(ar){return sectionTranslations[ar]?.[1]||"More information about this issue will be added after reviewing reliable original sources."}
 function render(issueIndex){
  const app=document.getElementById("app");
  if(currentPage==="home")app.innerHTML=homePage();
  else if(currentPage==="about")app.innerHTML=aboutPage();
  else if(currentPage==="founder")app.innerHTML=founderPage();
  else if(currentPage==="issue")app.innerHTML=issuePage(issueIndex);
- else if(currentPage==="roadmap")app.innerHTML=`<section class="pageHero"><div class="wrap"><h1>${t("خطة التنفيذ","Development Roadmap")}</h1></div></section><section class="section"><div class="wrap">${roadmap()}</div></section>`;
- document.title="نَبْضَهُم | The Pulse of Humanity";
-}
-function translateStatic(){
- document.querySelectorAll("[data-ar]").forEach(el=>{el.textContent=lang==="ar"?el.dataset.ar:el.dataset.en});
+ document.getElementById("brandName").textContent=tr("brand");
+ document.getElementById("footerBrand").textContent=tr("brand");
+ document.querySelectorAll(".navlinks a[data-ar]").forEach(el=>el.textContent=el.dataset[lang]);
+ document.querySelector("#issueMenuBtn span:first-child").textContent=tr("issues");
+ document.getElementById("langBtn").textContent=lang==="ar"?"English":"العربية";
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  document.body.classList.toggle("en",lang==="en");
- document.getElementById("langBtn").textContent=lang==="ar"?"English":"العربية";
- renderDropdown();render();closeIssueDropdown();
 }
 document.getElementById("issueMenuBtn").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();toggleIssueDropdown()});
 document.addEventListener("click",e=>{if(!document.getElementById("navDrop").contains(e.target))closeIssueDropdown()});
-document.getElementById("langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";translateStatic()});
+document.getElementById("langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";renderDropdown();render();closeIssueDropdown()});
 document.getElementById("menuToggle").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("mobileOpen"));
 renderDropdown();render();
 </script>
 </body>
 </html>
-
