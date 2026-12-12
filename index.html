@@ -56,20 +56,31 @@ header{
  padding:10px 3px
 }
 .navlinks a:hover,.navDropBtn:hover{color:var(--gold)}
-.navDropBtn{display:flex;align-items:center;gap:7px}
+.navDropBtn{
+ display:flex;align-items:center;gap:7px;
+ cursor:pointer
+}
 .navDrop{position:relative}
 .dropdown{
- display:none;position:absolute;top:100%;right:0;
- width:270px;padding:10px;background:white;
- border:1px solid var(--line);border-radius:10px;
- box-shadow:var(--shadow);z-index:110
+ display:none;
+ position:absolute;
+ top:calc(100% + 8px);
+ right:0;
+ width:280px;
+ padding:10px;
+ background:white;
+ border:1px solid var(--line);
+ border-radius:10px;
+ box-shadow:0 15px 35px #142b3a25;
+ z-index:9999
 }
 html[dir="ltr"] .dropdown{right:auto;left:0}
 .dropdown.open{display:block}
 .dropdown button{
  display:block;width:100%;text-align:start;
  border:0;background:white;color:var(--navy);
- padding:10px;border-radius:6px;font-size:14px
+ padding:12px;border-radius:6px;font-size:14px;
+ cursor:pointer
 }
 .dropdown button:hover{background:var(--paper);color:var(--gold)}
 .langBtn{
@@ -78,7 +89,10 @@ html[dir="ltr"] .dropdown{right:auto;left:0}
  color:var(--navy);font-weight:700
 }
 .langBtn:hover{background:var(--goldlight)}
-.menuToggle{display:none;background:none;border:0;color:var(--navy);font-size:25px}
+.menuToggle{
+ display:none;background:none;border:0;
+ color:var(--navy);font-size:25px
+}
 
 /* GENERAL */
 .page{min-height:65vh}
@@ -168,7 +182,6 @@ h2{font-size:clamp(29px,4vw,42px);color:var(--navy);margin:8px 0 16px}
  background:#f6f2e9;padding:20px 24px;
  margin:25px 0;color:var(--navy);font-size:19px
 }
-html[dir="ltr"] .quote{border-inline-start:3px solid var(--gold)}
 
 /* ISSUE DETAIL */
 .issueDetailHero{
@@ -239,12 +252,17 @@ footer small{display:block;margin-top:8px}
   display:none;position:absolute;top:70px;right:0;left:0;
   background:var(--paper);padding:15px 5%;
   border-bottom:1px solid var(--line);
-  align-items:stretch;flex-direction:column;gap:8px
+  align-items:stretch;flex-direction:column;gap:8px;
+  max-height:calc(100vh - 70px);overflow-y:auto
  }
  .navlinks.mobileOpen{display:flex}
  .navlinks a,.navDropBtn{display:block;text-align:start;padding:10px}
- .navDropBtn{display:flex}
- .dropdown{position:static;width:100%;box-shadow:none;margin-top:5px}
+ .navDropBtn{display:flex;width:100%}
+ .navDrop{width:100%}
+ .dropdown{
+  position:static;width:100%;box-shadow:none;
+  margin-top:5px
+ }
  .hero{padding:48px 0}
  .heroGrid,.issueDetailHero,.founder{grid-template-columns:1fr}
  .heroImage{height:280px}
@@ -268,15 +286,17 @@ footer small{display:block;margin-top:8px}
    <small>THE PULSE OF HUMANITY</small>
   </a>
 
-  <button class="menuToggle" id="menuToggle" aria-label="Menu">☰</button>
+  <button type="button" class="menuToggle" id="menuToggle" aria-label="Menu">☰</button>
 
   <nav class="navlinks" id="navlinks">
    <a href="#" data-ar="الرئيسية" data-en="Home" onclick="goHome();return false">الرئيسية</a>
    <a href="#" data-ar="عن المنصة" data-en="About" onclick="showPage('about');return false">عن المنصة</a>
 
-   <div class="navDrop">
-    <button class="navDropBtn" id="issueMenuBtn">
-     <span data-ar="القضايا" data-en="Issues">القضايا</span>⌄
+   <div class="navDrop" id="navDrop">
+    <button type="button" class="navDropBtn" id="issueMenuBtn"
+      aria-expanded="false" aria-controls="issueDropdown">
+     <span data-ar="القضايا" data-en="Issues">القضايا</span>
+     <span aria-hidden="true">⌄</span>
     </button>
     <div class="dropdown" id="issueDropdown">
      <div id="dropdownItems"></div>
@@ -288,7 +308,7 @@ footer small{display:block;margin-top:8px}
    <a href="#" data-ar="المبادرات" data-en="Initiatives" onclick="showPage('initiatives');return false">المبادرات</a>
    <a href="#" data-ar="من العالم العربي" data-en="Arab World" onclick="showPage('arab');return false">من العالم العربي</a>
    <a href="#" data-ar="المؤسس" data-en="Founder" onclick="showPage('founder');return false">المؤسس</a>
-   <button class="langBtn" id="langBtn">English</button>
+   <button type="button" class="langBtn" id="langBtn">English</button>
   </nav>
  </div>
 </header>
@@ -405,32 +425,54 @@ const issues=[
 ];
 
 function t(ar,en){return lang==="ar"?ar:en}
+
 function closeMobile(){
  document.getElementById("navlinks").classList.remove("mobileOpen");
 }
+
+function closeIssueDropdown(){
+ const dropdown=document.getElementById("issueDropdown");
+ const button=document.getElementById("issueMenuBtn");
+ dropdown.classList.remove("open");
+ button.setAttribute("aria-expanded","false");
+}
+
+function toggleIssueDropdown(){
+ const dropdown=document.getElementById("issueDropdown");
+ const button=document.getElementById("issueMenuBtn");
+ const willOpen=!dropdown.classList.contains("open");
+
+ dropdown.classList.toggle("open",willOpen);
+ button.setAttribute("aria-expanded",String(willOpen));
+}
+
 function goHome(){
  currentPage="home";
+ closeIssueDropdown();
  closeMobile();
  render();
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function showPage(name){
  currentPage=name;
+ closeIssueDropdown();
  closeMobile();
- document.getElementById("issueDropdown").classList.remove("open");
  render();
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function showIssue(index){
  currentPage="issue";
+ closeIssueDropdown();
  closeMobile();
- document.getElementById("issueDropdown").classList.remove("open");
  render(index);
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function renderDropdown(){
  document.getElementById("dropdownItems").innerHTML=issues.map((x,i)=>
- `<button onclick="showIssue(${i})">${String(i+1).padStart(2,"0")} — ${t(x.ar,x.en)}</button>`
+ `<button type="button" onclick="showIssue(${i})">${String(i+1).padStart(2,"0")} — ${t(x.ar,x.en)}</button>`
  ).join("");
 }
 
@@ -666,18 +708,27 @@ function translateStatic(){
  document.getElementById("langBtn").textContent=lang==="ar"?"English":"العربية";
  renderDropdown();
  render();
+ closeIssueDropdown();
 }
 
-document.getElementById("issueMenuBtn").addEventListener("click",()=>{
- document.getElementById("issueDropdown").classList.toggle("open");
+document.getElementById("issueMenuBtn").addEventListener("click",(e)=>{
+ e.preventDefault();
+ e.stopPropagation();
+ toggleIssueDropdown();
 });
-document.addEventListener("click",e=>{
- if(!e.target.closest(".navDrop"))document.getElementById("issueDropdown").classList.remove("open");
+
+document.addEventListener("click",(e)=>{
+ const menu=document.getElementById("navDrop");
+ if(!menu.contains(e.target)){
+  closeIssueDropdown();
+ }
 });
+
 document.getElementById("langBtn").addEventListener("click",()=>{
  lang=lang==="ar"?"en":"ar";
  translateStatic();
 });
+
 document.getElementById("menuToggle").addEventListener("click",()=>{
  document.getElementById("navlinks").classList.toggle("mobileOpen");
 });
